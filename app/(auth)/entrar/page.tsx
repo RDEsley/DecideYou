@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { AuthCard } from "@/components/auth/auth-card";
+import { SignInForm } from "@/components/auth/sign-in-form";
+import { Alert } from "@/components/ui/alert";
+import { safeNext } from "@/lib/auth/safe-next";
+
+export const metadata: Metadata = { title: "Entrar" };
+
+const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+
+export default function SignInPage({ searchParams }: PageProps<"/entrar">) {
+  return (
+    <AuthCard
+      title="Que bom te ver!"
+      subtitle="Entre para ver o que dá pra cozinhar hoje."
+      footer={
+        <>
+          Novo por aqui?{" "}
+          <Link href="/cadastrar" className="font-bold text-primary underline-offset-4 hover:underline">
+            Criar conta grátis
+          </Link>
+        </>
+      }
+    >
+      <Suspense fallback={<SignInForm googleEnabled={googleEnabled} />}>
+        <SignInWithParams searchParams={searchParams} />
+      </Suspense>
+    </AuthCard>
+  );
+}
+
+async function SignInWithParams({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
+  const params = await searchParams;
+  const next = safeNext(params.next);
+  return (
+    <>
+      {params.senha === "nova" ? (
+        <Alert tone="success" className="mb-5">
+          Senha alterada! Agora é só entrar com a nova.
+        </Alert>
+      ) : null}
+      <SignInForm googleEnabled={googleEnabled} next={next} />
+    </>
+  );
+}

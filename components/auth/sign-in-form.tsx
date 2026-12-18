@@ -1,0 +1,87 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, type FormEvent } from "react";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Field } from "@/components/ui/field";
+import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { fieldErrors, signInSchema, type FieldErrors } from "@/lib/validators/auth";
+import { OrDivider } from "./auth-card";
+import { GoogleButton } from "./google-button";
+
+type Values = { email: string; password: string };
+
+export function SignInForm({ googleEnabled, next = "/hoje" }: { googleEnabled: boolean; next?: string }) {
+  const router = useRouter();
+  const [errors, setErrors] = useState<FieldErrors<Values>>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setFormError(null);
+    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const parsed = signInSchema.safeParse(data);
+    if (!parsed.success) {
+      setErrors(fieldErrors(parsed.error));
+      return;
+    }
+    setErrors({});
+    setPending(true);
+    const { error } = await authClient.signIn.email({ ...parsed.data, callbackURL: next });
+    if (error) {
+      setPending(false);
+      setFormError(authErrorMessage(error));
+      return;
+    }
+    router.replace(next);
+    router.refresh();
+  }
+
+  return (
+    <>
+      {formError ? (
+        <Alert tone="error" className="mb-5">
+          {formError}
+        </Alert>
+      ) : null}
+      <form onSubmit={onSubmit} noValidate className="space-y-4">
+        <Field
+          label="E-mail"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          placeholder="voce@exemplo.com"
+          error={errors.email}
+          required
+        />
+        <Field
+          label="Senha"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          placeholder="Sua senha"
+          error={errors.password}
+          required
+          trailing={
+            <Link href="/recuperar-senha" className="text-sm font-bold text-primary underline-offset-4 hover:underline">
+              Esqueci a senha
+            </Link>
+          }
+        />
+        <Button type="submit" size="lg" block disabled={pending} className="mt-2">
+          {pending ? "Entrando…" : "Entrar"}
+        </Button>
+      </form>
+      {googleEnabled ? (
+        <>
+          <OrDivider />
+          <GoogleButton callbackURL={next} onError={setFormError} />
+        </>
+      ) : null}
+    </>
+  );
+}

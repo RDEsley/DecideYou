@@ -1,0 +1,54 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const PAGES = [
+  { path: "/", heading: /Menos dúvida/ },
+  { path: "/entrar", heading: "Que bom te ver!" },
+  { path: "/cadastrar", heading: "Bora cozinhar?" },
+  { path: "/recuperar-senha", heading: "Esqueceu a senha?" },
+  { path: "/termos", heading: "Termos de uso" },
+  { path: "/privacidade", heading: "Política de privacidade" },
+];
+
+for (const { path, heading } of PAGES) {
+  test(`${path} carrega e passa no axe (WCAG AA)`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+test.describe("tema escuro", () => {
+  test.use({ colorScheme: "dark" });
+  for (const path of ["/", "/entrar", "/cadastrar"]) {
+    test(`${path} passa no axe no tema escuro`, async ({ page }) => {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(["wcag2aa", "wcag21aa"]).analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+});
+
+test("cadastro valida antes de enviar", async ({ page }) => {
+  await page.goto("/cadastrar");
+  await page.getByRole("button", { name: "Criar minha conta" }).click();
+  await expect(page.getByText("Como podemos te chamar?")).toBeVisible();
+  await page.getByLabel("Senha", { exact: true }).fill("1234567890");
+  await page.getByRole("button", { name: "Criar minha conta" }).click();
+  await expect(page.getByText(/muito comum/)).toBeVisible();
+});
+
+test("área logada redireciona para entrar", async ({ page }) => {
+  await page.goto("/hoje");
+  await expect(page).toHaveURL(/\/entrar\?next=%2Fhoje/);
+});
+
+test("cabeçalhos de segurança presentes", async ({ request }) => {
+  const res = await request.get("/entrar");
+  const h = res.headers();
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
+  expect(h["x-content-type-options"]).toBe("nosniff");
+  expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(h["x-powered-by"]).toBeUndefined();
+});
