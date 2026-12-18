@@ -1,0 +1,68 @@
+# Registro de decisões
+
+Formato curto: contexto → decisão → consequência. Decisões novas entram no fim.
+
+## D-001 — Nome e marca: DecideYou
+
+- **Contexto:** a especificação original usava “Decidê”. O nome mudou para **DecideYou**.
+- **Decisão:** marca **DecideYou**, mascote **Dedê** (panelinha com tampa-chapéu e vapor em forma de “check”),
+  bordão **“Menos dúvida, mais panela.”** e promessa **“Abre, decide, cozinha.”**. O botão principal passa a se chamar
+  **“Decide pra mim”** (o trocadilho com o nome continua, sem acento que confunde a busca).
+- **Consequência:** `lib/brand.ts` é a fonte única dos textos de marca. Antes de investir em marketing, conferir
+  registro no INPI e domínio (“decide” é palavra comum, o registro pode exigir elemento figurativo — o logo ajuda).
+
+## D-002 — Next.js 16 com Cache Components
+
+- **Contexto:** a versão atual do Next.js ativa Cache Components e Partial Prerendering.
+- **Decisão:** manter ligado. Páginas públicas e de autenticação são estáticas; tudo que lê sessão fica dentro de
+  `<Suspense>` e chama `headers()` antes de tocar no banco.
+- **Consequência:** telas carregam a “casca” instantaneamente. Middleware agora se chama `proxy.ts`.
+
+## D-003 — IDs uuidv7 também nas tabelas de autenticação
+
+- **Decisão:** o Better Auth recebe um `generateId` que devolve uuidv7, e as colunas são `uuid` de verdade.
+- **Consequência:** chaves ordenáveis por tempo, índices menores, um só tipo de id no banco inteiro.
+
+## D-004 — CSP estática em vez de nonce
+
+- **Contexto:** a especificação pedia CSP com nonce. Nonce exige renderização dinâmica em toda página e é
+  **incompatível com Partial Prerendering** (a casca estática não recebe o nonce).
+- **Decisão:** CSP estática bem fechada (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`,
+  `form-action` e `connect-src` restritos). `script-src` ainda precisa de `'unsafe-inline'` para os scripts de
+  hidratação do Next.
+- **Consequência:** ganho grande de desempenho; risco de XSS mitigado por React (escape por padrão), ausência de
+  HTML livre e sanitização de markdown. **Próximo passo:** avaliar o suporte experimental a SRI (hash) do Next.js
+  para remover `'unsafe-inline'` sem perder a renderização estática.
+
+## D-005 — Validação de ambiente
+
+- **Decisão:** `lib/env.ts` valida no primeiro uso (runtime). No deploy da Vercel, o build também valida
+  (`next.config.ts`). Localmente e no CI, o build não exige segredos, porque as páginas públicas não precisam deles.
+- **Consequência:** o CI roda E2E das páginas públicas sem nenhum segredo configurado.
+
+## D-006 — Pool do Neon via WebSocket
+
+- **Decisão:** `drizzle-orm/neon-serverless` (Pool) em vez do driver HTTP.
+- **Consequência:** suporte a transações (necessário para operações em lote como “comprado → despensa”).
+
+## D-007 — Imagens dos pratos: fotografia com direção de arte única
+
+- **Contexto:** a especificação pedia “fotos próprias ou ilustrações próprias”. O visual do app é cartoon.
+- **Decisão:** **fotografia de comida** (apetite vende) com direção de arte única para todos os pratos, emoldurada
+  pelos cards cartoon (contorno escuro + sombra sólida). Ilustração fica para mascote, ícones de ingredientes,
+  estados vazios e técnicas.
+- **Consequência:** as imagens podem ser geradas por ferramenta de imagem ou fotografadas, desde que sigam o mesmo
+  guia (ângulo, luz, louça, fundo) e tenham licença clara de uso comercial. `image_alt` continua obrigatório.
+
+## D-008 — Acervo inicial de 30 receitas
+
+- **Contexto:** a especificação pedia 60 rascunhos para publicar 30.
+- **Decisão:** começar pelas **30 receitas** da lista em `docs/CURADORIA.md`, já escolhidas para cobrir refeições,
+  dietas e equipamentos. Rascunhos extras só depois de as 30 estarem testadas.
+- **Consequência:** foco em qualidade; o gargalo do produto é conteúdo, não código.
+
+## D-009 — Tema escuro sem script inline
+
+- **Decisão:** o tema segue `prefers-color-scheme` por CSS; a escolha manual (claro/escuro) virá do perfil,
+  aplicada no servidor como classe no `<html>`.
+- **Consequência:** sem “flash” de tema e sem script inline extra na CSP.

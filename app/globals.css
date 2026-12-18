@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* Tema controlado por classe (.dark) e pela preferência do sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+/* Sem classe explícita, segue o sistema (sem script inline). */
+
+/* ------------------------------------------------------------------
+   Tokens do DecideYou — "cozinha ilustrada"
+   Todas as combinações texto/fundo conferidas para WCAG AA (ver docs/DESIGN.md).
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #fff8ee;
+  --surface: #ffffff;
+  --surface-2: #fdeedb;
+  --ink: #2b2118;
+  --muted: #6b5d51;
+  --primary: #c93a17;
+  --primary-hover: #a92f12;
+  --primary-soft: #f2542d;
+  --primary-ink: #ffffff;
+  --secondary: #2e7d32;
+  --secondary-soft: #3fa34d;
+  --accent: #ffc145;
+  --info: #2f6fa8;
+  --danger: #c62828;
+  --success: #2e7d32;
+  --pattern-opacity: 0.16;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg: #1e1914;
+    --surface: #2a231c;
+    --surface-2: #352c23;
+    --ink: #f5e9da;
+    --muted: #b9a99a;
+    --primary: #ff7a55;
+    --primary-hover: #ff9373;
+    --primary-soft: #ff7a55;
+    --primary-ink: #1e1914;
+    --secondary: #6fcf75;
+    --secondary-soft: #3fa34d;
+    --accent: #ffc145;
+    --info: #7fb5e6;
+    --danger: #ff8a80;
+    --success: #6fcf75;
+    --pattern-opacity: 0.1;
+    color-scheme: dark;
+  }
+}
+
+.dark {
+  --bg: #1e1914;
+  --surface: #2a231c;
+  --surface-2: #352c23;
+  --ink: #f5e9da;
+  --muted: #b9a99a;
+  --primary: #ff7a55;
+  --primary-hover: #ff9373;
+  --primary-soft: #ff7a55;
+  --primary-ink: #1e1914;
+  --secondary: #6fcf75;
+  --secondary-soft: #3fa34d;
+  --accent: #ffc145;
+  --info: #7fb5e6;
+  --danger: #ff8a80;
+  --success: #6fcf75;
+  --pattern-opacity: 0.1;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-ink: var(--primary-ink);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-accent: var(--accent);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+
+  --font-display: var(--font-baloo), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --shadow-cartoon: 4px 4px 0 0 var(--ink);
+  --shadow-cartoon-sm: 2px 2px 0 0 var(--ink);
+  --shadow-cartoon-lg: 6px 6px 0 0 var(--ink);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+  }
+  /* Foco visível no estilo cartoon */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+@layer components {
+  .cartoon {
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-cartoon);
+  }
+  .cartoon-sm {
+    border: 2px solid var(--ink);
+    box-shadow: var(--shadow-cartoon-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Vapor do logo (decorativo) */
+@keyframes steam {
+  0% {
+    transform: translateY(2px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-3px);
+    opacity: 0.2;
+  }
+}
+.animate-steam {
+  animation: steam 2.4s ease-in-out infinite;
+}
+.animate-steam-delay {
+  animation: steam 2.4s ease-in-out 0.8s infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}

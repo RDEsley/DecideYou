@@ -1,0 +1,54 @@
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+
+# testes
+/coverage
+/playwright-report
+/test-results
+/blob-report
+/playwright/.cache
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# segredos e ambiente (só o .env.example vai para o repositório)
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sql
+!/drizzle/*.sql
+*.dump
+*.backup
+
+# vercel
+.vercel
+
+# acervo privado de receitas (fica fora do repo público)
+/seed-private/
+
+# arquivos de ferramentas locais
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+prompt-*.md
+/docs/internal/
+
+# sistema
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# gerado por extensão do editor
+.github/modernize/

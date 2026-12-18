@@ -1,0 +1,11 @@
+title = "DecideYou"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Arquivos de exemplo e lockfile não têm segredos reais"
+paths = [
+  '''\.env\.example$''',
+  '''pnpm-lock\.yaml$''',
+]
