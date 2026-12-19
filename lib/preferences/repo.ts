@@ -178,3 +178,16 @@ export async function exportUserData(userId: string) {
     sessions,
   };
 }
+
+/** Só atualiza quem já tem perfil (o onboarding cria a linha). */
+export async function setDensity(userId: string, density: "beginner" | "expert"): Promise<void> {
+  await db().update(userProfile).set({ densityDefault: density }).where(eq(userProfile.userId, userId));
+}
+
+export async function getDensity(userId: string): Promise<"beginner" | "expert" | null> {
+  const row = await db().query.userProfile.findFirst({
+    where: eq(userProfile.userId, userId),
+    columns: { densityDefault: true },
+  });
+  return row?.densityDefault ?? null;
+}

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { Suspense } from "react";
+import { AccountNav, GuestNav } from "@/components/marketing/account-nav";
 import { ButtonLink } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
 
@@ -11,13 +13,13 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           <Link href="/" aria-label="DecideYou, página inicial" className="rounded-xl">
             <Logo markClassName="h-10 w-10" />
           </Link>
-          <nav aria-label="Conta" className="flex items-center gap-2">
-            <ButtonLink href="/entrar" variant="ghost" size="sm">
-              Entrar
+          <nav aria-label="Principal" className="flex items-center gap-2">
+            <ButtonLink href="/receitas" variant="ghost" size="sm">
+              Receitas
             </ButtonLink>
-            <ButtonLink href="/cadastrar" size="sm">
-              Criar conta
-            </ButtonLink>
+            <Suspense fallback={<GuestNav />}>
+              <AccountNav />
+            </Suspense>
           </nav>
         </div>
       </header>

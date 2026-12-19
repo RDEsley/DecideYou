@@ -89,3 +89,31 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** sem escolha manual, o CSS segue o sistema. Com escolha, um componente pequeno dentro da área logada
   aplica a classe depois de carregar.
 - **Consequência:** páginas públicas seguem estáticas; quem força um tema pode ver um piscar breve na primeira pintura.
+
+## D-013 — Receitas do seed entram em revisão, nunca publicadas
+
+- **Contexto:** a Fase 2 fica pronta com 10 receitas publicadas, mas a regra 8.2 exige teste humano antes de publicar,
+  e quem escreveu os rascunhos não cozinhou.
+- **Decisão:** o seed grava as receitas como `in_review`. Publicar é uma ação do admin, que exige o status `tested` e
+  roda a checagem de conteúdo no servidor. Toda mudança de status vai para `audit_log`. Admins veem a página da receita
+  em qualquer status, com uma faixa de pré-visualização; visitantes recebem 404.
+- **Consequência:** a vitrine pública começa vazia (com estado vazio explicando o processo) até a primeira receita ser
+  testada. O critério de pronto foi verificado na pré-visualização: as 10 receitas renderizam de 1 a 12 porções nos dois
+  modos.
+
+## D-014 — Nutrição aproximada até a conferência com a TACO/TBCA
+
+- **Contexto:** a seção 9.2 pede TACO/TBCA, com verificação dos termos de uso antes de importar.
+- **Decisão:** os valores por 100 g do seed são aproximados de tabelas públicas e gravados com `nutrition_source =
+'manual'`. A tela sempre mostra “valores estimados” e conta ingredientes sem dado. Importar TACO/TBCA de verdade fica
+  para depois que o responsável confirmar os termos de cada tabela.
+- **Consequência:** números plausíveis para a vitrine, rotulados como estimativa, sem afirmar uma fonte que ainda não
+  foi conferida.
+
+## D-015 — Catálogo em cache por tag
+
+- **Decisão:** lista e receita usam `"use cache"` com `cacheTag("recipes")` e `recipe:<slug>`. A ação de publicar
+  chama `updateTag`, então a mudança aparece na hora. A lista chama `connection()` antes de ler, para o build (e o CI)
+  não precisar de banco.
+- **Consequência:** páginas de receita rápidas e baratas; a sessão é lida à parte (`io()` depois de `headers()`), fora
+  do cache compartilhado.

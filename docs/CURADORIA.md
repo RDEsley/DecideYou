@@ -60,5 +60,17 @@ Escolhidas para cobrir as 5 refeições, os dois tiers, dietas e equipamentos. *
 
 Cobertura: 6 café · 8 almoço · 6 lanche · 7 jantar · 3 sobremesa/ceia · 16 clássicos e 14 simples-e-caprichados · 15 brasileiras · 15 vegetarianas (3 veganas) · 10 sem lactose · 18 sem glúten · 5 com airfryer ou micro-ondas (2 como alternativa ao forno).
 
-> Os textos completos das receitas ficam **fora** deste repositório público (`/seed-private`, ignorado pelo git, ou
-> direto no banco pelo admin). Aqui fica só o seed de exemplo.
+## Seed de exemplo (10 receitas)
+
+Escritas do zero para este projeto, nos dois modos de leitura, com técnica, temperos explicados e ponto sensorial em
+todo passo de fogo: ovos mexidos cremosos, panqueca americana, shakshuka, strogonoff de frango, frango no iogurte na
+airfryer, carbonara, risoto de cogumelos, curry de grão-de-bico, brigadeiro de colher e bruschetta.
+
+Elas entram **em revisão**. O caminho até o usuário é sempre o mesmo, feito no admin (`/admin/receitas`):
+
+1. Cozinhar seguindo o texto, ajustar quantidades e tempos no seed.
+2. Fotografar (ou usar a imagem do Manus aprovada) e salvar em `public/images/pratos/<slug>.jpg`; rodar `pnpm db:seed`.
+3. “Cozinhei e revisei” → **Testada**.
+4. “Publicar”: o servidor roda de novo a checagem “nada de receita boba” e só publica se estiver tudo certo.
+
+As outras 20 receitas da lista seguem o mesmo formato (`seed/receitas-*.ts`) e entram depois de testadas as primeiras.

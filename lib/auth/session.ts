@@ -1,6 +1,7 @@
 import "server-only";
+import { io } from "next/cache";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { auth } from "./server";
 
 export type CurrentUser = { id: string; name: string; email: string; role: "user" | "admin" };
@@ -9,6 +10,7 @@ export type CurrentUser = { id: string; name: string; email: string; role: "user
 export async function getCurrentUser(): Promise<CurrentUser | null> {
   // headers() primeiro: marca o trecho como dinâmico antes de tocar no banco.
   const requestHeaders = await headers();
+  await io(); // a sessão lê o relógio: nunca entra no prefetch nem no shell estático
   const session = await auth().api.getSession({ headers: requestHeaders });
   if (!session) return null;
   const { id, name, email } = session.user;
@@ -19,5 +21,12 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 export async function requireUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();
   if (!user) redirect("/entrar");
+  return user;
+}
+
+/** Área de curadoria: quem não é admin recebe 404 (não revela que a rota existe). */
+export async function requireAdmin(): Promise<CurrentUser> {
+  const user = await requireUser();
+  if (user.role !== "admin") notFound();
   return user;
 }

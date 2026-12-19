@@ -1,0 +1,51 @@
+import { INGREDIENTS } from "./ingredientes";
+import { RECIPES_1 } from "./receitas-1";
+import { RECIPES_2 } from "./receitas-2";
+import { TECHNIQUES } from "./tecnicas";
+import type { SeedRecipe } from "./types";
+
+export { INGREDIENTS, TECHNIQUES };
+export const RECIPES: SeedRecipe[] = [...RECIPES_1, ...RECIPES_2];
+
+/** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */
+export function validateSeed(): string[] {
+  const problems: string[] = [];
+  const ing = new Set(INGREDIENTS.map((i) => i.slug));
+  const tech = new Set(TECHNIQUES.map((t) => t.slug));
+  const rec = new Set(RECIPES.map((r) => r.slug));
+  const dup = (list: string[], what: string) => {
+    const seen = new Set<string>();
+    for (const s of list) {
+      if (seen.has(s)) problems.push(`${what} duplicado: ${s}`);
+      seen.add(s);
+    }
+  };
+  dup(
+    INGREDIENTS.map((i) => i.slug),
+    "ingrediente",
+  );
+  dup(
+    RECIPES.map((r) => r.slug),
+    "receita",
+  );
+
+  for (const r of RECIPES) {
+    const used = new Set(r.groups.flatMap((g) => g.items.map((x) => x.i)));
+    for (const slug of used) if (!ing.has(slug)) problems.push(`${r.slug}: ingrediente inexistente ${slug}`);
+    for (const s of r.seasonings) if (s.i && !used.has(s.i)) problems.push(`${r.slug}: tempero fora da lista ${s.i}`);
+    r.steps.forEach((s, idx) => {
+      if (s.technique && !tech.has(s.technique)) problems.push(`${r.slug}: técnica inexistente ${s.technique}`);
+      if (s.cooking && !s.cue) problems.push(`${r.slug}: passo ${idx + 1} sem sinal de ponto`);
+      for (const u of s.uses ?? [])
+        if (!used.has(u)) problems.push(`${r.slug}: passo ${idx + 1} usa ${u} fora da lista`);
+    });
+    for (const p of r.pairings)
+      if (p.recipe && !rec.has(p.recipe)) problems.push(`${r.slug}: par inexistente ${p.recipe}`);
+    if (!r.steps.some((s) => s.technique)) problems.push(`${r.slug}: nenhuma técnica`);
+    if (r.seasonings.length < 2) problems.push(`${r.slug}: menos de 2 temperos`);
+    for (const g of r.groups)
+      for (const x of g.items)
+        if (x.unit !== "a_gosto" && x.unit !== "pitada" && x.g == null) problems.push(`${r.slug}: ${x.i} sem gramas`);
+  }
+  return problems;
+}

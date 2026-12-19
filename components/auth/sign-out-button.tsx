@@ -22,7 +22,7 @@ export function SignOutButton() {
       }}
     >
       <LogOut className="h-4 w-4" aria-hidden />
-      Sair
+      <span className="sr-only sm:not-sr-only">Sair</span>
     </Button>
   );
 }

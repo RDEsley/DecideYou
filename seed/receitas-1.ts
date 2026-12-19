@@ -1,0 +1,602 @@
+import type { SeedRecipe } from "./types";
+
+export const RECIPES_1: SeedRecipe[] = [
+  {
+    slug: "ovos-mexidos-cremosos",
+    title: "Ovos mexidos cremosos",
+    subtitle: "Estilo francês, com manteiga dourada e cebolinha",
+    tier: "simple_special",
+    origin: "Técnica francesa",
+    whyGood: "Fogo baixo e espátula transformam três ovos num creme macio que parece de hotel.",
+    meals: ["breakfast", "supper"],
+    cuisine: "francesa",
+    difficulty: 1,
+    activeMin: 8,
+    totalMin: 10,
+    servings: 1,
+    cost: 1,
+    moods: ["quick", "comfort"],
+    equipment: ["stove"],
+    utensils: ["Frigideira antiaderente pequena", "Espátula de silicone", "Tigela e garfo"],
+    imageAlt:
+      "Ovos mexidos cremosos e brilhantes num prato creme, com cebolinha picada por cima e uma torrada ao lado.",
+    groups: [
+      {
+        title: "Ovos",
+        items: [
+          { i: "ovo", qty: 3, unit: "un", g: 150, imp: "essential", role: "protein" },
+          {
+            i: "manteiga",
+            qty: 1,
+            unit: "colher_sopa",
+            g: 15,
+            imp: "important",
+            role: "fat",
+            prep: "gelada, em cubos",
+          },
+          { i: "sal", qty: null, unit: "pitada", g: null, imp: "important", role: "seasoning", scales: false },
+        ],
+      },
+      {
+        title: "Para finalizar",
+        items: [
+          {
+            i: "cebolinha",
+            qty: 1,
+            unit: "colher_sopa",
+            g: 4,
+            imp: "optional",
+            role: "garnish",
+            prep: "picada fininha",
+          },
+          {
+            i: "pimenta-do-reino",
+            qty: null,
+            unit: "a_gosto",
+            g: null,
+            imp: "optional",
+            role: "seasoning",
+            scales: false,
+          },
+        ],
+      },
+    ],
+    seasonings: [
+      {
+        i: "sal",
+        label: "Sal",
+        why: "Bata o sal com os ovos antes de ir ao fogo: ele deixa a textura mais macia e menos aguada.",
+      },
+      {
+        i: "manteiga",
+        label: "Manteiga gelada",
+        why: "Entra aos poucos e esfria a panela, o que segura o cozimento e dá brilho.",
+      },
+      { i: "cebolinha", label: "Cebolinha", why: "Frescor e um leve ardido que cortam a gordura.", upgrade: false },
+      {
+        label: "Raspas de limão",
+        why: "Quer um toque a mais? Um pouco de raspas no final acorda o prato.",
+        upgrade: true,
+      },
+    ],
+    variations: [
+      "Com ervas: troque a cebolinha por endro ou estragão.",
+      "Com queijo: 1 colher de sopa de parmesão no final, fora do fogo.",
+    ],
+    steps: [
+      {
+        short: "Bata os ovos com o sal até homogeneizar.",
+        beginner:
+          "Quebre os ovos numa tigela (um por vez, para pegar casca se cair). Junte o sal e bata com um garfo até não ver mais fios de clara, uns 30 segundos.",
+        uses: ["ovo", "sal"],
+      },
+      {
+        short: "Em fogo baixo, derreta metade da manteiga e junte os ovos.",
+        beginner:
+          "Coloque a frigideira em fogo baixo e derreta metade da manteiga. Quando ela espumar sem dourar, despeje os ovos.",
+        cooking: true,
+        cue: "a manteiga espuma, mas não escurece",
+        uses: ["manteiga", "ovo"],
+      },
+      {
+        short: "Mexa sem parar, juntando o resto da manteiga aos poucos, até formar coalhos macios.",
+        beginner:
+          "Com a espátula, mexa devagar e sem parar, desenhando um oito e raspando o fundo. A cada minuto, junte um cubinho da manteiga restante. Leva de 3 a 5 minutos.",
+        cooking: true,
+        cue: "coalhos pequenos, brilhantes e ainda um pouco moles",
+        technique: "ovos-fogo-baixo",
+        timer: 240,
+        mistake: "Aumentar o fogo para ir mais rápido: o ovo endurece e solta água.",
+        uses: ["ovo", "manteiga"],
+      },
+      {
+        short: "Tire do fogo um pouco antes do ponto, finalize com cebolinha e pimenta.",
+        beginner:
+          "Desligue quando ainda parecer meio mole: em 30 segundos fora do fogo ele chega ao ponto. Passe para o prato, espalhe a cebolinha e moa pimenta por cima.",
+        uses: ["cebolinha", "pimenta-do-reino"],
+      },
+    ],
+    plating: "Sirva em prato aquecido, com a cebolinha por cima e uma torrada cortada na diagonal ao lado.",
+    leftovers: "Ovo mexido não reaquece bem: faça na hora a quantidade que vai comer.",
+    storage: "Se sobrar, geladeira por até 1 dia, em pote fechado. Melhor usar frio num sanduíche.",
+    safety: "Use ovos limpos e íntegros. Quem é gestante, idoso ou tem imunidade baixa deve cozinhar até ficar firme.",
+    pairings: [
+      { kind: "side", text: "Torrada de pão de fermentação natural" },
+      { kind: "drink", text: "Café coado" },
+    ],
+  },
+  {
+    slug: "panqueca-americana",
+    title: "Panqueca americana fofinha",
+    subtitle: "A clássica de café da manhã, alta e macia",
+    tier: "classic",
+    origin: "Clássico americano",
+    whyGood: "Massa batida pouco e descansada por 5 minutos: é isso que deixa a panqueca alta e aerada.",
+    meals: ["breakfast", "snack"],
+    cuisine: "americana",
+    difficulty: 1,
+    activeMin: 20,
+    totalMin: 25,
+    servings: 3,
+    cost: 1,
+    moods: ["comfort"],
+    equipment: ["stove"],
+    utensils: ["Frigideira antiaderente", "Espátula", "2 tigelas", "Batedor de arame ou garfo", "Concha"],
+    imageAlt: "Pilha de panquecas douradas com um fio de mel escorrendo e um cubo de manteiga derretendo no topo.",
+    groups: [
+      {
+        title: "Secos",
+        items: [
+          { i: "farinha-de-trigo", qty: 1.5, unit: "xicara", g: 180, imp: "essential", role: "base" },
+          { i: "acucar", qty: 2, unit: "colher_sopa", g: 24, imp: "important", role: "sweetener" },
+          { i: "fermento-quimico", qty: 1, unit: "colher_sopa", g: 12, imp: "essential", role: "leavening" },
+          { i: "sal", qty: null, unit: "pitada", g: null, imp: "important", role: "seasoning", scales: false },
+        ],
+      },
+      {
+        title: "Líquidos",
+        items: [
+          { i: "ovo", qty: 1, unit: "un", g: 50, imp: "important", role: "binder" },
+          { i: "leite", qty: 1.25, unit: "xicara", g: 300, imp: "essential", role: "liquid" },
+          {
+            i: "manteiga",
+            qty: 3,
+            unit: "colher_sopa",
+            g: 40,
+            imp: "important",
+            role: "fat",
+            prep: "derretida e morna",
+          },
+        ],
+      },
+      {
+        title: "Para servir",
+        items: [{ i: "mel", qty: 3, unit: "colher_sopa", g: 60, imp: "optional", role: "sweetener" }],
+      },
+    ],
+    seasonings: [
+      { i: "sal", label: "Pitada de sal", why: "Não deixa salgado: faz o doce parecer mais doce e menos chapado." },
+      { i: "manteiga", label: "Manteiga derretida", why: "Dá sabor e deixa as bordas levemente crocantes." },
+      {
+        label: "Baunilha ou canela",
+        why: "Quer um toque a mais? 1 colher de chá de essência de baunilha ou ½ de canela na massa.",
+        upgrade: true,
+      },
+    ],
+    variations: [
+      "Com banana: fatias finas sobre a massa logo depois de pôr na frigideira.",
+      "Com gotas de chocolate, salpicadas antes de virar.",
+    ],
+    steps: [
+      {
+        short: "Misture os secos numa tigela e os líquidos em outra.",
+        beginner:
+          "Numa tigela, misture farinha, açúcar, fermento e sal. Em outra, bata o ovo com o leite e a manteiga derretida (morna, não quente, para não cozinhar o ovo).",
+        uses: ["farinha-de-trigo", "acucar", "fermento-quimico", "sal", "ovo", "leite", "manteiga"],
+      },
+      {
+        short: "Junte os líquidos aos secos e misture só até incorporar. Descanse 5 min.",
+        beginner:
+          "Despeje os líquidos sobre os secos e misture com poucos movimentos, só até não ver farinha seca. Pode ficar com grumos pequenos: tudo bem. Deixe descansar 5 minutos.",
+        timer: 300,
+        mistake: "Bater demais: a massa desenvolve glúten e a panqueca fica borrachuda e baixa.",
+      },
+      {
+        short: "Frigideira em fogo médio-baixo, untada. Uma concha por panqueca; vire quando surgirem bolhas.",
+        beginner:
+          "Aqueça a frigideira em fogo médio-baixo e passe um papel com um pouco de manteiga. Coloque uma concha rasa de massa. Espere as bolhas, vire com a espátula e doure o outro lado por mais 1 minuto.",
+        cooking: true,
+        cue: "bolhas que estouram e não fecham, bordas com cara de secas",
+        technique: "panqueca-bolhas",
+        timer: 150,
+        warning: "Cabo da frigideira virado para dentro do fogão.",
+      },
+      {
+        short: "Empilhe e sirva quente com mel.",
+        beginner: "Vá empilhando num prato coberto com um pano limpo para manter quente. Sirva com mel por cima.",
+        uses: ["mel"],
+      },
+    ],
+    plating:
+      "Pilha de 3 a 4 panquecas, um cubo de manteiga no topo e o mel escorrendo pelas bordas. Frutas vermelhas ao lado deixam a foto pronta.",
+    leftovers: "Reaqueça na torradeira ou na frigideira seca, 1 minuto de cada lado.",
+    storage: "Geladeira por até 2 dias; congela por 2 meses, separadas por papel-manteiga.",
+    pairings: [
+      { kind: "side", text: "Frutas vermelhas ou banana fatiada" },
+      { kind: "drink", text: "Leite gelado ou café com leite" },
+    ],
+  },
+  {
+    slug: "shakshuka",
+    title: "Shakshuka",
+    subtitle: "Ovos pochê no molho de tomate com pimentão e cominho",
+    tier: "classic",
+    origin: "Clássico do norte da África e do Oriente Médio",
+    whyGood: "Cominho e páprica tostados na gordura antes do tomate dão um molho profundo em 20 minutos.",
+    meals: ["breakfast", "lunch", "dinner"],
+    cuisine: "norte-africana",
+    difficulty: 2,
+    activeMin: 15,
+    totalMin: 30,
+    servings: 2,
+    cost: 1,
+    moods: ["comfort", "impress"],
+    equipment: ["stove"],
+    utensils: ["Frigideira funda com tampa", "Colher de pau", "Tábua e faca"],
+    imageAlt:
+      "Frigideira de shakshuka com quatro ovos de gema mole sobre molho vermelho de tomate, salpicada de coentro.",
+    groups: [
+      {
+        title: "Para o molho",
+        items: [
+          { i: "azeite", qty: 2, unit: "colher_sopa", g: 26, imp: "important", role: "fat" },
+          { i: "cebola", qty: 1, unit: "un", g: 150, imp: "important", role: "aromatic", prep: "picada" },
+          {
+            i: "pimentao-vermelho",
+            qty: 1,
+            unit: "un",
+            g: 160,
+            imp: "important",
+            role: "base",
+            prep: "em tiras finas",
+          },
+          { i: "alho", qty: 2, unit: "dente", g: 10, imp: "important", role: "aromatic", prep: "picado" },
+          { i: "cominho", qty: 1, unit: "colher_cha", g: 2, imp: "important", role: "seasoning" },
+          { i: "paprica-defumada", qty: 1, unit: "colher_cha", g: 2, imp: "important", role: "seasoning" },
+          {
+            i: "tomate-pelado",
+            qty: 400,
+            unit: "g",
+            g: 400,
+            imp: "essential",
+            role: "base",
+            prep: "amassado com as mãos",
+          },
+          { i: "acucar", qty: null, unit: "pitada", g: null, imp: "optional", role: "seasoning", scales: false },
+          { i: "sal", qty: null, unit: "a_gosto", g: null, imp: "important", role: "seasoning", scales: false },
+        ],
+      },
+      {
+        title: "Ovos e finalização",
+        items: [
+          { i: "ovo", qty: 4, unit: "un", g: 200, imp: "essential", role: "protein" },
+          { i: "coentro", qty: 2, unit: "colher_sopa", g: 6, imp: "optional", role: "garnish", prep: "picado" },
+        ],
+      },
+    ],
+    seasonings: [
+      {
+        i: "cominho",
+        label: "Cominho",
+        why: "É a alma do prato: dá o calor terroso típico da cozinha do norte da África.",
+      },
+      { i: "paprica-defumada", label: "Páprica defumada", why: "Cor bonita e um defumado que lembra fogão a lenha." },
+      { i: "acucar", label: "Pitada de açúcar", why: "Só para equilibrar a acidez do tomate de lata." },
+      {
+        label: "Pimenta calabresa ou harissa",
+        why: "Quer picante? ½ colher de chá junto com as especiarias.",
+        upgrade: true,
+      },
+    ],
+    variations: [
+      "Verde: troque tomate por espinafre e alho-poró refogados com creme.",
+      "Com queijo feta esfarelado por cima antes de tampar.",
+    ],
+    steps: [
+      {
+        short: "Refogue cebola e pimentão no azeite até amaciar.",
+        beginner:
+          "Aqueça o azeite em fogo médio. Junte a cebola e o pimentão e mexa de vez em quando por uns 8 minutos.",
+        cooking: true,
+        cue: "cebola transparente e pimentão macio, dobrando fácil",
+        technique: "dourar-cebola",
+        timer: 480,
+        uses: ["azeite", "cebola", "pimentao-vermelho"],
+      },
+      {
+        short: "Junte alho, cominho e páprica; mexa 1 min.",
+        beginner: "Adicione o alho e as especiarias e mexa sem parar por 1 minuto, até o cheiro ficar forte.",
+        cooking: true,
+        cue: "cheiro forte e tostado, sem escurecer",
+        technique: "tostar-especiarias",
+        timer: 60,
+        mistake: "Deixar o alho queimar: amarga o molho inteiro.",
+        uses: ["alho", "cominho", "paprica-defumada"],
+      },
+      {
+        short: "Adicione o tomate, o açúcar e o sal. Cozinhe 10 min até engrossar.",
+        beginner:
+          "Coloque o tomate amassado, a pitada de açúcar e sal. Deixe borbulhar em fogo baixo, mexendo às vezes, por 10 minutos.",
+        cooking: true,
+        cue: "molho grosso, que deixa um rastro quando você passa a colher no fundo",
+        timer: 600,
+        uses: ["tomate-pelado", "acucar", "sal"],
+      },
+      {
+        short: "Abra 4 covas, quebre os ovos, tampe e cozinhe 5 a 7 min.",
+        beginner:
+          "Com a colher, faça 4 buracos no molho. Quebre um ovo em cada (antes numa xícara, fica mais fácil). Tampe e deixe em fogo baixo.",
+        cooking: true,
+        cue: "clara toda branca e firme, gema ainda balançando",
+        timer: 360,
+        warning: "Clara transparente ainda está crua: espere mais um minuto.",
+        uses: ["ovo"],
+      },
+      {
+        short: "Finalize com coentro e sirva na frigideira.",
+        beginner: "Desligue, espalhe o coentro e leve a frigideira direto à mesa, sobre um descanso de panela.",
+        uses: ["coentro"],
+      },
+    ],
+    plating: "Sirva na própria frigideira, com coentro por cima, um fio de azeite e pão para molhar.",
+    leftovers: "Guarde só o molho, sem os ovos. Reaqueça e cozinhe ovos novos na hora.",
+    storage: "Molho: geladeira por 3 dias ou freezer por 3 meses.",
+    safety: "Para gestantes, idosos e crianças pequenas, cozinhe até a gema firmar.",
+    pairings: [
+      { kind: "side", text: "Pão sírio ou pão italiano tostado" },
+      { kind: "side", recipe: "bruschetta-tomate" },
+    ],
+  },
+  {
+    slug: "strogonoff-de-frango",
+    title: "Strogonoff de frango",
+    subtitle: "Do jeito brasileiro, com creme de leite e batata palha",
+    tier: "classic",
+    origin: "Clássico brasileiro de origem russa",
+    whyGood: "Frango selado antes de entrar no molho fica suculento e deixa no fundo da panela o sabor que vira molho.",
+    meals: ["lunch", "dinner"],
+    cuisine: "brasileira",
+    difficulty: 1,
+    activeMin: 25,
+    totalMin: 35,
+    servings: 4,
+    cost: 2,
+    moods: ["comfort", "meal_prep"],
+    equipment: ["stove"],
+    utensils: ["Panela larga ou frigideira funda", "Colher de pau", "Tábua e faca"],
+    imageAlt: "Prato com strogonoff de frango cremoso, arroz branco soltinho e batata palha crocante por cima.",
+    groups: [
+      {
+        title: "Frango",
+        items: [
+          {
+            i: "peito-de-frango",
+            qty: 600,
+            unit: "g",
+            g: 600,
+            imp: "essential",
+            role: "protein",
+            prep: "em cubos de 2 cm",
+          },
+          { i: "sal", qty: 1, unit: "colher_cha", g: 5, imp: "important", role: "seasoning", scales: true },
+          {
+            i: "pimenta-do-reino",
+            qty: null,
+            unit: "a_gosto",
+            g: null,
+            imp: "optional",
+            role: "seasoning",
+            scales: false,
+          },
+          { i: "oleo", qty: 1, unit: "colher_sopa", g: 13, imp: "important", role: "fat" },
+        ],
+      },
+      {
+        title: "Para o molho",
+        items: [
+          { i: "manteiga", qty: 1, unit: "colher_sopa", g: 15, imp: "important", role: "fat" },
+          { i: "cebola", qty: 1, unit: "un", g: 150, imp: "important", role: "aromatic", prep: "picada" },
+          { i: "alho", qty: 2, unit: "dente", g: 10, imp: "important", role: "aromatic", prep: "picado" },
+          { i: "cogumelo-paris", qty: 200, unit: "g", g: 200, imp: "optional", role: "base", prep: "fatiado" },
+          { i: "ketchup", qty: 3, unit: "colher_sopa", g: 45, imp: "important", role: "base" },
+          { i: "mostarda", qty: 1, unit: "colher_sopa", g: 15, imp: "important", role: "acid" },
+          { i: "creme-de-leite", qty: 200, unit: "g", g: 200, imp: "important", role: "fat" },
+        ],
+      },
+      {
+        title: "Para servir",
+        items: [
+          { i: "batata-palha", qty: 1, unit: "xicara", g: 40, imp: "optional", role: "garnish" },
+          { i: "salsinha", qty: 1, unit: "colher_sopa", g: 4, imp: "optional", role: "garnish", prep: "picada" },
+        ],
+      },
+    ],
+    seasonings: [
+      { i: "mostarda", label: "Mostarda", why: "A acidez dela equilibra o creme e deixa o molho menos enjoativo." },
+      {
+        i: "ketchup",
+        label: "Ketchup",
+        why: "Dá a cor rosada e o doce-salgado que todo mundo reconhece no strogonoff brasileiro.",
+      },
+      { i: "pimenta-do-reino", label: "Pimenta-do-reino", why: "Moída na hora, contrasta com a cremosidade." },
+      {
+        label: "Páprica defumada ou um gole de conhaque",
+        why: "Quer um toque a mais? Junte antes do creme de leite.",
+        upgrade: true,
+      },
+    ],
+    variations: [
+      "De carne: troque por miolo de alcatra em tiras, selado em fogo bem alto.",
+      "De cogumelos, sem frango, dobrando os cogumelos.",
+    ],
+    steps: [
+      {
+        short: "Tempere o frango com sal e pimenta e sele em levas no óleo quente. Reserve.",
+        beginner:
+          "Seque os cubos com papel-toalha e tempere com sal e pimenta. Aqueça o óleo em fogo alto e coloque metade do frango, sem amontoar. Deixe dourar 3 minutos sem mexer, vire e doure mais 2. Tire e repita com o resto.",
+        cooking: true,
+        cue: "dourado por fora, ainda um pouco rosado no meio (termina no molho)",
+        technique: "selar-frango",
+        timer: 300,
+        mistake: "Colocar tudo de uma vez: o frango solta água e cozinha cinza.",
+        uses: ["peito-de-frango", "sal", "pimenta-do-reino", "oleo"],
+      },
+      {
+        short: "Na mesma panela, manteiga, cebola e alho até dourar; junte os cogumelos.",
+        beginner:
+          "Abaixe para fogo médio, derreta a manteiga e refogue a cebola por 5 minutos, raspando o fundo dourado. Junte o alho por 1 minuto e depois os cogumelos, até murcharem.",
+        cooking: true,
+        cue: "cebola dourada e cogumelos murchos, sem água no fundo",
+        technique: "dourar-cebola",
+        timer: 420,
+        uses: ["manteiga", "cebola", "alho", "cogumelo-paris"],
+      },
+      {
+        short: "Volte o frango, junte ketchup e mostarda e cozinhe 5 min.",
+        beginner:
+          "Devolva o frango com o caldinho que juntou no prato. Junte ketchup e mostarda, misture bem e deixe 5 minutos em fogo baixo.",
+        cooking: true,
+        cue: "frango branco por dentro ao cortar um cubo maior",
+        timer: 300,
+        uses: ["peito-de-frango", "ketchup", "mostarda"],
+      },
+      {
+        short: "Desligue, misture o creme de leite e acerte o sal.",
+        beginner:
+          "Desligue o fogo e misture o creme de leite. Prove e ajuste o sal. Se quiser mais quente, volte ao fogo mínimo, sem deixar ferver.",
+        cooking: true,
+        cue: "molho rosado, liso e brilhante",
+        mistake: "Ferver depois do creme de leite: ele pode talhar.",
+        uses: ["creme-de-leite"],
+      },
+    ],
+    plating:
+      "Arroz numa metade do prato, strogonoff na outra, batata palha só na hora (para ficar crocante) e salsinha por cima.",
+    leftovers: "Reaqueça em fogo baixo com 2 colheres de água, mexendo, sem ferver.",
+    storage: "Geladeira por até 3 dias. Congela por 2 meses (o molho pode separar um pouco: mexa bem ao reaquecer).",
+    safety:
+      "Frango precisa chegar a 74 °C no centro: corte o maior cubo e confira se não está rosado. Lave tábua e faca depois do frango cru.",
+    pairings: [
+      { kind: "side", text: "Arroz branco soltinho" },
+      { kind: "dessert", recipe: "brigadeiro-de-colher" },
+    ],
+  },
+  {
+    slug: "frango-iogurte-airfryer",
+    title: "Frango no iogurte com limão na airfryer",
+    subtitle: "Marinada de especiarias que deixa o frango macio e dourado",
+    tier: "simple_special",
+    origin: "Inspiração indiana",
+    whyGood: "O ácido do iogurte e do limão amacia a carne, e as especiarias douram no calor seco da airfryer.",
+    meals: ["lunch", "dinner"],
+    cuisine: "indiana",
+    difficulty: 1,
+    activeMin: 10,
+    totalMin: 50,
+    servings: 3,
+    cost: 2,
+    moods: ["light", "meal_prep"],
+    equipment: ["airfryer"],
+    utensils: ["Tigela", "Pegador", "Faca"],
+    imageAlt: "Sobrecoxas douradas e tostadas nas bordas, com fatias de limão e folhas de coentro num prato raso.",
+    groups: [
+      {
+        title: "Marinada",
+        items: [
+          { i: "iogurte-natural", qty: 170, unit: "g", g: 170, imp: "essential", role: "acid" },
+          { i: "limao", qty: 1, unit: "un", g: 30, imp: "important", role: "acid", prep: "suco e raspas" },
+          { i: "alho", qty: 3, unit: "dente", g: 15, imp: "important", role: "aromatic", prep: "ralado" },
+          { i: "gengibre", qty: 1, unit: "colher_sopa", g: 8, imp: "optional", role: "aromatic", prep: "ralado" },
+          { i: "paprica-defumada", qty: 2, unit: "colher_cha", g: 4, imp: "important", role: "seasoning" },
+          { i: "cominho", qty: 1, unit: "colher_cha", g: 2, imp: "important", role: "seasoning" },
+          { i: "curcuma", qty: 0.5, unit: "colher_cha", g: 1, imp: "optional", role: "seasoning" },
+          { i: "sal", qty: 1, unit: "colher_cha", g: 5, imp: "important", role: "seasoning" },
+          { i: "azeite", qty: 1, unit: "colher_sopa", g: 13, imp: "important", role: "fat" },
+        ],
+      },
+      {
+        title: "Frango",
+        items: [
+          { i: "sobrecoxa-de-frango", qty: 600, unit: "g", g: 600, imp: "essential", role: "protein" },
+          { i: "coentro", qty: 2, unit: "colher_sopa", g: 6, imp: "optional", role: "garnish", prep: "picado" },
+        ],
+      },
+    ],
+    seasonings: [
+      { i: "iogurte-natural", label: "Iogurte", why: "Amacia sem desmanchar a carne e ajuda a dourar." },
+      { i: "paprica-defumada", label: "Páprica", why: "Cor vermelha bonita e defumado suave." },
+      { i: "curcuma", label: "Cúrcuma", why: "Cor dourada e um amargor leve que equilibra o limão." },
+      {
+        label: "Garam masala",
+        why: "Quer um toque a mais? 1 colher de chá na marinada leva o prato para mais perto da Índia.",
+        upgrade: true,
+      },
+    ],
+    variations: [
+      "Com peito de frango: reduza o tempo para 14 a 16 minutos.",
+      "No forno: 220 °C por 30 a 35 minutos, em assadeira com grade.",
+    ],
+    steps: [
+      {
+        short: "Misture todos os ingredientes da marinada.",
+        beginner: "Numa tigela, misture iogurte, suco e raspas de limão, alho, gengibre, especiarias, sal e azeite.",
+        uses: [
+          "iogurte-natural",
+          "limao",
+          "alho",
+          "gengibre",
+          "paprica-defumada",
+          "cominho",
+          "curcuma",
+          "sal",
+          "azeite",
+        ],
+      },
+      {
+        short: "Envolva o frango e deixe marinar 30 min (ou até 12 h na geladeira).",
+        beginner:
+          "Junte o frango e mexa até cobrir tudo. Tampe e deixe 30 minutos na geladeira. Se tiver tempo, deixe de um dia para o outro: fica ainda melhor.",
+        timer: 1800,
+        warning: "Marinada com frango cru vai sempre para a geladeira.",
+        uses: ["sobrecoxa-de-frango"],
+      },
+      {
+        short: "Airfryer preaquecida a 200 °C, frango numa camada só, 20 a 22 min, virando na metade.",
+        beginner:
+          "Preaqueça a airfryer a 200 °C por 3 minutos. Tire o excesso de marinada e arrume as sobrecoxas sem encostar uma na outra. Asse 10 minutos, vire com o pegador e asse mais 10 a 12.",
+        cooking: true,
+        cue: "bordas bem douradas e líquido transparente ao furar a parte mais grossa",
+        technique: "airfryer-sem-lotar",
+        timer: 1260,
+        mistake: "Encher o cesto: o frango cozinha no vapor e não doura. Faça em duas levas.",
+        uses: ["sobrecoxa-de-frango"],
+      },
+      {
+        short: "Descanse 5 min e finalize com coentro e limão.",
+        beginner:
+          "Deixe o frango descansar 5 minutos no prato (o caldo se redistribui). Espalhe coentro e sirva com gomos de limão.",
+        timer: 300,
+        uses: ["coentro"],
+      },
+    ],
+    plating:
+      "Fatie as sobrecoxas na diagonal, arrume em leque sobre arroz ou salada, com gomos de limão e coentro por cima.",
+    leftovers: "Fica ótimo frio em wrap ou salada. Para reaquecer, 4 minutos na airfryer a 180 °C.",
+    storage: "Geladeira por até 3 dias. Cru e marinado, congela por 2 meses.",
+    safety: "Frango precisa chegar a 74 °C no centro. Descarte a marinada que teve contato com a carne crua.",
+    pairings: [
+      { kind: "side", text: "Arroz basmati ou salada de pepino com hortelã" },
+      { kind: "drink", text: "Limonada com gengibre" },
+    ],
+  },
+];

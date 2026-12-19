@@ -64,17 +64,20 @@ contrário:
 
 ```
 app/
-  (marketing)/      landing, termos, privacidade (estáticas)
+  (marketing)/      landing, receitas e página da receita (públicas), termos, privacidade
   (auth)/           entrar, cadastrar, recuperar e redefinir senha
-  (app)/            área logada (hoje, decidir, despensa, compras, perfil…)
-  api/auth/         handler do Better Auth
-components/         brand/ (logo, padrão de fundo), ui/, auth/
+  (app)/            área logada (hoje, perfil, privacidade, curadoria admin…)
+  api/              handler do Better Auth e exportação de dados (LGPD)
+components/         brand/, ui/, auth/, preferences/, recipe/, admin/
 lib/
   auth/             servidor (server-only), cliente, política de senha, sessão
+  catalog/          consultas do catálogo com cache por tag (invalidado ao publicar)
   db/               schema Drizzle, cliente Neon, uuidv7
-  engine/           recomendação, faltas e trocas, porções, nutrição (próximas fases)
+  preferences/      perfil, consentimentos e próxima refeição
+  engine/           regras puras e testadas: porções e medidas caseiras, nutrição, selos, checagem de publicação
   validators/       schemas Zod
 drizzle/            migrations SQL versionadas
+seed/               ingredientes, técnicas e 10 receitas de exemplo escritas do zero
 docs/               decisões, segurança, design, acessibilidade, curadoria
 tests/              unit/ (Vitest) e e2e/ (Playwright + axe)
 ```
@@ -106,6 +109,7 @@ Pré-requisitos: Node 22+, pnpm (via `corepack enable`) e um banco Postgres (rec
 pnpm install
 cp .env.example .env.local     # preencha DATABASE_URL e BETTER_AUTH_SECRET
 pnpm db:migrate                # cria as tabelas
+pnpm db:seed                   # ingredientes, técnicas e receitas de exemplo (entram "em revisão")
 pnpm dev                       # http://localhost:3000
 ```
 
@@ -118,6 +122,7 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 | `pnpm test`          | testes unitários (Vitest)                             |
 | `pnpm test:e2e`      | E2E + acessibilidade (Playwright + axe)               |
 | `pnpm db:generate`   | gera migration a partir do schema                     |
+| `pnpm db:seed`       | carrega o catálogo de exemplo (idempotente)           |
 | `pnpm admin:promote` | promove um usuário a admin (só local)                 |
 | `pnpm brand:assets`  | gera ícones PWA, logo e imagem social a partir do SVG |
 
@@ -126,7 +131,8 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 0 — Fundação:** Next.js + TS strict, tokens do design system, CI, segurança de repositório
 - [x] **Fase 1 (parte 1) — Autenticação:** entrar, cadastrar, verificação de e-mail, recuperação de senha, Google
 - [x] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade (exportar, revogar, excluir)
-- [ ] **Fase 2 — Catálogo e receita:** schema do catálogo, curadoria, densidade, porções, técnicas, nutrição
+- [x] **Fase 2 — Catálogo e receita:** schema do catálogo, admin de curadoria, densidade, porções, técnicas, nutrição
+      (10 receitas escritas, aguardando o teste na cozinha para publicar)
 - [ ] **Fase 3 — MVP público:** despensa, motor de faltas e trocas, “Decide pra mim”, swipe, modo cozinha, PWA offline
 - [ ] **Fase 4 — Planejamento:** lista de compras, plano da semana, diário de metas
 - [ ] **Fase 5 — IA (opcional):** variações a partir da despensa, sempre rotuladas e validadas no servidor

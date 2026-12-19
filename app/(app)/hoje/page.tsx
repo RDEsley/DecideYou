@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LogoMark } from "@/components/brand/logo";
@@ -39,7 +40,11 @@ async function Greeting() {
           )}
         </p>
         <p className="mt-1 text-muted">
-          As 3 sugestões e o botão “Decide pra mim” chegam na próxima entrega, junto com as receitas.
+          Em breve: 3 sugestões para essa refeição e o botão “Decide pra mim”. Enquanto isso,{" "}
+          <Link href="/receitas" className="font-bold text-ink underline underline-offset-4">
+            veja as receitas
+          </Link>
+          .
         </p>
       </div>
     </section>

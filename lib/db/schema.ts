@@ -4,6 +4,8 @@ import {
   boolean,
   index,
   integer,
+  jsonb,
+  numeric,
   pgEnum,
   pgTable,
   primaryKey,
@@ -188,4 +190,274 @@ export const userEquipment = pgTable(
     equipmentCode: text("equipment_code").notNull(),
   },
   (t) => [uniqueIndex("user_equipment_unique").on(t.userId, t.equipmentCode)],
+);
+
+/* ------------------------------------------------------------------ */
+/* Catálogo (receitas, ingredientes, técnicas)                        */
+/* ------------------------------------------------------------------ */
+
+export const recipeTier = pgEnum("recipe_tier", ["classic", "simple_special"]);
+export const recipeStatus = pgEnum("recipe_status", ["draft", "in_review", "tested", "published", "archived"]);
+export const ingredientImportance = pgEnum("ingredient_importance", ["essential", "important", "optional"]);
+export const ingredientRole = pgEnum("ingredient_role", [
+  "base",
+  "fat",
+  "aromatic",
+  "acid",
+  "binder",
+  "leavening",
+  "liquid",
+  "protein",
+  "seasoning",
+  "garnish",
+  "sweetener",
+]);
+export const measureUnit = pgEnum("measure_unit", [
+  "g",
+  "ml",
+  "un",
+  "xicara",
+  "colher_sopa",
+  "colher_cha",
+  "pitada",
+  "a_gosto",
+  "dente",
+  "fatia",
+  "maco",
+]);
+export const nutritionSource = pgEnum("nutrition_source", ["TACO", "TBCA", "manual"]);
+export const pairingKind = pgEnum("pairing_kind", ["side", "drink", "dessert"]);
+
+const textArray = (name: string) =>
+  text(name)
+    .array()
+    .notNull()
+    .default(sql`'{}'::text[]`);
+
+export const ingredient = pgTable(
+  "ingredient",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    slug: text("slug").notNull().unique(),
+    name: text("name").notNull(),
+    namePlural: text("name_plural"),
+    synonyms: textArray("synonyms"),
+    category: text("category").notNull(),
+    marketSection: text("market_section").notNull(),
+    isHouseholdBasic: boolean("is_household_basic").notNull().default(false),
+    defaultUnit: measureUnit("default_unit").notNull().default("g"),
+    densityGPerMl: numeric("density_g_per_ml", { mode: "number" }),
+    unitWeightG: numeric("unit_weight_g", { mode: "number" }),
+    allergenCodes: textArray("allergen_codes"),
+    /** animal, meat, fish, dairy, egg, honey, gluten — base dos selos de dieta. */
+    dietFlags: textArray("diet_flags"),
+    nutritionSource: nutritionSource("nutrition_source"),
+    nutritionRefId: text("nutrition_ref_id"),
+    nutritionState: text("nutrition_state"),
+    kcal100g: numeric("kcal_100g", { mode: "number" }),
+    protein100g: numeric("protein_100g", { mode: "number" }),
+    carb100g: numeric("carb_100g", { mode: "number" }),
+    fat100g: numeric("fat_100g", { mode: "number" }),
+    fiber100g: numeric("fiber_100g", { mode: "number" }),
+    sodiumMg100g: numeric("sodium_mg_100g", { mode: "number" }),
+    iconKey: text("icon_key"),
+    ...timestamps,
+  },
+  (t) => [index("ingredient_category_idx").on(t.category)],
+);
+
+export const technique = pgTable("technique", {
+  id: uuid("id")
+    .primaryKey()
+    .$defaultFn(() => uuidv7()),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  bodyMd: text("body_md").notNull(),
+  mediaUrl: text("media_url"),
+  level: integer("level").notNull().default(1),
+  ...timestamps,
+});
+
+export const recipe = pgTable(
+  "recipe",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    slug: text("slug").notNull().unique(),
+    title: text("title").notNull(),
+    subtitle: text("subtitle"),
+    tier: recipeTier("tier").notNull(),
+    originNote: text("origin_note"),
+    whyGood: text("why_good"),
+    mealTypes: textArray("meal_types"),
+    cuisine: text("cuisine"),
+    difficulty: integer("difficulty").notNull().default(1),
+    activeMinutes: integer("active_minutes").notNull(),
+    totalMinutes: integer("total_minutes").notNull(),
+    baseServings: integer("base_servings").notNull(),
+    costLevel: integer("cost_level").notNull().default(1),
+    moodTags: textArray("mood_tags"),
+    equipmentRequired: textArray("equipment_required"),
+    utensils: textArray("utensils"),
+    dietTagsComputed: textArray("diet_tags_computed"),
+    allergensComputed: textArray("allergens_computed"),
+    variations: textArray("variations"),
+    status: recipeStatus("status").notNull().default("draft"),
+    version: integer("version").notNull().default(1),
+    authorId: uuid("author_id").references(() => user.id, { onDelete: "set null" }),
+    reviewedBy: uuid("reviewed_by").references(() => user.id, { onDelete: "set null" }),
+    testedAt: timestamp("tested_at", { withTimezone: true }),
+    imageUrl: text("image_url"),
+    imageAlt: text("image_alt"),
+    platingTip: text("plating_tip"),
+    leftoversNote: text("leftovers_note"),
+    storageNote: text("storage_note"),
+    safetyNote: text("safety_note"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [index("recipe_status_idx").on(t.status)],
+);
+
+export const recipeIngredientGroup = pgTable(
+  "recipe_ingredient_group",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    position: integer("position").notNull(),
+  },
+  (t) => [index("rig_recipe_idx").on(t.recipeId)],
+);
+
+export const recipeIngredient = pgTable(
+  "recipe_ingredient",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    groupId: uuid("group_id").references(() => recipeIngredientGroup.id, { onDelete: "set null" }),
+    ingredientId: uuid("ingredient_id")
+      .notNull()
+      .references(() => ingredient.id, { onDelete: "restrict" }),
+    quantity: numeric("quantity", { mode: "number" }),
+    unit: measureUnit("unit").notNull(),
+    quantityG: numeric("quantity_g", { mode: "number" }),
+    prepNote: text("prep_note"),
+    importance: ingredientImportance("importance").notNull(),
+    role: ingredientRole("role").notNull(),
+    scales: boolean("scales").notNull().default(true),
+    position: integer("position").notNull(),
+  },
+  (t) => [index("ri_recipe_idx").on(t.recipeId), index("ri_ingredient_idx").on(t.ingredientId)],
+);
+
+export const recipeStep = pgTable(
+  "recipe_step",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    textShort: text("text_short").notNull(),
+    textBeginner: text("text_beginner").notNull(),
+    /** Passo com fogo/forno precisa de sinal sensorial (regra 8.2). */
+    isCooking: boolean("is_cooking").notNull().default(false),
+    sensoryCue: text("sensory_cue"),
+    timerSeconds: integer("timer_seconds"),
+    techniqueId: uuid("technique_id").references(() => technique.id, { onDelete: "set null" }),
+    warning: text("warning"),
+    commonMistake: text("common_mistake"),
+    ingredientIds: uuid("ingredient_ids")
+      .array()
+      .notNull()
+      .default(sql`'{}'::uuid[]`),
+    imageUrl: text("image_url"),
+  },
+  (t) => [index("rs_recipe_idx").on(t.recipeId)],
+);
+
+export const seasoningTip = pgTable(
+  "seasoning_tip",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    ingredientId: uuid("ingredient_id").references(() => ingredient.id, { onDelete: "set null" }),
+    label: text("label").notNull(),
+    why: text("why").notNull(),
+    optionalUpgrade: boolean("optional_upgrade").notNull().default(false),
+    position: integer("position").notNull(),
+  },
+  (t) => [index("st_recipe_idx").on(t.recipeId)],
+);
+
+export const ingredientSubstitution = pgTable(
+  "ingredient_substitution",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    fromIngredientId: uuid("from_ingredient_id")
+      .notNull()
+      .references(() => ingredient.id, { onDelete: "cascade" }),
+    toIngredientId: uuid("to_ingredient_id")
+      .notNull()
+      .references(() => ingredient.id, { onDelete: "cascade" }),
+    contextRole: ingredientRole("context_role"),
+    ratio: numeric("ratio", { mode: "number" }).notNull().default(1),
+    ratioNote: text("ratio_note"),
+    flavorNote: text("flavor_note"),
+    extraStep: text("extra_step"),
+    quality: integer("quality").notNull().default(2),
+  },
+  (t) => [index("sub_from_idx").on(t.fromIngredientId)],
+);
+
+export const recipePairing = pgTable(
+  "recipe_pairing",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    pairedRecipeId: uuid("paired_recipe_id").references(() => recipe.id, { onDelete: "cascade" }),
+    pairedText: text("paired_text"),
+    kind: pairingKind("kind").notNull(),
+  },
+  (t) => [index("pairing_recipe_idx").on(t.recipeId)],
+);
+
+export const auditLog = pgTable(
+  "audit_log",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    actorId: uuid("actor_id").references(() => user.id, { onDelete: "set null" }),
+    action: text("action").notNull(),
+    entity: text("entity").notNull(),
+    entityId: uuid("entity_id"),
+    diff: jsonb("diff"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("audit_entity_idx").on(t.entity, t.entityId)],
 );

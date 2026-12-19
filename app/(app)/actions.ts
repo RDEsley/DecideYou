@@ -2,7 +2,8 @@
 
 import { refresh } from "next/cache";
 import { requireUser } from "@/lib/auth/session";
-import { revokeHealthConsent, savePreferences } from "@/lib/preferences/repo";
+import { z } from "zod";
+import { revokeHealthConsent, savePreferences, setDensity } from "@/lib/preferences/repo";
 import { preferencesSchema } from "@/lib/validators/preferences";
 
 export type ActionResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
@@ -33,5 +34,14 @@ export async function revokeHealthConsentAction(): Promise<ActionResult> {
   const user = await requireUser();
   await revokeHealthConsent(user.id);
   refresh();
+  return { ok: true };
+}
+
+/** Densidade de leitura padrão (Modo Iniciante / Já cozinho), trocada direto na receita. */
+export async function setDensityAction(density: unknown): Promise<ActionResult> {
+  const user = await requireUser();
+  const parsed = z.enum(["beginner", "expert"]).safeParse(density);
+  if (!parsed.success) return { ok: false, error: "Valor inválido." };
+  await setDensity(user.id, parsed.data);
   return { ok: true };
 }

@@ -8,6 +8,7 @@ import { getPreferences } from "@/lib/preferences/repo";
 
 const nav = [
   { href: "/hoje", label: "Hoje" },
+  { href: "/receitas", label: "Receitas" },
   { href: "/perfil", label: "Perfil" },
 ] as const;
 
@@ -17,14 +18,19 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       <header className="border-b-2 border-ink bg-bg">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/hoje" aria-label="DecideYou, ir para Hoje" className="rounded-xl">
-            <Logo markClassName="h-9 w-9" />
+            <span className="hidden sm:block">
+              <Logo markClassName="h-9 w-9" />
+            </span>
+            <span className="sm:hidden">
+              <Logo variant="mark" markClassName="h-9 w-9" />
+            </span>
           </Link>
-          <nav aria-label="Principal" className="flex items-center gap-1">
+          <nav aria-label="Principal" className="flex items-center gap-0.5 sm:gap-1">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-11 items-center rounded-full px-3 font-display font-bold hover:bg-surface-2"
+                className="inline-flex min-h-11 items-center rounded-full px-2.5 font-display font-bold hover:bg-surface-2 sm:px-3"
               >
                 {item.label}
               </Link>

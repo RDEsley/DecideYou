@@ -1,0 +1,150 @@
+import { Eye } from "lucide-react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { RecipeBody } from "@/components/recipe/recipe-body";
+import {
+  Badge,
+  DIET_LABEL,
+  Difficulty,
+  formatMinutes,
+  MEAL_LABEL,
+  RecipeImage,
+  TIER_LABEL,
+} from "@/components/recipe/recipe-meta";
+import { getCurrentUser } from "@/lib/auth/session";
+import { getRecipe } from "@/lib/catalog/queries";
+import { STATUS_LABEL } from "@/lib/engine/catalogo";
+import { getDensity } from "@/lib/preferences/repo";
+
+const SLUG = /^[a-z0-9-]{1,80}$/;
+
+export async function generateMetadata({ params }: PageProps<"/receita/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const recipe = SLUG.test(slug) ? await getRecipe(slug) : null;
+  if (!recipe || recipe.status !== "published") return { title: "Receita" };
+  return { title: recipe.title, description: recipe.whyGood ?? recipe.subtitle ?? undefined };
+}
+
+export default function RecipePage({ params }: PageProps<"/receita/[slug]">) {
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <Suspense fallback={<div className="h-[70vh] animate-pulse rounded-card bg-surface-2" />}>
+        <Recipe params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params"] }) {
+  const user = await getCurrentUser(); // headers() antes do banco
+  const { slug } = await params;
+  if (!SLUG.test(slug)) notFound();
+  const recipe = await getRecipe(slug);
+  if (!recipe) notFound();
+  const isPreview = recipe.status !== "published";
+  // Fora de "publicada", só admin vê (pré-visualização da curadoria).
+  if (isPreview && user?.role !== "admin") notFound();
+  const density = user ? await getDensity(user.id) : null;
+  const diets = recipe.dietTagsComputed.filter((d) => DIET_LABEL[d]);
+
+  return (
+    <article className="space-y-6">
+      {isPreview ? (
+        <p className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-accent px-4 py-3 font-display font-bold text-[#2B2118]">
+          <Eye className="h-5 w-5" aria-hidden /> Pré-visualização ({STATUS_LABEL[recipe.status]}): só admins veem esta
+          página.
+        </p>
+      ) : null}
+
+      <header className="cartoon grid overflow-hidden rounded-card bg-surface md:grid-cols-2">
+        <RecipeImage
+          src={recipe.imageUrl}
+          alt={recipe.imageAlt}
+          title={recipe.title}
+          priority
+          className="aspect-[4/3] border-b-2 border-ink md:aspect-auto md:min-h-80 md:border-r-2 md:border-b-0"
+          sizes="(min-width: 768px) 50vw, 100vw"
+        />
+        <div className="flex flex-col gap-4 p-6">
+          <div className="flex flex-wrap gap-1.5">
+            <Badge tone={recipe.tier === "classic" ? "accent" : "neutral"}>{TIER_LABEL[recipe.tier]}</Badge>
+            {recipe.mealTypes.map((m) => (
+              <Badge key={m}>{MEAL_LABEL[m] ?? m}</Badge>
+            ))}
+          </div>
+          <div>
+            <h1 className="font-display text-4xl leading-tight font-extrabold">{recipe.title}</h1>
+            {recipe.subtitle ? <p className="mt-1 text-lg text-muted">{recipe.subtitle}</p> : null}
+            {recipe.originNote ? <p className="mt-1 text-sm font-bold text-muted">{recipe.originNote}</p> : null}
+          </div>
+          {recipe.whyGood ? (
+            <p className="rounded-2xl border-2 border-ink bg-surface-2 p-4">
+              <strong className="font-display">Por que é boa: </strong>
+              {recipe.whyGood}
+            </p>
+          ) : null}
+          <dl className="mt-auto grid grid-cols-2 gap-3 text-sm lg:grid-cols-4">
+            <Fact label="Tempo ativo" value={formatMinutes(recipe.activeMinutes)} />
+            <Fact label="Tempo total" value={formatMinutes(recipe.totalMinutes)} />
+            <Fact label="Rende" value={`${recipe.baseServings} ${recipe.baseServings > 1 ? "porções" : "porção"}`} />
+            <div>
+              <dt className="text-muted">Dificuldade</dt>
+              <dd className="font-display font-bold">
+                <Difficulty level={recipe.difficulty} />
+              </dd>
+            </div>
+          </dl>
+          {diets.length || recipe.allergensComputed.length ? (
+            <p className="text-sm">
+              {diets.length ? <span className="font-bold">{diets.map((d) => DIET_LABEL[d]).join(" · ")}</span> : null}
+              {recipe.allergensComputed.length ? (
+                <span className="block text-muted">
+                  Contém: {recipe.allergensComputed.map((a) => ALLERGEN_TEXT[a] ?? a).join(", ")}.
+                </span>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
+      </header>
+
+      <RecipeBody
+        baseServings={recipe.baseServings}
+        groups={recipe.groups}
+        utensils={recipe.utensils}
+        seasonings={recipe.seasonings}
+        variations={recipe.variations}
+        steps={recipe.steps}
+        platingTip={recipe.platingTip}
+        pairings={recipe.pairings}
+        leftoversNote={recipe.leftoversNote}
+        storageNote={recipe.storageNote}
+        safetyNote={recipe.safetyNote}
+        nutrition={recipe.nutrition}
+        initialDensity={density}
+        loggedIn={Boolean(user)}
+      />
+    </article>
+  );
+}
+
+const ALLERGEN_TEXT: Record<string, string> = {
+  milk: "leite",
+  egg: "ovo",
+  wheat_gluten: "trigo/glúten",
+  peanut: "amendoim",
+  tree_nuts: "castanhas",
+  soy: "soja",
+  fish: "peixe",
+  shellfish: "crustáceos",
+  sesame: "gergelim",
+};
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <dt className="text-muted">{label}</dt>
+      <dd className="font-display font-bold">{value}</dd>
+    </div>
+  );
+}
