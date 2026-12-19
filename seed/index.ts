@@ -1,12 +1,21 @@
 import { INGREDIENTS } from "./ingredientes";
+import { ALMOCO } from "./receitas-almoco";
+import { CAFE } from "./receitas-cafe";
+import { DOCES } from "./receitas-doces";
+import { JANTAR } from "./receitas-jantar";
+import { LANCHE } from "./receitas-lanche";
 import { RECIPES_1 } from "./receitas-1";
 import { RECIPES_2 } from "./receitas-2";
-import { SUBSTITUTIONS } from "./substituicoes";
-import { TECHNIQUES } from "./tecnicas";
+import { SUBSTITUTIONS as SUBSTITUTIONS_1 } from "./substituicoes";
+import { SUBSTITUTIONS_2 } from "./substituicoes-2";
+import { TECHNIQUES as TECHNIQUES_1 } from "./tecnicas";
+import { TECHNIQUES_2 } from "./tecnicas-2";
 import type { SeedRecipe } from "./types";
 
-export { INGREDIENTS, SUBSTITUTIONS, TECHNIQUES };
-export const RECIPES: SeedRecipe[] = [...RECIPES_1, ...RECIPES_2];
+export { INGREDIENTS };
+export const TECHNIQUES = [...TECHNIQUES_1, ...TECHNIQUES_2];
+export const SUBSTITUTIONS = [...SUBSTITUTIONS_1, ...SUBSTITUTIONS_2];
+export const RECIPES: SeedRecipe[] = [...RECIPES_1, ...RECIPES_2, ...CAFE, ...ALMOCO, ...LANCHE, ...JANTAR, ...DOCES];
 
 /** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */
 export function validateSeed(): string[] {
@@ -48,6 +57,14 @@ export function validateSeed(): string[] {
       for (const x of g.items)
         if (x.unit !== "a_gosto" && x.unit !== "pitada" && x.g == null) problems.push(`${r.slug}: ${x.i} sem gramas`);
   }
+  dup(
+    TECHNIQUES.map((t) => t.slug),
+    "técnica",
+  );
+  dup(
+    SUBSTITUTIONS.map((s) => `${s.from} → ${s.to} (${s.role ?? "geral"})`),
+    "troca",
+  );
   for (const s of SUBSTITUTIONS) {
     if (!ing.has(s.from) || !ing.has(s.to)) problems.push(`troca com ingrediente inexistente: ${s.from} → ${s.to}`);
     if (s.from === s.to) problems.push(`troca para si mesmo: ${s.from}`);

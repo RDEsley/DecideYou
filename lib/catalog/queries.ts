@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, desc, eq } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db/client";
 import { publishBlockers } from "@/lib/engine/catalogo";
@@ -19,9 +19,11 @@ export type RecipeCard = {
   dietTags: readonly string[];
   imageUrl: string | null;
   imageAlt: string | null;
+  /** Uma pessoa já cozinhou e revisou. */
+  tested: boolean;
 };
 
-const cardColumns = {
+export const cardColumns = {
   slug: s.recipe.slug,
   title: s.recipe.title,
   subtitle: s.recipe.subtitle,
@@ -32,6 +34,7 @@ const cardColumns = {
   dietTags: s.recipe.dietTagsComputed,
   imageUrl: s.recipe.imageUrl,
   imageAlt: s.recipe.imageAlt,
+  tested: sql<boolean>`${s.recipe.testedAt} is not null`,
 };
 
 /** Receitas publicadas (vitrine pública). Cache compartilhado, invalidado ao publicar. */
@@ -160,7 +163,6 @@ export async function loadRecipe(slug: string) {
     })),
     nutrition,
     blockers: publishBlockers({
-      status: recipe.status,
       whyGood: recipe.whyGood,
       platingTip: recipe.platingTip,
       imageUrl: recipe.imageUrl,

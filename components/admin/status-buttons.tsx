@@ -11,39 +11,45 @@ const ACTIONS: Record<Status, { to: Status; label: string; variant: "primary" | 
   draft: [{ to: "in_review", label: "Enviar para revisão", variant: "primary" }],
   in_review: [
     { to: "tested", label: "Cozinhei e revisei", variant: "primary" },
+    { to: "published", label: "Publicar sem testar", variant: "outline" },
     { to: "draft", label: "Voltar a rascunho", variant: "ghost" },
   ],
   tested: [
     { to: "published", label: "Publicar", variant: "primary" },
     { to: "in_review", label: "Voltar à revisão", variant: "ghost" },
   ],
-  published: [{ to: "archived", label: "Arquivar", variant: "outline" }],
+  published: [
+    { to: "tested", label: "Cozinhei e revisei", variant: "primary" },
+    { to: "archived", label: "Arquivar", variant: "outline" },
+  ],
   archived: [{ to: "in_review", label: "Reabrir revisão", variant: "outline" }],
 };
 
-export function StatusButtons({ slug, status }: { slug: string; status: Status }) {
+export function StatusButtons({ slug, status, tested }: { slug: string; status: Status; tested: boolean }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<{ text: string; blockers?: string[] } | null>(null);
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-2">
-        {ACTIONS[status].map((a) => (
-          <Button
-            key={a.to}
-            size="sm"
-            variant={a.variant}
-            disabled={pending}
-            onClick={() =>
-              startTransition(async () => {
-                setError(null);
-                const r = await changeRecipeStatus({ slug, to: a.to });
-                if (!r.ok) setError({ text: r.error, blockers: r.blockers });
-              })
-            }
-          >
-            {a.label}
-          </Button>
-        ))}
+        {ACTIONS[status]
+          .filter((a) => !(status === "published" && tested && a.to === "tested"))
+          .map((a) => (
+            <Button
+              key={a.to}
+              size="sm"
+              variant={a.variant}
+              disabled={pending}
+              onClick={() =>
+                startTransition(async () => {
+                  setError(null);
+                  const r = await changeRecipeStatus({ slug, to: a.to });
+                  if (!r.ok) setError({ text: r.error, blockers: r.blockers });
+                })
+              }
+            >
+              {a.label}
+            </Button>
+          ))}
       </div>
       {error ? (
         <Alert tone="error">

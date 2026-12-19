@@ -27,6 +27,7 @@ export function RecipeCard({
         <div className="flex flex-wrap gap-1.5">
           <Badge tone={recipe.tier === "classic" ? "accent" : "neutral"}>{TIER_LABEL[recipe.tier]}</Badge>
           {challenge ? <Badge tone="accent">Desafio</Badge> : null}
+          {recipe.tested ? null : <Badge>Ainda não testada</Badge>}
           {diets.map((d) => (
             <Badge key={d}>{DIET_LABEL[d]}</Badge>
           ))}

@@ -10,8 +10,9 @@ export default function TermsPage() {
 
       <h2>O serviço</h2>
       <p>
-        O DecideYou sugere refeições e guia o preparo de receitas. As receitas do acervo são escritas e testadas pela
-        nossa equipe; sugestões geradas por inteligência artificial, quando existirem, vêm sempre identificadas.
+        O DecideYou sugere refeições e guia o preparo de receitas. As receitas do acervo são escritas para o app, com
+        apoio de ferramentas de inteligência artificial, e as que ninguém cozinhou ainda levam o selo “Ainda não
+        testada”; sugestões geradas na hora por inteligência artificial, quando existirem, vêm sempre identificadas.
       </p>
 
       <h2>Sua conta</h2>

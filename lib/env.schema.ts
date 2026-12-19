@@ -29,7 +29,8 @@ export function parseServerEnv(source: Record<string, string | undefined>): Serv
     const issues = result.error.issues.map((i) => `  • ${i.path.join(".")}: ${i.message}`).join("\n");
     throw new Error(`Variáveis de ambiente inválidas ou ausentes:\n${issues}\nVeja .env.example.`);
   }
-  if (result.data.NODE_ENV === "production" && !result.data.RESEND_API_KEY) {
+  // Na Vercel o site sobe sem a chave, com o cadastro por e-mail fechado (ver isEmailReady).
+  if (result.data.NODE_ENV === "production" && !result.data.RESEND_API_KEY && source.VERCEL !== "1") {
     throw new Error("RESEND_API_KEY é obrigatória em produção (verificação de e-mail).");
   }
   return result.data;

@@ -20,6 +20,8 @@ export type SeedIngredient = {
   diet?: string[];
   /** Por 100 g: kcal, proteína, carboidrato, gordura, fibra, sódio (mg). Valores aproximados. */
   n?: [number, number, number, number, number, number];
+  /** Número do alimento na TACO (4ª ed.), quando `n` veio de lá. Sem ele, o valor é aproximado. */
+  taco?: number;
   state?: "cru" | "cozido" | "pronto";
 };
 

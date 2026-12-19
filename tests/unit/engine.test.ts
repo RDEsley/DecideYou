@@ -132,7 +132,6 @@ describe("selos de dieta e alergênicos", () => {
 
 describe("publishBlockers (nada de receita boba)", () => {
   const ok: PublishCheckInput = {
-    status: "tested",
     whyGood: "Cebola dourada devagar.",
     platingTip: "Salsinha por cima.",
     imageUrl: null,
@@ -145,14 +144,13 @@ describe("publishBlockers (nada de receita boba)", () => {
     ],
   };
 
-  it("receita completa e testada pode publicar", () => {
+  it("receita com conteúdo completo pode publicar", () => {
     expect(publishBlockers(ok)).toEqual([]);
   });
 
   it("lista tudo o que falta", () => {
     const blockers = publishBlockers({
       ...ok,
-      status: "in_review",
       whyGood: " ",
       platingTip: null,
       imageUrl: "/x.jpg",
@@ -160,6 +158,6 @@ describe("publishBlockers (nada de receita boba)", () => {
       seasoningTipsCount: 1,
       ingredients: [{ name: "Leite", unit: "xicara", quantityG: null }],
     });
-    expect(blockers).toHaveLength(8);
+    expect(blockers).toHaveLength(7);
   });
 });

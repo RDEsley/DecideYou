@@ -6,8 +6,8 @@ describe("seed do catálogo", () => {
     expect(validateSeed()).toEqual([]);
   });
 
-  it("tem 10 receitas cobrindo as refeições do dia", () => {
-    expect(RECIPES).toHaveLength(10);
+  it("tem 60 receitas ou mais, cobrindo as refeições do dia", () => {
+    expect(RECIPES.length).toBeGreaterThanOrEqual(60);
     const meals = new Set(RECIPES.flatMap((r) => r.meals));
     for (const m of ["breakfast", "lunch", "snack", "dinner", "supper"]) expect(meals.has(m as never)).toBe(true);
   });

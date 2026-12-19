@@ -19,7 +19,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             </span>
           </Link>
           <nav aria-label="Principal" className="flex items-center gap-0.5 sm:gap-2">
-            <ButtonLink href="/receitas" variant="ghost" size="sm">
+            <ButtonLink href="/receitas" variant="ghost" size="sm" className="max-[359px]:px-2">
               Receitas
             </ButtonLink>
             <Suspense fallback={<GuestNav />}>

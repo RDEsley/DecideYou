@@ -190,3 +190,22 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 
 - **Experimentar sem conta** (despensa local do visitante) e **avisos por push** (validade e refeição planejada). O push
   precisa de um agendador, então depende do deploy.
+
+## D-027 — Publicar antes de testar, com selo visível
+
+- **Contexto:** a regra anterior escondia toda receita que ninguém cozinhou. Com o acervo pronto, o app ficava vazio.
+- **Decisão:** a checagem de conteúdo continua obrigatória; o teste na cozinha deixa de bloquear e vira informação.
+  Sem `tested_at`, o cartão mostra “Ainda não testada” e a página explica como se guiar. “Cozinhei e revisei” tira o
+  selo sem tirar a receita do ar.
+- **Consequência:** muda a D-013 e a regra do acervo pequeno. Ninguém lê “testada” onde não houve teste.
+
+## D-028 — Nutrição da TACO na segunda leva
+
+- **Decisão:** 52 dos 75 ingredientes novos usam a TACO (4ª edição, NEPA/Unicamp), com o número do alimento guardado em
+  `nutrition_ref_id`. Os outros seguem como `manual`, junto com a primeira leva (D-014).
+
+## D-029 — Deploy sem chave de e-mail fecha o cadastro
+
+- **Decisão:** na Vercel, sem `RESEND_API_KEY`, o site sobe com as receitas abertas e o cadastro por e-mail fechado, no
+  servidor e na tela. Fora da Vercel, produção sem a chave continua sendo erro.
+- **Consequência:** a vitrine não depende de domínio de e-mail, e ninguém cria conta que não consegue confirmar.

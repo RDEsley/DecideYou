@@ -1,3 +1,4 @@
+import { INGREDIENTS_2 } from "./ingredientes-2";
 import type { SeedIngredient } from "./types";
 
 /**
@@ -596,4 +597,5 @@ export const INGREDIENTS: SeedIngredient[] = [
     diet: ["animal", "dairy"],
     n: [257, 9.6, 2.4, 23.4, 0, 558],
   },
+  ...INGREDIENTS_2,
 ];

@@ -1,4 +1,4 @@
-import { Eye } from "lucide-react";
+import { Eye, FlaskConical } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
 
 export default function RecipePage({ params }: PageProps<"/receita/[slug]">) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <Suspense fallback={<div className="h-[70vh] animate-pulse rounded-card bg-surface-2" />}>
         <Recipe params={params} />
       </Suspense>
-    </div>
+    </main>
   );
 }
 
@@ -65,6 +65,15 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
         <p className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-accent px-4 py-3 font-display font-bold text-[#2B2118]">
           <Eye className="h-5 w-5" aria-hidden /> Pré-visualização ({STATUS_LABEL[recipe.status]}): só admins veem esta
           página.
+        </p>
+      ) : null}
+      {!isPreview && !recipe.testedAt ? (
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-surface-2 px-4 py-3">
+          <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
+          <span>
+            <strong className="font-display">Ainda não testada na nossa cozinha.</strong> Use os sinais de ponto mais do
+            que o relógio e prove antes de ajustar o sal.
+          </span>
         </p>
       ) : null}
 

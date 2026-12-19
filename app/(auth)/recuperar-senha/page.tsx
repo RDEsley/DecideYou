@@ -3,6 +3,9 @@ import Link from "next/link";
 import { AuthCard } from "@/components/auth/auth-card";
 import { ForgotPasswordForm } from "@/components/auth/recovery-forms";
 
+import { Alert } from "@/components/ui/alert";
+import { isEmailReady } from "@/lib/env";
+
 export const metadata: Metadata = { title: "Recuperar senha" };
 
 export default function ForgotPasswordPage() {
@@ -16,7 +19,11 @@ export default function ForgotPasswordPage() {
         </Link>
       }
     >
-      <ForgotPasswordForm />
+      {isEmailReady() ? (
+        <ForgotPasswordForm />
+      ) : (
+        <Alert tone="info">A recuperação por e-mail ainda não está aberta.</Alert>
+      )}
     </AuthCard>
   );
 }

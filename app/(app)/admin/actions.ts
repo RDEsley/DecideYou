@@ -9,12 +9,12 @@ import { db, schema } from "@/lib/db/client";
 
 type Status = "draft" | "in_review" | "tested" | "published" | "archived";
 
-/** Fluxo de curadoria: só estas transições existem. */
+/** Fluxo de curadoria: só estas transições existem. Publicada → testada só registra o teste, sem tirar do ar. */
 const TRANSITIONS: Record<Status, Status[]> = {
   draft: ["in_review"],
-  in_review: ["tested", "draft"],
+  in_review: ["tested", "published", "draft"],
   tested: ["published", "in_review"],
-  published: ["archived"],
+  published: ["tested", "archived"],
   archived: ["in_review"],
 };
 
@@ -43,11 +43,12 @@ export async function changeRecipeStatus(raw: unknown): Promise<StatusResult> {
   }
 
   const now = new Date();
+  const status = recipe.status === "published" && to === "tested" ? "published" : to;
   await db().transaction(async (tx) => {
     await tx
       .update(schema.recipe)
       .set({
-        status: to,
+        status,
         ...(to === "tested" ? { testedAt: now, reviewedBy: admin.id } : {}),
         ...(to === "published" ? { publishedAt: now, version: recipe.version + 1 } : {}),
       })

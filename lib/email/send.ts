@@ -12,9 +12,8 @@ type Mail = { to: string; subject: string; heading: string; body: string; cta: {
 export async function sendMail({ to, subject, heading, body, cta }: Mail): Promise<void> {
   const { RESEND_API_KEY, EMAIL_FROM, NODE_ENV } = env();
   if (!RESEND_API_KEY) {
-    if (NODE_ENV !== "production") {
-      console.info(`\n[dev] E-mail "${subject}" — link: ${cta.url}\n`);
-    }
+    if (NODE_ENV === "production") throw new Error("Envio de e-mail não configurado.");
+    console.info(`\n[dev] E-mail "${subject}" — link: ${cta.url}\n`);
     return;
   }
   const resend = new Resend(RESEND_API_KEY);

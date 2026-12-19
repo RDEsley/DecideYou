@@ -16,8 +16,8 @@ export default function AdminRecipesPage() {
       <header>
         <h1 className="font-display text-3xl font-extrabold">Curadoria de receitas</h1>
         <p className="text-muted">
-          Fluxo: rascunho → em revisão → testada → publicada. Só publica com a checagem completa e depois que uma pessoa
-          cozinhou.
+          Só publica com a checagem completa. Enquanto ninguém cozinhou, a receita aparece com o selo “Ainda não
+          testada”.
         </p>
       </header>
       <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
@@ -34,8 +34,7 @@ async function RecipeTable() {
   return (
     <ul className="space-y-4">
       {rows.map((r, i) => {
-        // "Precisa testar" é a etapa que os botões resolvem; o resto é conteúdo.
-        const blockers = (details[i]?.blockers ?? []).filter((b) => !b.startsWith("Uma pessoa precisa"));
+        const blockers = details[i]?.blockers ?? [];
         return (
           <li key={r.id} className="cartoon space-y-3 rounded-card bg-surface p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -47,7 +46,10 @@ async function RecipeTable() {
                 </h2>
                 <p className="text-sm text-muted">/{r.slug}</p>
               </div>
-              <Badge tone={r.status === "published" ? "accent" : "neutral"}>{STATUS_LABEL[r.status]}</Badge>
+              <Badge tone={r.status === "published" ? "accent" : "neutral"}>
+                {STATUS_LABEL[r.status]}
+                {r.status === "published" && !r.tested ? ", sem teste" : ""}
+              </Badge>
             </div>
             {blockers.length ? (
               <div className="text-sm">
@@ -66,7 +68,7 @@ async function RecipeTable() {
                 receita boba”.
               </p>
             )}
-            <StatusButtons slug={r.slug} status={r.status} />
+            <StatusButtons slug={r.slug} status={r.status} tested={r.tested} />
           </li>
         );
       })}

@@ -1,4 +1,5 @@
 import "server-only";
+import { cardColumns } from "@/lib/catalog/queries";
 import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 import type { ReasonCode, TasteSignals } from "@/lib/engine/gosto";
@@ -115,22 +116,9 @@ export async function logCook(userId: string, report: CookReport): Promise<void>
   });
 }
 
-const card = {
-  slug: s.recipe.slug,
-  title: s.recipe.title,
-  subtitle: s.recipe.subtitle,
-  tier: s.recipe.tier,
-  difficulty: s.recipe.difficulty,
-  totalMinutes: s.recipe.totalMinutes,
-  mealTypes: s.recipe.mealTypes,
-  dietTags: s.recipe.dietTagsComputed,
-  imageUrl: s.recipe.imageUrl,
-  imageAlt: s.recipe.imageAlt,
-};
-
 export async function listFavorites(userId: string) {
   return db()
-    .select(card)
+    .select(cardColumns)
     .from(s.favorite)
     .innerJoin(s.recipe, eq(s.recipe.id, s.favorite.recipeId))
     .where(and(eq(s.favorite.userId, userId), eq(s.recipe.status, "published")))

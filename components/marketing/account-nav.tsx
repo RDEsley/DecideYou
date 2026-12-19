@@ -19,7 +19,7 @@ export async function AccountNav() {
 export function GuestNav() {
   return (
     <>
-      <ButtonLink href="/entrar" variant="ghost" size="sm">
+      <ButtonLink href="/entrar" variant="ghost" size="sm" className="max-[359px]:px-2">
         Entrar
       </ButtonLink>
       <ButtonLink href="/cadastrar" size="sm">

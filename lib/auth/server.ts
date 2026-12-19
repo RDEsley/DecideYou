@@ -6,7 +6,7 @@ import { nextCookies } from "better-auth/next-js";
 import { db, schema } from "@/lib/db/client";
 import { uuidv7 } from "@/lib/db/uuid";
 import { sendMail } from "@/lib/email/send";
-import { env, isGoogleEnabled } from "@/lib/env";
+import { env, isEmailReady, isGoogleEnabled } from "@/lib/env";
 import { checkPassword, MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "./password-policy";
 
 const PASSWORD_PATHS = new Set(["/sign-up/email", "/reset-password", "/change-password"]);
@@ -47,6 +47,7 @@ function createAuth() {
     },
     emailAndPassword: {
       enabled: true,
+      disableSignUp: !isEmailReady(),
       requireEmailVerification: true,
       minPasswordLength: MIN_PASSWORD_LENGTH,
       maxPasswordLength: MAX_PASSWORD_LENGTH,

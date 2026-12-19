@@ -26,14 +26,14 @@ Todo dia a mesma pergunta: _“o que eu faço hoje?”_. Apps de receita entrega
 indecisão), quantidades que não batem e passos que assumem que você já sabe cozinhar. O DecideYou aposta no
 contrário:
 
-| Problema comum                      | Como o DecideYou resolve                                                           |
-| ----------------------------------- | ---------------------------------------------------------------------------------- |
-| Catálogo infinito, paralisia        | **3 sugestões** por vez e o botão **“Decide pra mim”** (decisão em 1 toque)        |
-| Falta um ingrediente, receita morre | **Motor de faltas e trocas** com hierarquia: opcional nunca derruba o prato        |
-| Passo a passo para quem já sabe     | **Duas densidades** de leitura (Iniciante / Já cozinho) com técnicas em acordeão   |
-| Mudei as porções, o resto não mudou | **Porções que se propagam**: receita, lista de compras e nutrição juntas           |
-| Nutrição “de cabeça”                | **Nutrição com fonte** (TACO/TBCA), sinalizada como estimativa                     |
-| Receitas sem padrão                 | **Acervo curado e pequeno**, escrito do zero, testado por humano antes de publicar |
+| Problema comum                      | Como o DecideYou resolve                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| Catálogo infinito, paralisia        | **3 sugestões** por vez e o botão **“Decide pra mim”** (decisão em 1 toque)      |
+| Falta um ingrediente, receita morre | **Motor de faltas e trocas** com hierarquia: opcional nunca derruba o prato      |
+| Passo a passo para quem já sabe     | **Duas densidades** de leitura (Iniciante / Já cozinho) com técnicas em acordeão |
+| Mudei as porções, o resto não mudou | **Porções que se propagam**: receita, lista de compras e nutrição juntas         |
+| Nutrição “de cabeça”                | **Nutrição com fonte** (TACO/TBCA), sinalizada como estimativa                   |
+| Receitas sem padrão                 | **65 receitas no mesmo formato**, com selo honesto enquanto ninguém cozinhou     |
 
 ## Telas
 
@@ -77,7 +77,7 @@ lib/
   engine/           regras puras e testadas: porções e medidas caseiras, nutrição, selos, checagem de publicação
   validators/       schemas Zod
 drizzle/            migrations SQL versionadas
-seed/               ingredientes, técnicas e 10 receitas de exemplo escritas do zero
+seed/               141 ingredientes, 43 técnicas, 104 trocas e 65 receitas
 docs/               decisões, segurança, design, acessibilidade, curadoria
 tests/              unit/ (Vitest) e e2e/ (Playwright + axe)
 ```
@@ -109,7 +109,8 @@ Pré-requisitos: Node 22+, pnpm (via `corepack enable`) e um banco Postgres (rec
 pnpm install
 cp .env.example .env.local     # preencha DATABASE_URL e BETTER_AUTH_SECRET
 pnpm db:migrate                # cria as tabelas
-pnpm db:seed                   # ingredientes, técnicas e receitas de exemplo (entram "em revisão")
+pnpm db:seed                   # ingredientes, técnicas e receitas (entram "em revisão")
+pnpm db:publish                # publica as que estão em revisão, com o selo "Ainda não testada"
 pnpm dev                       # http://localhost:3000
 ```
 
@@ -132,7 +133,7 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 1 (parte 1) — Autenticação:** entrar, cadastrar, verificação de e-mail, recuperação de senha, Google
 - [x] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade (exportar, revogar, excluir)
 - [x] **Fase 2 — Catálogo e receita:** schema do catálogo, admin de curadoria, densidade, porções, técnicas, nutrição
-      (10 receitas escritas, aguardando o teste na cozinha para publicar)
+      (65 receitas publicadas; o selo “Ainda não testada” sai quando alguém cozinha e confirma)
 - [x] **Fase 3 (parte 1) — Despensa e decisão:** despensa com validade, motor de faltas e trocas, sugestões do dia, “Decide pra mim”
 - [x] **Fase 3 (parte 2) — Na cozinha:** cartas com gesto, favoritos, histórico, modo cozinha com timers e tela acesa, uso offline
 - [x] **Fase 4 (parte 1) — Planejamento:** plano da semana com sobras, lista de compras que funciona no mercado sem sinal, diário de metas

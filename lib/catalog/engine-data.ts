@@ -27,6 +27,7 @@ export type EngineRecipe = Omit<RecipeCandidate, "lines"> & {
   subtitle: string | null;
   imageUrl: string | null;
   imageAlt: string | null;
+  tested: boolean;
 };
 
 /** Tudo que os motores precisam, numa leitura só e em cache (invalidado ao publicar). */
@@ -109,6 +110,7 @@ export async function loadEngineCatalog(): Promise<{
         mealTypes: r.mealTypes,
         moodTags: r.moodTags,
         equipmentRequired: r.equipmentRequired,
+        tested: r.testedAt != null,
         dietTags: r.dietTagsComputed,
         baseServings: r.baseServings,
         nutrition: {

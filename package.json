@@ -21,7 +21,8 @@
     "prepare": "husky",
     "brand:assets": "tsx scripts/brand-assets.mts",
     "screenshots": "tsx scripts/screenshots.mts",
-    "db:seed": "tsx scripts/seed-catalog.mts"
+    "db:seed": "tsx scripts/seed-catalog.mts",
+    "db:publish": "tsx scripts/publish-catalog.mts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

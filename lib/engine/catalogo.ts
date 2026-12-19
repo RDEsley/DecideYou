@@ -29,7 +29,6 @@ export function computeAllergens(allergensPerIngredient: readonly (readonly stri
 }
 
 export type PublishCheckInput = {
-  status: string;
   whyGood: string | null;
   platingTip: string | null;
   imageUrl: string | null;
@@ -39,7 +38,10 @@ export type PublishCheckInput = {
   ingredients: { name: string; unit: string; quantityG: number | null }[];
 };
 
-/** Lista o que falta para publicar. Vazia = pode publicar. */
+/**
+ * Lista o que falta no conteúdo para publicar. Vazia = pode publicar. Ter sido cozinhada não bloqueia:
+ * sem teste, a receita sai com o selo "Ainda não testada" (docs/DECISOES.md, D-027).
+ */
 export function publishBlockers(r: PublishCheckInput): string[] {
   const out: string[] = [];
   if (!r.whyGood?.trim()) out.push("Falta o “por que essa receita é boa”.");
@@ -52,7 +54,6 @@ export function publishBlockers(r: PublishCheckInput): string[] {
     if (i.unit !== "a_gosto" && i.unit !== "pitada" && i.quantityG == null)
       out.push(`“${i.name}” está sem o peso em gramas.`);
   if (r.imageUrl && !r.imageAlt?.trim()) out.push("A foto está sem texto alternativo.");
-  if (r.status !== "tested") out.push("Uma pessoa precisa cozinhar e marcar como testada antes de publicar.");
   return out;
 }
 

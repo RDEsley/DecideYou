@@ -60,17 +60,17 @@ Escolhidas para cobrir as 5 refeições, os dois tiers, dietas e equipamentos. *
 
 Cobertura: 6 café · 8 almoço · 6 lanche · 7 jantar · 3 sobremesa/ceia · 16 clássicos e 14 simples-e-caprichados · 15 brasileiras · 15 vegetarianas (3 veganas) · 10 sem lactose · 18 sem glúten · 5 com airfryer ou micro-ondas (2 como alternativa ao forno).
 
-## Seed de exemplo (10 receitas)
+## Acervo atual (65 receitas)
 
-Escritas do zero para este projeto, nos dois modos de leitura, com técnica, temperos explicados e ponto sensorial em
-todo passo de fogo: ovos mexidos cremosos, panqueca americana, shakshuka, strogonoff de frango, frango no iogurte na
-airfryer, carbonara, risoto de cogumelos, curry de grão-de-bico, brigadeiro de colher e bruschetta.
+Textos próprios, nos dois modos de leitura, com técnica, temperos explicados e sinal de ponto em todo passo de fogo.
+As 30 da lista acima estão no acervo. Os arquivos ficam em `seed/receitas-*.ts`, por refeição, e usam a escrita curta
+de `seed/escrita.ts`: uma linha por ingrediente, com os gramas calculados a partir do peso da unidade ou da colher.
 
-Elas entram **em revisão**. O caminho até o usuário é sempre o mesmo, feito no admin (`/admin/receitas`):
+**Nenhuma foi cozinhada ainda.** Elas aparecem com o selo “Ainda não testada” e um aviso na página. O caminho de cada uma:
 
-1. Cozinhar seguindo o texto, ajustar quantidades e tempos no seed.
-2. Fotografar (ou usar a imagem do Manus aprovada) e salvar em `public/images/pratos/<slug>.jpg`; rodar `pnpm db:seed`.
-3. “Cozinhei e revisei” → **Testada**.
-4. “Publicar”: o servidor roda de novo a checagem “nada de receita boba” e só publica se estiver tudo certo.
+1. `pnpm db:seed` carrega como **em revisão** e `pnpm db:publish` publica, com o selo.
+2. Cozinhar seguindo o texto e ajustar quantidades e tempos no seed.
+3. Fotografar (ou usar a imagem aprovada), salvar em `public/images/pratos/<slug>.jpg` e rodar `pnpm db:seed`.
+4. No admin (`/admin/receitas`), “Cozinhei e revisei”: o selo sai e a receita continua no ar.
 
-As outras 20 receitas da lista seguem o mesmo formato (`seed/receitas-*.ts`) e entram depois de testadas as primeiras.
+Temperaturas seguras usadas nos textos: aves e sobras 74 °C, carne moída 71 °C, cortes inteiros e peixes 63 °C.

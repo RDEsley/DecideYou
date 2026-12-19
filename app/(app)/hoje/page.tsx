@@ -118,7 +118,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
               <p className="mt-1 text-muted">
                 {kitchen.recipes.length
                   ? "Tente outra refeição ou outro atalho, ou atualize sua despensa."
-                  : "As receitas estão sendo testadas na cozinha e aparecem aqui assim que forem publicadas."}
+                  : "As receitas estão em revisão e aparecem aqui assim que forem publicadas."}
               </p>
             </div>
           )}

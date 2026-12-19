@@ -4,7 +4,7 @@ import Link from "next/link";
 import { MailCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { authClient, authErrorMessage } from "@/lib/auth/client";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
@@ -144,6 +144,21 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
         </Button>
       </form>
     </>
+  );
+}
+
+/** Deploy sem envio de e-mail: só o Google cria conta; sem ele, avisa e leva às receitas. */
+export function GoogleOnlySignUp({ googleEnabled }: { googleEnabled: boolean }) {
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div className="space-y-5">
+      {error ? <Alert tone="error">{error}</Alert> : null}
+      <Alert tone="info">O cadastro por e-mail ainda não está aberto.</Alert>
+      {googleEnabled ? <GoogleButton callbackURL="/boas-vindas" onError={setError} /> : null}
+      <ButtonLink href="/receitas" size="lg" block>
+        Ver as receitas
+      </ButtonLink>
+    </div>
   );
 }
 
