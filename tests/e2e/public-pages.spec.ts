@@ -44,6 +44,18 @@ test("área logada redireciona para entrar", async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar\?next=%2Fhoje/);
 });
 
+test("curadoria exige login", async ({ page }) => {
+  await page.goto("/admin/receitas");
+  await expect(page).toHaveURL(/\/entrar\?next=%2Fadmin%2Freceitas/);
+});
+
+test("visitante vê o menu público com Receitas", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  await expect(nav.getByRole("link", { name: "Receitas" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "Criar conta" })).toBeVisible();
+});
+
 test("cabeçalhos de segurança presentes", async ({ request }) => {
   const res = await request.get("/entrar");
   const h = res.headers();

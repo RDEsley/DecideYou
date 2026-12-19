@@ -1,10 +1,13 @@
+import { getSessionCookie } from "better-auth/cookies";
+import { headers } from "next/headers";
 import { ButtonLink } from "@/components/ui/button";
-import { getCurrentUser } from "@/lib/auth/session";
 
-/** Visitante vê Entrar/Criar conta; quem já entrou vê o atalho para o app. */
+/**
+ * Visitante vê Entrar/Criar conta; quem tem cookie de sessão vê o atalho para o app.
+ * Checagem otimista (só o cookie, sem banco): as páginas públicas não dependem de env nem de banco.
+ */
 export async function AccountNav() {
-  const user = await getCurrentUser();
-  if (user)
+  if (getSessionCookie(await headers()))
     return (
       <ButtonLink href="/hoje" size="sm">
         Abrir o app
