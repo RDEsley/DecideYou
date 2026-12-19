@@ -54,6 +54,37 @@ test("despensa exige login", async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar\?next=%2Fdespensa/);
 });
 
+test("sem internet: abre a tela offline em vez do erro do navegador", async ({ page, context }) => {
+  await page.goto("/offline");
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.register("/sw.js");
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.goto("/termos");
+  await expect(page.getByRole("heading", { name: "Sem internet por aqui" })).toBeVisible();
+  await expect(page.getByText("Nenhuma receita guardada neste aparelho ainda.")).toBeVisible();
+});
+
+test("registrar receita cozinhada exige login e JSON", async ({ request }) => {
+  expect((await request.post("/api/cook", { data: {} })).status()).toBe(401);
+  expect((await request.post("/api/cook", { form: { a: "1" } })).status()).toBe(415);
+});
+
+test("sessão vencida cai no login, sem loop de redirecionamento", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "better-auth.session_token", value: "vencida", url: baseURL! }]);
+  await page.goto("/entrar?sessao=expirada");
+  await expect(page.getByText("Sua sessão terminou.")).toBeVisible();
+});
+
+test("favoritos e decidir exigem login", async ({ page }) => {
+  await page.goto("/favoritos");
+  await expect(page).toHaveURL(/\/entrar\?next=%2Ffavoritos/);
+  await page.goto("/decidir");
+  await expect(page).toHaveURL(/\/entrar\?next=%2Fdecidir/);
+});
+
 test("visitante vê o menu público com Receitas", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });

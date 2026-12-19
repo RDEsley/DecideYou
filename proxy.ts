@@ -5,7 +5,17 @@ import { NextResponse, type NextRequest } from "next/server";
  * Checagem otimista: sem cookie de sessão, nem tenta renderizar a área logada.
  * A autorização de verdade acontece no servidor (lib/auth/session.ts) em cada página e ação.
  */
-const PROTECTED = ["/hoje", "/boas-vindas", "/decidir", "/despensa", "/compras", "/plano", "/perfil", "/admin"];
+const PROTECTED = [
+  "/hoje",
+  "/boas-vindas",
+  "/decidir",
+  "/despensa",
+  "/favoritos",
+  "/compras",
+  "/plano",
+  "/perfil",
+  "/admin",
+];
 const AUTH_PAGES = ["/entrar", "/cadastrar"];
 
 export function proxy(request: NextRequest) {
@@ -17,7 +27,9 @@ export function proxy(request: NextRequest) {
     url.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(url);
   }
-  if (hasSession && AUTH_PAGES.includes(pathname)) {
+  // Cookie de sessão revogada ou vencida: sem esta exceção, /hoje e /entrar ficariam em loop.
+  const expired = request.nextUrl.searchParams.get("sessao") === "expirada";
+  if (hasSession && !expired && AUTH_PAGES.includes(pathname)) {
     return NextResponse.redirect(new URL("/hoje", request.url));
   }
   return NextResponse.next();

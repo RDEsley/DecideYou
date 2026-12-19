@@ -13,6 +13,7 @@ import { kitchenFor, SHORTCUTS, suggest } from "@/lib/kitchen/suggest";
 import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { labelOf, MEALS } from "@/lib/preferences/options";
 import { getPreferences } from "@/lib/preferences/repo";
+import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Hoje" };
@@ -47,11 +48,11 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
   const kitchen = await kitchenFor(user.id, now);
   const { three } = suggest(kitchen, meal, shortcut);
   const name = prefs.displayName || user.name.split(" ")[0];
-  const href = (r: string | null, a: string | null) => {
+  const href = (r: string | null, a: string | null, path = "/hoje") => {
     const q = new URLSearchParams();
     if (r) q.set("refeicao", r);
     if (a) q.set("atalho", a);
-    return q.size ? `/hoje?${q}` : "/hoje";
+    return q.size ? `${path}?${q}` : path;
   };
 
   return (
@@ -126,6 +127,9 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
         <aside className="space-y-4">
           <div className="cartoon rounded-card bg-surface p-5">
             <DecideButton meal={meal} shortcut={shortcut} titles={three.map((r) => r.title)} />
+            <ButtonLink href={href(meal, shortcut, "/decidir")} variant="outline" block>
+              Escolher nas cartas
+            </ButtonLink>
           </div>
           <nav aria-label="Atalhos" className="cartoon rounded-card bg-surface p-5">
             <h2 className="mb-3 font-display text-lg font-extrabold">Atalhos</h2>

@@ -19,6 +19,7 @@ const {
   favorite,
   recipe,
   recommendationFeedback,
+  cookLog,
 } = schema;
 
 export type StoredPreferences = PreferencesInput & { onboardingDone: boolean };
@@ -153,7 +154,7 @@ export async function revokeHealthConsent(userId: string): Promise<void> {
 /** Portabilidade (LGPD art. 18, V): tudo que guardamos sobre a pessoa, sem segredos. */
 export async function exportUserData(userId: string) {
   const d = db();
-  const [account, profile, meals, diet, equipment, health, consents, sessions, pantry, favorites, choices] =
+  const [account, profile, meals, diet, equipment, health, consents, sessions, pantry, favorites, choices, cooked] =
     await Promise.all([
       d.query.user.findFirst({ where: eq(user.id, userId) }),
       d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
@@ -197,6 +198,19 @@ export async function exportUserData(userId: string) {
         .from(recommendationFeedback)
         .innerJoin(recipe, eq(recipe.id, recommendationFeedback.recipeId))
         .where(eq(recommendationFeedback.userId, userId)),
+      d
+        .select({
+          recipe: recipe.title,
+          cookedAt: cookLog.cookedAt,
+          servings: cookLog.servings,
+          rating: cookLog.rating,
+          wouldRepeat: cookLog.wouldRepeat,
+          notes: cookLog.notes,
+          substitutionsUsed: cookLog.substitutionsUsed,
+        })
+        .from(cookLog)
+        .innerJoin(recipe, eq(recipe.id, cookLog.recipeId))
+        .where(eq(cookLog.userId, userId)),
     ]);
 
   return {
@@ -219,6 +233,7 @@ export async function exportUserData(userId: string) {
     pantry,
     favorites: favorites.map((f) => f.recipe),
     recipeChoices: choices,
+    cookHistory: cooked,
   };
 }
 

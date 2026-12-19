@@ -1,0 +1,46 @@
+"use client";
+
+import { BookOpen, Heart, Refrigerator, User, UtensilsCrossed } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+const ITEMS = [
+  { href: "/hoje", label: "Hoje", Icon: UtensilsCrossed },
+  { href: "/receitas", label: "Receitas", Icon: BookOpen },
+  { href: "/despensa", label: "Despensa", Icon: Refrigerator },
+  { href: "/favoritos", label: "Favoritos", Icon: Heart },
+  { href: "/perfil", label: "Perfil", Icon: User },
+] as const;
+
+/** Barra de abas embaixo no celular; links no cabeçalho a partir de 640 px. */
+export function AppNav() {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label="Principal"
+      className="fixed inset-x-0 bottom-0 z-20 border-t-2 border-ink bg-bg pb-[env(safe-area-inset-bottom)] sm:static sm:border-0 sm:pb-0"
+    >
+      <ul className="grid grid-cols-5 sm:flex sm:items-center sm:gap-1">
+        {ITEMS.map(({ href, label, Icon }) => {
+          const on = pathname === href || pathname.startsWith(`${href}/`);
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "flex min-h-14 flex-col items-center justify-center gap-0.5 font-display text-xs font-bold hover:bg-surface-2 sm:min-h-11 sm:rounded-full sm:px-3 sm:text-base",
+                  on && "text-primary sm:bg-surface-2 sm:text-ink",
+                )}
+              >
+                <Icon className="h-5 w-5 sm:hidden" aria-hidden />
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

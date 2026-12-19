@@ -525,3 +525,27 @@ export const recommendationFeedback = pgTable(
   },
   (t) => [index("feedback_user_idx").on(t.userId, t.createdAt)],
 );
+
+/** Histórico do que a pessoa cozinhou. O id vem do aparelho: reenviar da fila offline não duplica. */
+export const cookLog = pgTable(
+  "cook_log",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    cookedAt: timestamp("cooked_at", { withTimezone: true }).notNull().defaultNow(),
+    servings: integer("servings").notNull(),
+    /** 1 a 5; null quando a pessoa não quis avaliar. */
+    rating: integer("rating"),
+    wouldRepeat: boolean("would_repeat"),
+    notes: text("notes"),
+    substitutionsUsed: jsonb("substitutions_used").$type<{ from: string; to: string }[]>().notNull().default([]),
+  },
+  (t) => [index("cook_log_user_idx").on(t.userId, t.cookedAt)],
+);

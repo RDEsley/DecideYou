@@ -1,17 +1,12 @@
 import Link from "next/link";
+import { AppNav } from "@/components/app-nav";
+import { Pwa } from "@/components/pwa/pwa";
 import { Suspense } from "react";
 import { Logo } from "@/components/brand/logo";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { ThemeSync } from "@/components/preferences/theme-sync";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
-
-const nav = [
-  { href: "/hoje", label: "Hoje" },
-  { href: "/receitas", label: "Receitas" },
-  { href: "/despensa", label: "Despensa" },
-  { href: "/perfil", label: "Perfil" },
-] as const;
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -26,31 +21,28 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
               <Logo variant="mark" markClassName="h-9 w-9" />
             </span>
           </Link>
-          <nav aria-label="Principal" className="flex items-center sm:gap-1">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex min-h-11 items-center rounded-full px-1.5 font-display text-sm font-bold hover:bg-surface-2 max-[359px]:px-1 max-[359px]:text-xs sm:px-3 sm:text-base"
-              >
-                {item.label}
-              </Link>
-            ))}
+          <div className="flex items-center gap-1">
+            <AppNav />
             <SignOutButton />
-          </nav>
+          </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-24 sm:pb-8">{children}</main>
       <Suspense fallback={null}>
-        <SavedTheme />
+        <UserSync />
       </Suspense>
     </div>
   );
 }
 
-async function SavedTheme() {
+async function UserSync() {
   const user = await getCurrentUser();
   if (!user) return null;
   const { theme } = await getPreferences(user.id);
-  return <ThemeSync theme={theme} />;
+  return (
+    <>
+      <ThemeSync theme={theme} />
+      <Pwa userId={user.id} />
+    </>
+  );
 }

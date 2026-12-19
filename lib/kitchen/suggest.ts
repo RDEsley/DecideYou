@@ -2,6 +2,8 @@ import "server-only";
 import { loadEngineCatalog, type EngineRecipe } from "@/lib/catalog/engine-data";
 import type { EngineContext } from "@/lib/engine/faltas";
 import { decide, pickThree, rank, type Mood, type Ranked, type RecommendInput } from "@/lib/engine/recomendacao";
+import { recentlyCookedFor, skippedLately, tasteFor } from "@/lib/engine/gosto";
+import { getTasteSignals } from "@/lib/kitchen/history";
 import { expiringSoon, getPantryRows, pantryHas } from "@/lib/kitchen/pantry";
 import { getPreferences } from "@/lib/preferences/repo";
 
@@ -27,20 +29,26 @@ export type KitchenState = {
   input: Omit<RecommendInput, "meal" | "filters" | "rng">;
   recipes: EngineRecipe[];
   expiringNames: string[];
+  /** "Hoje não" das últimas 12 horas. */
+  skipped: ReadonlySet<string>;
+  favorites: ReadonlySet<string>;
 };
 
 /** Monta o contexto dos motores para a pessoa (preferências + despensa + catálogo). */
 export async function kitchenFor(userId: string, today: Date): Promise<KitchenState> {
-  const [catalog, prefs, rows] = await Promise.all([
+  const [catalog, prefs, rows, signals] = await Promise.all([
     loadEngineCatalog(),
     getPreferences(userId),
     getPantryRows(userId),
+    getTasteSignals(userId, today),
   ]);
   const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));
   const expiring = expiringSoon(rows, today);
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   return {
     recipes: catalog.recipes,
+    skipped: skippedLately(signals, today),
+    favorites: signals.favorites,
     expiringNames: [...expiring].map((id) => byId.get(id)?.name ?? "").filter(Boolean),
     ctx: {
       ingredients: byId,
@@ -54,6 +62,8 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
       cookingLevel: prefs.cookingLevel,
       proteinTargetG: prefs.proteinTargetG,
       expiring,
+      taste: tasteFor(catalog.recipes, signals, today),
+      recentlyCooked: recentlyCookedFor(signals, today),
     },
   };
 }
@@ -66,7 +76,10 @@ export function suggest(
   shortcut: string | null,
   rng: () => number = Math.random,
 ): { three: RankedRecipe[]; ranked: RankedRecipe[] } {
-  const ranked = rank(k.recipes, { ...k.input, meal, filters: filtersFor(shortcut), rng }, k.ctx) as RankedRecipe[];
+  const all = rank(k.recipes, { ...k.input, meal, filters: filtersFor(shortcut), rng }, k.ctx) as RankedRecipe[];
+  // Recusadas hoje só voltam se não sobrar mais nada.
+  const fresh = all.filter((r) => !k.skipped.has(r.id));
+  const ranked = fresh.length ? fresh : all;
   return { ranked, three: pickThree(ranked) as RankedRecipe[] };
 }
 

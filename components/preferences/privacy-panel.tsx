@@ -17,7 +17,10 @@ export function PrivacyPanel({ hasHealthConsent, email }: { hasHealthConsent: bo
       {status ? <Alert tone={status.tone}>{status.text}</Alert> : null}
 
       <Card title="Baixar meus dados" Icon={Download}>
-        <p>Um arquivo JSON com tudo que guardamos sobre você: conta, preferências, consentimentos e sessões.</p>
+        <p>
+          Um arquivo JSON com tudo que guardamos sobre você: conta, preferências, despensa, favoritos, histórico,
+          consentimentos e sessões.
+        </p>
         <a href="/api/me/export" className={buttonClasses({ variant: "outline" })} download>
           Baixar JSON
         </a>

@@ -149,6 +149,7 @@ export async function loadRecipe(slug: string) {
       warning: step.warning,
       commonMistake: step.commonMistake,
       technique: technique ? { slug: technique.slug, title: technique.title, body: technique.bodyMd } : null,
+      lineIds: step.ingredientIds,
       ingredients: step.ingredientIds.map((id) => ingredientName.get(id)).filter((n): n is string => Boolean(n)),
     })),
     seasonings: tips.map((t) => ({ label: t.label, why: t.why, upgrade: t.optionalUpgrade })),

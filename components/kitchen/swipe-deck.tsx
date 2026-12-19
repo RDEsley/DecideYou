@@ -1,0 +1,248 @@
+"use client";
+
+import { Check, Heart, X } from "lucide-react";
+import { AnimatePresence, motion, MotionConfig, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { favoriteAction, swipeAction } from "@/app/(app)/decidir/actions";
+import { Badge, Difficulty, Duration, RecipeImage, TIER_LABEL } from "@/components/recipe/recipe-meta";
+import { Alert } from "@/components/ui/alert";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { REASONS, reorderDeck, type DeckCard, type ReasonCode } from "@/lib/engine/gosto";
+
+export type SwipeCard = DeckCard & {
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  tier: "classic" | "simple_special";
+  difficulty: number;
+  label: string;
+  challenge: boolean;
+  favorite: boolean;
+};
+
+type Direction = "left" | "right" | "up";
+const EXIT = { left: { x: -420, rotate: -12 }, right: { x: 420, rotate: 12 }, up: { y: -520 } };
+const THRESHOLD = 110;
+
+export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
+  const router = useRouter();
+  const [deck, setDeck] = useState(cards);
+  const [exit, setExit] = useState<Direction>("left");
+  const [refused, setRefused] = useState<SwipeCard[]>([]);
+  const [asking, setAsking] = useState(false);
+  const [favorites, setFavorites] = useState(() => new Set(cards.filter((c) => c.favorite).map((c) => c.id)));
+  const [message, setMessage] = useState("");
+  const [failed, setFailed] = useState(false);
+  const top = deck[0];
+
+  const track = (promise: Promise<{ ok: boolean }>) =>
+    promise.then(
+      (r) => setFailed(!r.ok),
+      () => setFailed(true),
+    );
+
+  function accept(card: SwipeCard) {
+    setExit("right");
+    setDeck((d) => d.slice(1));
+    setMessage(`Escolhida: ${card.title}`);
+    void track(swipeAction({ recipeId: card.id, action: "accepted", reason: null }));
+    router.push(`/receita/${card.slug}`);
+  }
+
+  function refuse(card: SwipeCard) {
+    setExit("left");
+    setDeck((d) => d.slice(1));
+    setMessage(`Hoje não: ${card.title}`);
+    const streak = [...refused, card];
+    setRefused(streak);
+    if (streak.length >= 3 && deck.length > 1) setAsking(true);
+    void track(swipeAction({ recipeId: card.id, action: "skipped", reason: null }));
+  }
+
+  /** Favoritar não gasta a carta: a pessoa ainda decide se é para hoje. */
+  function favorite(card: SwipeCard) {
+    const on = !favorites.has(card.id);
+    setFavorites((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(card.id);
+      else next.delete(card.id);
+      return next;
+    });
+    setMessage(on ? `${card.title} está nos favoritos` : `${card.title} saiu dos favoritos`);
+    void track(favoriteAction({ recipeId: card.id, on }));
+  }
+
+  function answer(reason: ReasonCode | null) {
+    const last = refused.at(-1);
+    if (reason && last) {
+      setDeck((d) => reorderDeck(d, reason, refused));
+      void track(swipeAction({ recipeId: last.id, action: "skipped", reason }));
+    }
+    setRefused([]);
+    setAsking(false);
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="mx-auto max-w-sm space-y-5">
+        <p role="status" className="sr-only">
+          {message}
+        </p>
+        {failed ? <Alert tone="error">Não consegui salvar sua última escolha. Confira a internet.</Alert> : null}
+
+        {asking ? (
+          <section className="cartoon space-y-3 rounded-card bg-surface p-6 text-center" aria-labelledby="motivo">
+            <h2 id="motivo" className="font-display text-2xl font-extrabold">
+              Nada agradou? Por quê?
+            </h2>
+            <p className="text-muted">Um toque e eu ajusto as próximas.</p>
+            {REASONS.map((r) => (
+              <Button key={r.code} variant="outline" block onClick={() => answer(r.code)}>
+                {r.label}
+              </Button>
+            ))}
+            <Button variant="ghost" size="sm" onClick={() => answer(null)}>
+              Só continuar
+            </Button>
+          </section>
+        ) : top ? (
+          <>
+            <div className="relative grid">
+              {deck[1] ? (
+                <div
+                  aria-hidden
+                  className="cartoon col-start-1 row-start-1 translate-y-2 scale-95 rounded-card bg-surface-2"
+                />
+              ) : null}
+              <AnimatePresence custom={exit} mode="popLayout" initial={false}>
+                <Card
+                  key={top.id}
+                  card={top}
+                  favorite={favorites.has(top.id)}
+                  onSwipe={(d) => (d === "right" ? accept(top) : d === "left" ? refuse(top) : favorite(top))}
+                />
+              </AnimatePresence>
+            </div>
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+              <Button variant="outline" onClick={() => refuse(top)}>
+                <X className="h-5 w-5" aria-hidden /> Hoje não
+              </Button>
+              <button
+                type="button"
+                aria-pressed={favorites.has(top.id)}
+                aria-label="Favoritar"
+                onClick={() => favorite(top)}
+                className="grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-surface hover:bg-surface-2"
+              >
+                <Heart
+                  className={favorites.has(top.id) ? "h-6 w-6 fill-primary text-primary" : "h-6 w-6"}
+                  aria-hidden
+                />
+              </button>
+              <Button onClick={() => accept(top)}>
+                <Check className="h-5 w-5" aria-hidden /> Quero esse
+              </Button>
+            </div>
+            <p className="text-center text-sm text-muted">
+              Arraste: direita quero, esquerda hoje não, para cima favorita. {deck.length}{" "}
+              {deck.length > 1 ? "cartas" : "carta"} na pilha.
+            </p>
+          </>
+        ) : (
+          <section className="cartoon space-y-3 rounded-card bg-surface p-8 text-center">
+            <h2 className="font-display text-2xl font-extrabold">Acabaram as cartas</h2>
+            <p className="text-muted">Tente outra refeição ou deixe a sorte escolher em Hoje.</p>
+            <ButtonLink href="/hoje" block>
+              Voltar para Hoje
+            </ButtonLink>
+          </section>
+        )}
+      </div>
+    </MotionConfig>
+  );
+}
+
+const variants = {
+  enter: { scale: 0.95, opacity: 0 },
+  center: { scale: 1, opacity: 1, x: 0, y: 0, rotate: 0 },
+  exit: (direction: Direction) => ({ ...EXIT[direction], opacity: 0 }),
+};
+
+function Card({
+  card,
+  favorite,
+  onSwipe,
+  ref,
+}: {
+  card: SwipeCard;
+  favorite: boolean;
+  onSwipe: (d: Direction) => void;
+  ref?: React.Ref<HTMLElement>;
+}) {
+  const x = useMotionValue(0);
+  const rotate = useTransform(x, [-200, 200], [-12, 12]);
+  const yes = useTransform(x, [30, THRESHOLD], [0, 1]);
+  const no = useTransform(x, [-THRESHOLD, -30], [1, 0]);
+
+  function end(_: unknown, { offset, velocity }: PanInfo) {
+    const power = offset.x + velocity.x * 0.15;
+    if (Math.abs(offset.x) > Math.abs(offset.y)) {
+      if (power > THRESHOLD) onSwipe("right");
+      else if (power < -THRESHOLD) onSwipe("left");
+    } else if (offset.y + velocity.y * 0.15 < -THRESHOLD) onSwipe("up");
+  }
+
+  return (
+    <motion.article
+      ref={ref}
+      variants={variants}
+      initial="enter"
+      animate="center"
+      exit="exit"
+      transition={{ type: "spring", stiffness: 320, damping: 30 }}
+      style={{ x, rotate }}
+      drag
+      dragSnapToOrigin
+      dragElastic={0.8}
+      onDragEnd={end}
+      className="cartoon relative z-10 col-start-1 row-start-1 cursor-grab touch-none overflow-hidden rounded-card bg-surface select-none active:cursor-grabbing"
+    >
+      <div className="pointer-events-none">
+        <RecipeImage
+          src={card.imageUrl}
+          alt={card.imageAlt}
+          title={card.title}
+          priority
+          className="aspect-[4/3] border-b-2 border-ink"
+          sizes="(min-width: 640px) 24rem, 100vw"
+        />
+        <motion.span style={{ opacity: yes }} aria-hidden className={`${stamp} left-4 -rotate-6 bg-accent`}>
+          Quero!
+        </motion.span>
+        <motion.span style={{ opacity: no }} aria-hidden className={`${stamp} right-4 rotate-6 bg-surface-2`}>
+          Hoje não
+        </motion.span>
+      </div>
+      <div className="space-y-2 p-4">
+        <div className="flex flex-wrap gap-1.5">
+          <Badge tone={card.tier === "classic" ? "accent" : "neutral"}>{TIER_LABEL[card.tier]}</Badge>
+          {card.challenge ? <Badge tone="accent">Desafio</Badge> : null}
+          {favorite ? <Badge>Favorita</Badge> : null}
+        </div>
+        <h2 className="font-display text-2xl leading-tight font-extrabold">{card.title}</h2>
+        {card.subtitle ? <p className="text-muted">{card.subtitle}</p> : null}
+        <p className="font-bold">{card.label}</p>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+          <Duration minutes={card.totalMinutes} />
+          <Difficulty level={card.difficulty} />
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
+const stamp =
+  "absolute top-4 rounded-xl border-2 border-ink px-3 py-1 font-display text-xl font-extrabold text-[#2B2118]";

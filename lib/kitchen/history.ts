@@ -1,0 +1,142 @@
+import "server-only";
+import { and, desc, eq, gte, inArray } from "drizzle-orm";
+import { db, schema } from "@/lib/db/client";
+import type { ReasonCode, TasteSignals } from "@/lib/engine/gosto";
+import type { CookReport } from "@/lib/kitchen/cook-report";
+
+const s = schema;
+
+export async function getTasteSignals(userId: string, now: Date): Promise<TasteSignals> {
+  const d = db();
+  const since = new Date(now.getTime() - 60 * 86_400_000); // depois disso a recusa já não pesa
+  const [cooked, favorites, feedback] = await Promise.all([
+    d
+      .select({
+        recipeId: s.cookLog.recipeId,
+        cookedAt: s.cookLog.cookedAt,
+        rating: s.cookLog.rating,
+        wouldRepeat: s.cookLog.wouldRepeat,
+      })
+      .from(s.cookLog)
+      .where(eq(s.cookLog.userId, userId))
+      .orderBy(desc(s.cookLog.cookedAt))
+      .limit(200),
+    d.select({ id: s.favorite.recipeId }).from(s.favorite).where(eq(s.favorite.userId, userId)),
+    d
+      .select({
+        recipeId: s.recommendationFeedback.recipeId,
+        action: s.recommendationFeedback.action,
+        createdAt: s.recommendationFeedback.createdAt,
+      })
+      .from(s.recommendationFeedback)
+      .where(and(eq(s.recommendationFeedback.userId, userId), gte(s.recommendationFeedback.createdAt, since))),
+  ]);
+  return { cooked, favorites: new Set(favorites.map((f) => f.id)), feedback };
+}
+
+export async function recordFeedback(
+  userId: string,
+  entry: { recipeId: string; action: "accepted" | "skipped"; reason?: ReasonCode | null; context?: unknown },
+) {
+  await db()
+    .insert(s.recommendationFeedback)
+    .values({ userId, ...entry });
+}
+
+export async function setFavorite(userId: string, recipeId: string, on: boolean) {
+  if (on) await db().insert(s.favorite).values({ userId, recipeId }).onConflictDoNothing();
+  else
+    await db()
+      .delete(s.favorite)
+      .where(and(eq(s.favorite.userId, userId), eq(s.favorite.recipeId, recipeId)));
+}
+
+export async function isFavorite(userId: string, recipeId: string): Promise<boolean> {
+  const rows = await db()
+    .select({ id: s.favorite.recipeId })
+    .from(s.favorite)
+    .where(and(eq(s.favorite.userId, userId), eq(s.favorite.recipeId, recipeId)));
+  return rows.length > 0;
+}
+
+/** Existe e está publicada (ou a pessoa é admin testando a receita). */
+export async function canUseRecipe(recipeId: string, isAdmin: boolean): Promise<boolean> {
+  const [row] = await db().select({ status: s.recipe.status }).from(s.recipe).where(eq(s.recipe.id, recipeId));
+  return Boolean(row && (isAdmin || row.status === "published"));
+}
+
+/** Grava o histórico e, se a pessoa confirmou, tira da despensa o que acabou. Reenvio não duplica. */
+export async function logCook(userId: string, report: CookReport): Promise<void> {
+  await db().transaction(async (tx) => {
+    const inserted = await tx
+      .insert(s.cookLog)
+      .values({
+        id: report.id,
+        userId,
+        recipeId: report.recipeId,
+        cookedAt: new Date(report.cookedAt),
+        servings: report.servings,
+        rating: report.rating,
+        wouldRepeat: report.wouldRepeat,
+        notes: report.notes || null,
+        substitutionsUsed: report.substitutions,
+      })
+      .onConflictDoNothing()
+      .returning({ id: s.cookLog.id });
+    if (!inserted.length || !report.usedUp.length) return;
+    // Só ids que existem: um ingrediente removido do catálogo não pode derrubar o registro.
+    const known = await tx
+      .select({ id: s.ingredient.id })
+      .from(s.ingredient)
+      .where(inArray(s.ingredient.id, report.usedUp));
+    const gone = { hasIt: false, alwaysHave: false, expiresOn: null };
+    if (known.length)
+      await tx
+        .insert(s.pantryItem)
+        .values(known.map(({ id }) => ({ userId, ingredientId: id, ...gone })))
+        .onConflictDoUpdate({ target: [s.pantryItem.userId, s.pantryItem.ingredientId], set: gone });
+  });
+}
+
+const card = {
+  slug: s.recipe.slug,
+  title: s.recipe.title,
+  subtitle: s.recipe.subtitle,
+  tier: s.recipe.tier,
+  difficulty: s.recipe.difficulty,
+  totalMinutes: s.recipe.totalMinutes,
+  mealTypes: s.recipe.mealTypes,
+  dietTags: s.recipe.dietTagsComputed,
+  imageUrl: s.recipe.imageUrl,
+  imageAlt: s.recipe.imageAlt,
+};
+
+export async function listFavorites(userId: string) {
+  return db()
+    .select(card)
+    .from(s.favorite)
+    .innerJoin(s.recipe, eq(s.recipe.id, s.favorite.recipeId))
+    .where(and(eq(s.favorite.userId, userId), eq(s.recipe.status, "published")))
+    .orderBy(desc(s.favorite.createdAt));
+}
+
+export async function listHistory(userId: string) {
+  return db()
+    .select({
+      id: s.cookLog.id,
+      cookedAt: s.cookLog.cookedAt,
+      servings: s.cookLog.servings,
+      rating: s.cookLog.rating,
+      wouldRepeat: s.cookLog.wouldRepeat,
+      notes: s.cookLog.notes,
+      substitutions: s.cookLog.substitutionsUsed,
+      slug: s.recipe.slug,
+      title: s.recipe.title,
+      status: s.recipe.status,
+    })
+    .from(s.cookLog)
+    .innerJoin(s.recipe, eq(s.recipe.id, s.cookLog.recipeId))
+    .where(eq(s.cookLog.userId, userId))
+    .orderBy(desc(s.cookLog.cookedAt))
+    .limit(50);
+}

@@ -1,0 +1,316 @@
+"use client";
+
+import { AlertTriangle, ArrowLeft, ArrowRight, BellRing, ChevronDown, Timer, X } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { describeLine, LineText, MissingHint } from "@/components/recipe/ingredient-line";
+import { Button } from "@/components/ui/button";
+import type { RecipeIngredientView } from "@/lib/catalog/queries";
+import { factorFor } from "@/lib/engine/porcoes";
+import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
+import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
+import { cn } from "@/lib/utils";
+import { CookFinish } from "./cook-finish";
+import { useTimers, useWakeLock } from "./use-cook-helpers";
+
+export type CookModeProps = {
+  recipe: {
+    id: string;
+    slug: string;
+    title: string;
+    baseServings: number;
+    items: RecipeIngredientView[];
+    steps: {
+      id: string;
+      textShort: string;
+      textBeginner: string;
+      sensoryCue: string | null;
+      timerSeconds: number | null;
+      warning: string | null;
+      technique: { title: string; body: string } | null;
+      lineIds: string[];
+    }[];
+    platingTip: string | null;
+  };
+  swapPlan: SwapPlan;
+  density: "beginner" | "expert" | null;
+  userId: string | null;
+  /** Ingredientes básicos (sal, óleo…) não entram na pergunta "o que acabou?". */
+  basicIds: string[];
+};
+
+const noop = () => () => {};
+
+/** A sessão vive no aparelho, então a tela só monta no cliente (sem diferença entre servidor e navegador). */
+export function CookMode(props: CookModeProps) {
+  const ready = useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  );
+  return ready ? <Cooking {...props} /> : <div className="flex-1 animate-pulse bg-surface-2" />;
+}
+
+function Cooking({ recipe, swapPlan, density: savedDensity, userId, basicIds }: CookModeProps) {
+  const [session, setSession] = useState<Omit<CookSession, "savedAt">>(() => {
+    const saved = loadSession(recipe.slug);
+    if (saved) return { ...saved, step: Math.min(Math.max(0, saved.step), recipe.steps.length) };
+    return { servings: recipe.baseServings, step: 0, swaps: {}, missing: swapPlan.initialMissing, timers: [] };
+  });
+  const [closed, setClosed] = useState(false);
+  const { step: index, timers, swaps, missing, servings } = session;
+  const density = session.density ?? savedDensity ?? "beginner";
+  const factor = factorFor(servings, recipe.baseServings);
+  const total = recipe.steps.length;
+  const step = recipe.steps[index];
+  const finished = index >= total;
+  const { now, unlockSound } = useTimers(timers);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const moved = useRef(false);
+  useWakeLock();
+
+  useEffect(() => {
+    if (closed) clearSession(recipe.slug);
+    else saveSession(recipe.slug, session);
+  }, [recipe.slug, session, closed]);
+
+  useEffect(() => {
+    if (!moved.current) return;
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, [index]);
+
+  function go(delta: number) {
+    moved.current = true;
+    setSession((s) => ({ ...s, step: Math.min(total, Math.max(0, s.step + delta)) }));
+  }
+
+  function startTimer(id: string, seconds: number) {
+    unlockSound();
+    const start = Date.now();
+    const timer = {
+      id: `${id}:${start}`,
+      label: `Passo ${index + 1}`,
+      endsAt: start + seconds * 1000,
+      totalSeconds: seconds,
+    };
+    setSession((s) => ({ ...s, timers: [...s.timers, timer] }));
+  }
+
+  const stopTimer = (id: string) => setSession((s) => ({ ...s, timers: s.timers.filter((t) => t.id !== id) }));
+
+  function setSwap(lineId: string, swap: SwapInfo | null) {
+    setSession((s) => {
+      const next = { ...s.swaps };
+      if (swap) next[lineId] = swap;
+      else delete next[lineId];
+      return { ...s, swaps: next };
+    });
+  }
+
+  function toggleMissing(lineId: string) {
+    setSwap(lineId, null);
+    setSession((s) => ({
+      ...s,
+      missing: s.missing.includes(lineId) ? s.missing.filter((m) => m !== lineId) : [...s.missing, lineId],
+    }));
+  }
+
+  const stepItems = step ? recipe.items.filter((i) => step.lineIds.includes(i.id)) : [];
+  const stepTimerRunning = step ? timers.some((t) => t.id.startsWith(`${step.id}:`)) : false;
+
+  return (
+    <div
+      className="flex flex-1 flex-col"
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touch.current = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+      }}
+      onTouchEnd={(e) => {
+        const from = touch.current;
+        const t = e.changedTouches[0];
+        touch.current = null;
+        if (!from || !t || finished) return;
+        const dx = t.clientX - from.x;
+        // Só deslize claramente horizontal: rolar a tela não pode trocar de passo.
+        if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(t.clientY - from.y)) go(dx < 0 ? 1 : -1);
+      }}
+    >
+      <header className="border-b-2 border-ink bg-bg">
+        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
+          <p className="min-w-0 flex-1 truncate font-display font-extrabold">{recipe.title}</p>
+          <a
+            href={`/receita/${recipe.slug}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-display font-bold hover:bg-surface-2"
+          >
+            <X className="h-5 w-5" aria-hidden /> Fechar
+          </a>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="Progresso da receita"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={Math.min(index, total)}
+          className="h-2 bg-surface-2"
+        >
+          <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / total) * 100}%` }} />
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
+        {finished || !step ? (
+          <CookFinish
+            recipe={recipe}
+            userId={userId}
+            servings={servings}
+            swaps={swaps}
+            pantryItems={recipe.items.filter((i) => !missing.includes(i.id) && !basicIds.includes(i.ingredientId))}
+            onBack={() => go(-1)}
+            onDone={() => setClosed(true)}
+          />
+        ) : (
+          <div className="space-y-5">
+            <h1 ref={heading} tabIndex={-1} className="font-display text-lg font-extrabold text-muted outline-none">
+              Passo {index + 1} de {total}
+            </h1>
+            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">
+              {density === "expert" ? step.textShort : step.textBeginner}
+            </p>
+            {step.warning ? (
+              <p className="flex items-start gap-2 text-lg font-bold text-danger">
+                <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}
+              </p>
+            ) : null}
+            {step.sensoryCue ? (
+              <p className="text-lg">
+                <strong className="font-display">Ponto certo:</strong> {step.sensoryCue}.
+              </p>
+            ) : null}
+            {step.timerSeconds ? (
+              <Button
+                variant="secondary"
+                size="lg"
+                disabled={stepTimerRunning}
+                onClick={() => startTimer(step.id, step.timerSeconds!)}
+              >
+                <Timer className="h-6 w-6" aria-hidden />
+                {stepTimerRunning ? "Timer ligado" : `Ligar timer de ${formatClock(step.timerSeconds)}`}
+              </Button>
+            ) : null}
+
+            {stepItems.length ? (
+              <section aria-label="Ingredientes deste passo" className="cartoon rounded-card bg-surface p-4">
+                <h2 className="mb-2 font-display text-lg font-extrabold">Neste passo</h2>
+                <ul className="divide-y-2 divide-ink/10">
+                  {stepItems.map((item) => {
+                    const swap = swaps[item.id] ?? null;
+                    const isMissing = missing.includes(item.id);
+                    const outcome = swapPlan.outcomes[item.id];
+                    return (
+                      <li key={item.id} className="py-2 text-lg">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className={cn(isMissing && !swap && "text-muted line-through")}>
+                            <LineText line={describeLine(item, factor, swap)} />
+                            {swap ? (
+                              <span className="block text-base text-muted">no lugar de {item.name.toLowerCase()}</span>
+                            ) : null}
+                          </span>
+                          <button
+                            type="button"
+                            aria-pressed={isMissing}
+                            aria-label={`Não tenho ${item.name}`}
+                            onClick={() => toggleMissing(item.id)}
+                            className={cn(
+                              "min-h-11 shrink-0 rounded-full border-2 border-ink px-3 text-sm font-bold",
+                              isMissing ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2",
+                            )}
+                          >
+                            Não tenho
+                          </button>
+                        </div>
+                        {isMissing && outcome ? (
+                          <MissingHint
+                            outcome={outcome}
+                            swap={swap}
+                            onAccept={(s) => setSwap(item.id, s)}
+                            className="mt-2 text-base"
+                          />
+                        ) : null}
+                        {isMissing && outcome?.kind === "blocked" ? (
+                          <a
+                            href="/hoje?atalho=despensa"
+                            className="mt-2 inline-block text-base font-bold underline underline-offset-4"
+                          >
+                            Ver outros pratos com o que eu tenho
+                          </a>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ) : null}
+
+            {step.technique ? (
+              <details key={step.id} className="group rounded-2xl border-2 border-ink bg-surface-2">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 font-display font-bold">
+                  Como faço isso? · {step.technique.title}
+                  <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="px-4 pb-4 text-lg whitespace-pre-line">{step.technique.body}</p>
+              </details>
+            ) : null}
+          </div>
+        )}
+      </main>
+
+      <div className="sticky bottom-0 border-t-2 border-ink bg-bg pb-[env(safe-area-inset-bottom)]">
+        {timers.length ? (
+          <ul
+            aria-label="Timers"
+            className={cn("mx-auto flex max-w-3xl flex-wrap gap-2 px-4 pt-3", finished && "pb-3")}
+          >
+            {timers.map((t) => {
+              const left = (t.endsAt - now) / 1000;
+              const over = left <= 0;
+              return (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    onClick={() => stopTimer(t.id)}
+                    aria-label={over ? `${t.label}: pronto! Dispensar` : `${t.label}: cancelar timer`}
+                    className={cn(
+                      "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink px-4 font-display font-bold tabular-nums",
+                      over ? "bg-accent text-[#2B2118] motion-safe:animate-bounce" : "bg-surface",
+                    )}
+                  >
+                    {over ? <BellRing className="h-5 w-5" aria-hidden /> : <Timer className="h-5 w-5" aria-hidden />}
+                    {t.label}: {over ? "pronto!" : formatClock(left)}
+                    <X className="h-4 w-4" aria-hidden />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+        <p role="status" className="sr-only">
+          {timers
+            .filter((t) => t.endsAt <= now)
+            .map((t) => `${t.label}: tempo esgotado.`)
+            .join(" ")}
+        </p>
+        {finished ? null : (
+          <nav aria-label="Passos" className="mx-auto grid max-w-3xl grid-cols-[1fr_2fr] gap-3 px-4 py-3">
+            <Button variant="outline" size="lg" disabled={index === 0} onClick={() => go(-1)}>
+              <ArrowLeft className="h-5 w-5" aria-hidden /> Voltar
+            </Button>
+            <Button size="lg" onClick={() => go(1)}>
+              {index === total - 1 ? "Terminei!" : "Próximo"} <ArrowRight className="h-5 w-5" aria-hidden />
+            </Button>
+          </nav>
+        )}
+      </div>
+    </div>
+  );
+}

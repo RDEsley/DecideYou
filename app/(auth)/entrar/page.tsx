@@ -41,6 +41,11 @@ async function SignInWithParams({ searchParams }: Pick<PageProps<"/entrar">, "se
           Senha alterada! Agora é só entrar com a nova.
         </Alert>
       ) : null}
+      {params.sessao === "expirada" ? (
+        <Alert tone="info" className="mb-5">
+          Sua sessão terminou. Entre de novo para continuar.
+        </Alert>
+      ) : null}
       <SignInForm googleEnabled={googleEnabled} next={next} />
     </>
   );

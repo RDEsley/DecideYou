@@ -2,7 +2,7 @@
 
 import {
   AlertTriangle,
-  ArrowRightLeft,
+  ChefHat,
   ChevronDown,
   ShoppingBasket,
   Undo2,
@@ -17,13 +17,20 @@ import Link from "next/link";
 import { useId, useState, useSyncExternalStore } from "react";
 import { setDensityAction } from "@/app/(app)/actions";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
-import type { LineOutcome, SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
-import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleItem, scaleWarning } from "@/lib/engine/porcoes";
+import { loadSession, saveSession } from "@/lib/kitchen/cook-session";
+import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
+import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleWarning } from "@/lib/engine/porcoes";
 import { cn } from "@/lib/utils";
+import { buttonClasses } from "@/components/ui/button";
+import { FavoriteButton } from "./favorite-button";
+import { describeLine, LineText, MissingHint } from "./ingredient-line";
 
 type Density = "beginner" | "expert";
 
 export type RecipeBodyProps = {
+  recipeId: string;
+  slug: string;
+  favorite: boolean;
   baseServings: number;
   groups: { title: string; items: RecipeIngredientView[] }[];
   utensils: string[];
@@ -40,6 +47,7 @@ export type RecipeBodyProps = {
     commonMistake: string | null;
     technique: { slug: string; title: string; body: string } | null;
     ingredients: string[];
+    lineIds: string[];
   }[];
   platingTip: string | null;
   pairings: { kind: string; text: string | null; recipe: { slug: string; title: string; status: string } | null }[];
@@ -109,8 +117,33 @@ export function RecipeBody(p: RecipeBodyProps) {
     else localStorage.setItem(DENSITY_KEY, d);
   }
 
+  /** Leva porções, trocas e faltas para o modo cozinha; mantém o passo e os timers se já tinha começado. */
+  function handOff() {
+    const previous = loadSession(p.slug);
+    saveSession(p.slug, {
+      servings,
+      density,
+      swaps: Object.fromEntries(accepted),
+      missing: [...missing],
+      step: previous?.step ?? 0,
+      timers: previous?.timers ?? [],
+    });
+  }
+
   return (
     <div className="space-y-6">
+      <div className="flex flex-wrap gap-3">
+        {/* <a> de propósito: o carregamento completo passa pelo service worker e funciona sem internet. */}
+        <a
+          href={`/cozinhar/${p.slug}`}
+          onClick={handOff}
+          className={cn(buttonClasses({ size: "lg" }), "grow sm:grow-0")}
+        >
+          <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
+        </a>
+        {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} /> : null}
+      </div>
+
       {/* Controles */}
       <div className="cartoon flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4">
         <div className="flex items-center gap-3">
@@ -226,18 +259,9 @@ export function RecipeBody(p: RecipeBodyProps) {
                 <ul className="space-y-1.5">
                   {g.items.map((item) => {
                     const swap = accepted.get(item.id);
-                    const scaled = scaleItem(item, factor * (swap?.ratio ?? 1));
+                    const line = describeLine(item, factor, swap);
                     const have = !missing.has(item.id);
                     const outcome = p.swapPlan.outcomes[item.id];
-                    const count = (item.quantity ?? 0) * (item.scales ? factor : 1);
-                    // "3 ovos" já diz o nome; unidades no plural a partir de 2.
-                    const name = swap
-                      ? swap.name.toLowerCase()
-                      : item.isEgg
-                        ? ""
-                        : item.unit === "un" && count >= 1.75 && item.namePlural
-                          ? item.namePlural
-                          : item.name;
                     return (
                       <li key={item.id}>
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-1 py-1.5 hover:bg-surface-2">
@@ -257,19 +281,13 @@ export function RecipeBody(p: RecipeBodyProps) {
                             }
                           />
                           <span className={cn("leading-snug", !have && !swap && "text-muted line-through")}>
-                            <strong className="font-bold">{scaled.amount}</strong>
-                            {scaled.metric ? <span className="text-muted"> ({scaled.metric})</span> : null} {name}
-                            {item.prepNote ? (
-                              <span className="text-muted">
-                                {swap ? ` (mesmo preparo: ${item.prepNote})` : `, ${item.prepNote}`}
-                              </span>
-                            ) : null}
+                            <LineText line={line} />
                             {item.importance === "optional" ? (
                               <span className="ml-1.5 rounded-full border border-ink/40 px-1.5 text-xs font-bold text-muted">
                                 opcional
                               </span>
                             ) : null}
-                            {scaled.note ? <span className="block text-sm text-muted">{scaled.note}</span> : null}
+                            {line.note ? <span className="block text-sm text-muted">{line.note}</span> : null}
                           </span>
                         </label>
                         {!have && outcome ? (
@@ -454,67 +472,6 @@ export function RecipeBody(p: RecipeBodyProps) {
           </details>
         </div>
       </div>
-    </div>
-  );
-}
-
-function MissingHint({
-  outcome,
-  swap,
-  onAccept,
-}: {
-  outcome: LineOutcome;
-  swap: SwapInfo | null;
-  onAccept: (s: SwapInfo | null) => void;
-}) {
-  const box = "ml-9 mb-2 rounded-xl border-2 border-dashed border-ink/50 p-3 text-sm";
-  if (outcome.kind === "skip") return <p className={box}>É opcional: pode seguir sem.</p>;
-  if (outcome.kind === "without") return <p className={box}>Dá para fazer sem; o prato fica um pouco mais simples.</p>;
-  if (outcome.kind === "blocked")
-    return (
-      <p className={box}>
-        Essencial e sem troca segura
-        {outcome.blocked.length ? ` (${outcome.blocked.map((b) => `${b.name}: ${b.reason}`).join("; ")})` : ""}.
-      </p>
-    );
-  if (swap)
-    return (
-      <div className={box}>
-        <p>
-          Usando <strong>{swap.name}</strong>
-          {swap.ratioNote ? ` — ${swap.ratioNote}` : ""}.
-        </p>
-        {swap.flavorNote ? <p className="text-muted">{swap.flavorNote}</p> : null}
-        {swap.extraStep ? <p className="font-semibold">Passo extra: {swap.extraStep}</p> : null}
-      </div>
-    );
-  if (!("swap" in outcome)) return null;
-  const options = [outcome.swap, ...outcome.alternatives].slice(0, 3);
-  return (
-    <div className={box}>
-      <p className="mb-2 font-semibold">
-        {outcome.kind === "swap" ? "Troque por algo que você tem:" : "Troca possível (precisa comprar):"}
-      </p>
-      <ul className="flex flex-wrap gap-2">
-        {options.map((o) => (
-          <li key={o.name}>
-            <button
-              type="button"
-              onClick={() => onAccept(o)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-surface px-3 font-bold hover:bg-surface-2"
-            >
-              <ArrowRightLeft className="h-4 w-4" aria-hidden />
-              {o.name}
-              {o.inPantry ? <span className="text-xs text-secondary">(tem)</span> : null}
-            </button>
-          </li>
-        ))}
-      </ul>
-      {outcome.blocked.length ? (
-        <p className="mt-2 text-muted">
-          Não sugeri {outcome.blocked.map((b) => `${b.name} (${b.reason})`).join(", ")}.
-        </p>
-      ) : null}
     </div>
   );
 }

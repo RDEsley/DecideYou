@@ -15,6 +15,8 @@ import {
 import { getCurrentUser } from "@/lib/auth/session";
 import { getRecipe } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
+import { Pwa } from "@/components/pwa/pwa";
+import { isFavorite } from "@/lib/kitchen/history";
 import { swapPlanFor } from "@/lib/kitchen/swaps";
 import { getDensity } from "@/lib/preferences/repo";
 
@@ -46,8 +48,9 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
   const isPreview = recipe.status !== "published";
   // Fora de "publicada", só admin vê (pré-visualização da curadoria).
   if (isPreview && user?.role !== "admin") notFound();
-  const [density, swapPlan] = await Promise.all([
+  const [density, favorite, swapPlan] = await Promise.all([
     user ? getDensity(user.id) : null,
+    user ? isFavorite(user.id, recipe.id) : false,
     swapPlanFor(
       user?.id ?? null,
       recipe.groups.flatMap((g) => g.items),
@@ -116,7 +119,11 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
         </div>
       </header>
 
+      <Pwa userId={user?.id ?? null} savePaths={[`/receita/${slug}`, `/cozinhar/${slug}`]} />
       <RecipeBody
+        recipeId={recipe.id}
+        slug={slug}
+        favorite={favorite}
         baseServings={recipe.baseServings}
         groups={recipe.groups}
         utensils={recipe.utensils}

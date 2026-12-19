@@ -15,7 +15,7 @@ export function LogoMark({ className, animated = false, title }: LogoMarkProps) 
   return (
     <svg
       viewBox="0 0 64 64"
-      className={cn("h-10 w-10", className)}
+      className={className ?? "h-10 w-10"}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}

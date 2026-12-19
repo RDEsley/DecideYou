@@ -137,3 +137,26 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** sal, óleo, água e afins valem como disponíveis até a pessoa desmarcar; só a exceção é gravada. Remarcar
   apaga a linha e volta ao padrão do catálogo.
 - **Consequência:** a despensa já ajuda no primeiro acesso, sem preencher dezenas de itens.
+
+## D-019 — Service worker escrito à mão, com cache só do que se cozinha
+
+- **Contexto:** a receita e o modo cozinha precisam abrir sem internet. Bibliotecas de PWA guardam tudo por padrão, e as
+  páginas logadas trazem despensa e trocas influenciadas por alergias.
+- **Decisão:** `public/sw.js` guarda apenas `/receita/*`, `/cozinhar/*`, os arquivos do app e a tela “sem internet”.
+  A rede vem sempre primeiro. O cache de páginas é apagado ao sair ou trocar de conta.
+- **Consequência:** pouco código, fácil de auditar, e nenhum dado pessoal fica no aparelho depois do logout.
+
+## D-020 — “Cozinhei” vai por rota comum e fila no aparelho
+
+- **Decisão:** o registro usa `POST /api/cook`, não Server Action, porque a fila pode reenviar depois de um deploy e o
+  endereço de uma action muda a cada versão. O id nasce no aparelho (reenviar não duplica) e o registro leva o dono, então
+  a fila de uma pessoa não cai na conta de outra.
+- **Consequência:** dá para terminar a receita sem sinal; o envio acontece na próxima vez que o app abrir com internet.
+
+## D-021 — O que ficou de fora da Fase 3
+
+- **Foto do prato no histórico:** precisa de armazenamento de arquivos; entra junto com o deploy.
+- **Coleções de favoritos:** só fazem sentido com mais receitas publicadas. Por ora há uma lista única.
+- **Baixa na despensa:** o app pergunta o que acabou, em vez de descontar gramas. A despensa guarda “tenho / não tenho”,
+  e cobrar quantidades exatas da pessoa traria atrito sem ganho.
+- **Experimentar sem conta:** a despensa local para visitantes (seção 7.5) vai para a Fase 4, com a lista de compras.

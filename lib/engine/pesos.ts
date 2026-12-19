@@ -14,3 +14,14 @@ export const CHANCE_DESAFIO = 0.15;
 
 /** "Decide pra mim" sorteia entre os N primeiros, ponderado pela pontuação. */
 export const TOP_SORTEIO = 5;
+
+/** Quanto cada sinal move o gosto a partir do neutro (0,5). Recusa pesa pouco e perde força com o tempo. */
+export const GOSTO = {
+  favorito: 0.3,
+  nota: 0.3,
+  fariaDeNovo: 0.1,
+  aceite: 0.05,
+  recusa: 0.1,
+  cozinha: 0.3,
+  meiaVidaDias: 14,
+} as const;

@@ -4,6 +4,7 @@ import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { forgetSavedPages } from "@/components/pwa/pwa";
 import { authClient } from "@/lib/auth/client";
 
 export function SignOutButton() {
@@ -16,6 +17,7 @@ export function SignOutButton() {
       disabled={pending}
       onClick={async () => {
         setPending(true);
+        await forgetSavedPages().catch(() => {});
         await authClient.signOut();
         router.replace("/entrar");
         router.refresh();

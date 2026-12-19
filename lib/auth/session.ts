@@ -20,7 +20,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 
 export async function requireUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();
-  if (!user) redirect("/entrar");
+  // O aviso também diz ao proxy para não mandar de volta: o cookie existe, mas já não vale.
+  if (!user) redirect("/entrar?sessao=expirada");
   return user;
 }
 
