@@ -10,6 +10,10 @@
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-C93A17" />
 </p>
 
+<p align="center">
+  <a href="https://decide-you.vercel.app"><strong>Ver o app no ar → decide-you.vercel.app</strong></a>
+</p>
+
 # DecideYou
 
 **Abre, decide, cozinha.** Um app web progressivo (PWA) que sugere a sua **próxima refeição** com o que você
