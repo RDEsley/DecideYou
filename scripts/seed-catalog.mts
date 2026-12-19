@@ -12,7 +12,7 @@ import { eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import * as schema from "../lib/db/schema";
 import { computeAllergens, computeDietTags } from "../lib/engine/catalogo";
-import { INGREDIENTS, RECIPES, TECHNIQUES, validateSeed } from "../seed";
+import { INGREDIENTS, RECIPES, SUBSTITUTIONS, TECHNIQUES, validateSeed } from "../seed";
 
 config({ path: ".env.local", quiet: true });
 
@@ -66,6 +66,21 @@ await db.transaction(async (tx) => {
   const ingBySlug = new Map(ingRows.map((r) => [r.slug, r]));
   const techRows = await tx.select({ id: s.technique.id, slug: s.technique.slug }).from(s.technique);
   const techBySlug = new Map(techRows.map((r) => [r.slug, r.id]));
+
+  // Trocas: o arquivo do seed é a fonte da verdade.
+  await tx.delete(s.ingredientSubstitution);
+  await tx.insert(s.ingredientSubstitution).values(
+    SUBSTITUTIONS.map((x) => ({
+      fromIngredientId: ingBySlug.get(x.from)!.id,
+      toIngredientId: ingBySlug.get(x.to)!.id,
+      contextRole: (x.role ?? null) as (typeof s.ingredientRole.enumValues)[number] | null,
+      ratio: x.ratio,
+      ratioNote: x.ratioNote ?? null,
+      flavorNote: x.flavor,
+      extraStep: x.step ?? null,
+      quality: x.quality,
+    })),
+  );
 
   const recipeIds = new Map<string, string>();
   for (const r of RECIPES) {
@@ -183,7 +198,9 @@ await db.transaction(async (tx) => {
     .select({ slug: s.recipe.slug, status: s.recipe.status })
     .from(s.recipe)
     .where(inArray(s.recipe.slug, [...recipeIds.keys()]));
-  console.log(`✓ ${INGREDIENTS.length} ingredientes, ${TECHNIQUES.length} técnicas, ${RECIPES.length} receitas.`);
+  console.log(
+    `✓ ${INGREDIENTS.length} ingredientes, ${TECHNIQUES.length} técnicas, ${SUBSTITUTIONS.length} trocas, ${RECIPES.length} receitas.`,
+  );
   for (const r of statuses) console.log(`  ${r.status.padEnd(10)} ${r.slug}`);
 });
 

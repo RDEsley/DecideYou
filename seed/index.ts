@@ -1,10 +1,11 @@
 import { INGREDIENTS } from "./ingredientes";
 import { RECIPES_1 } from "./receitas-1";
 import { RECIPES_2 } from "./receitas-2";
+import { SUBSTITUTIONS } from "./substituicoes";
 import { TECHNIQUES } from "./tecnicas";
 import type { SeedRecipe } from "./types";
 
-export { INGREDIENTS, TECHNIQUES };
+export { INGREDIENTS, SUBSTITUTIONS, TECHNIQUES };
 export const RECIPES: SeedRecipe[] = [...RECIPES_1, ...RECIPES_2];
 
 /** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */
@@ -46,6 +47,10 @@ export function validateSeed(): string[] {
     for (const g of r.groups)
       for (const x of g.items)
         if (x.unit !== "a_gosto" && x.unit !== "pitada" && x.g == null) problems.push(`${r.slug}: ${x.i} sem gramas`);
+  }
+  for (const s of SUBSTITUTIONS) {
+    if (!ing.has(s.from) || !ing.has(s.to)) problems.push(`troca com ingrediente inexistente: ${s.from} → ${s.to}`);
+    if (s.from === s.to) problems.push(`troca para si mesmo: ${s.from}`);
   }
   return problems;
 }

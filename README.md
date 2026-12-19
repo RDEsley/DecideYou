@@ -133,7 +133,8 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade (exportar, revogar, excluir)
 - [x] **Fase 2 — Catálogo e receita:** schema do catálogo, admin de curadoria, densidade, porções, técnicas, nutrição
       (10 receitas escritas, aguardando o teste na cozinha para publicar)
-- [ ] **Fase 3 — MVP público:** despensa, motor de faltas e trocas, “Decide pra mim”, swipe, modo cozinha, PWA offline
+- [x] **Fase 3 (parte 1) — Despensa e decisão:** despensa com validade, motor de faltas e trocas, sugestões do dia, “Decide pra mim”
+- [ ] **Fase 3 (parte 2) — MVP público:** swipe, favoritos, histórico, modo cozinha, PWA offline
 - [ ] **Fase 4 — Planejamento:** lista de compras, plano da semana, diário de metas
 - [ ] **Fase 5 — IA (opcional):** variações a partir da despensa, sempre rotuladas e validadas no servidor
 

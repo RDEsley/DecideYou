@@ -15,6 +15,13 @@
       "when": 1797645344095,
       "tag": "0001_catalogo",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797648424570,
+      "tag": "0002_despensa",
+      "breakpoints": true
     }
   ]
 }

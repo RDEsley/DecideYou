@@ -49,6 +49,11 @@ test("curadoria exige login", async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar\?next=%2Fadmin%2Freceitas/);
 });
 
+test("despensa exige login", async ({ page }) => {
+  await page.goto("/despensa");
+  await expect(page).toHaveURL(/\/entrar\?next=%2Fdespensa/);
+});
+
 test("visitante vê o menu público com Receitas", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });

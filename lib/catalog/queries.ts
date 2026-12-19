@@ -15,8 +15,8 @@ export type RecipeCard = {
   tier: "classic" | "simple_special";
   difficulty: number;
   totalMinutes: number;
-  mealTypes: string[];
-  dietTags: string[];
+  mealTypes: readonly string[];
+  dietTags: readonly string[];
   imageUrl: string | null;
   imageAlt: string | null;
 };
@@ -54,6 +54,8 @@ export type RecipeIngredientView = {
   isEgg: boolean;
   prepNote: string | null;
   importance: "essential" | "important" | "optional";
+  ingredientId: string;
+  role: string;
 };
 
 export type RecipeView = Awaited<ReturnType<typeof loadRecipe>>;
@@ -110,6 +112,8 @@ export async function loadRecipe(slug: string) {
     isEgg: ing.slug === "ovo",
     prepNote: ri.prepNote,
     importance: ri.importance,
+    ingredientId: ri.ingredientId,
+    role: ri.role,
   });
 
   const ingredientName = new Map(items.map(({ ri, ing }) => [ri.id, ing.name]));

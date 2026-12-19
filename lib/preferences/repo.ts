@@ -5,8 +5,21 @@ import { POLICY_VERSION } from "@/lib/legal";
 import { densityForLevel } from "./options";
 import { DEFAULT_PREFERENCES, type PreferencesInput } from "@/lib/validators/preferences";
 
-const { user, session, userProfile, userMealSchedule, userDiet, userEquipment, userHealthRestriction, consentRecord } =
-  schema;
+const {
+  user,
+  session,
+  userProfile,
+  userMealSchedule,
+  userDiet,
+  userEquipment,
+  userHealthRestriction,
+  consentRecord,
+  pantryItem,
+  ingredient,
+  favorite,
+  recipe,
+  recommendationFeedback,
+} = schema;
 
 export type StoredPreferences = PreferencesInput & { onboardingDone: boolean };
 
@@ -140,24 +153,51 @@ export async function revokeHealthConsent(userId: string): Promise<void> {
 /** Portabilidade (LGPD art. 18, V): tudo que guardamos sobre a pessoa, sem segredos. */
 export async function exportUserData(userId: string) {
   const d = db();
-  const [account, profile, meals, diet, equipment, health, consents, sessions] = await Promise.all([
-    d.query.user.findFirst({ where: eq(user.id, userId) }),
-    d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
-    d.select().from(userMealSchedule).where(eq(userMealSchedule.userId, userId)),
-    d.query.userDiet.findFirst({ where: eq(userDiet.userId, userId) }),
-    d.select().from(userEquipment).where(eq(userEquipment.userId, userId)),
-    d.query.userHealthRestriction.findFirst({ where: eq(userHealthRestriction.userId, userId) }),
-    d.select().from(consentRecord).where(eq(consentRecord.userId, userId)),
-    d
-      .select({
-        createdAt: session.createdAt,
-        expiresAt: session.expiresAt,
-        ipAddress: session.ipAddress,
-        userAgent: session.userAgent,
-      })
-      .from(session)
-      .where(eq(session.userId, userId)),
-  ]);
+  const [account, profile, meals, diet, equipment, health, consents, sessions, pantry, favorites, choices] =
+    await Promise.all([
+      d.query.user.findFirst({ where: eq(user.id, userId) }),
+      d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
+      d.select().from(userMealSchedule).where(eq(userMealSchedule.userId, userId)),
+      d.query.userDiet.findFirst({ where: eq(userDiet.userId, userId) }),
+      d.select().from(userEquipment).where(eq(userEquipment.userId, userId)),
+      d.query.userHealthRestriction.findFirst({ where: eq(userHealthRestriction.userId, userId) }),
+      d.select().from(consentRecord).where(eq(consentRecord.userId, userId)),
+      d
+        .select({
+          createdAt: session.createdAt,
+          expiresAt: session.expiresAt,
+          ipAddress: session.ipAddress,
+          userAgent: session.userAgent,
+        })
+        .from(session)
+        .where(eq(session.userId, userId)),
+      d
+        .select({
+          ingredient: ingredient.name,
+          hasIt: pantryItem.hasIt,
+          alwaysHave: pantryItem.alwaysHave,
+          expiresOn: pantryItem.expiresOn,
+        })
+        .from(pantryItem)
+        .innerJoin(ingredient, eq(ingredient.id, pantryItem.ingredientId))
+        .where(eq(pantryItem.userId, userId)),
+      d
+        .select({ recipe: recipe.title })
+        .from(favorite)
+        .innerJoin(recipe, eq(recipe.id, favorite.recipeId))
+        .where(eq(favorite.userId, userId)),
+      d
+        .select({
+          recipe: recipe.title,
+          action: recommendationFeedback.action,
+          reason: recommendationFeedback.reason,
+          context: recommendationFeedback.context,
+          createdAt: recommendationFeedback.createdAt,
+        })
+        .from(recommendationFeedback)
+        .innerJoin(recipe, eq(recipe.id, recommendationFeedback.recipeId))
+        .where(eq(recommendationFeedback.userId, userId)),
+    ]);
 
   return {
     exportedAt: new Date().toISOString(),
@@ -176,6 +216,9 @@ export async function exportUserData(userId: string) {
     healthRestrictions: health ? { allergens: health.allergenCodes, updatedAt: health.updatedAt } : null,
     consents,
     sessions,
+    pantry,
+    favorites: favorites.map((f) => f.recipe),
+    recipeChoices: choices,
   };
 }
 

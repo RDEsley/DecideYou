@@ -11,9 +11,14 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
       <header className="sticky top-0 z-30 border-b-2 border-ink bg-bg/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link href="/" aria-label="DecideYou, página inicial" className="rounded-xl">
-            <Logo markClassName="h-10 w-10" />
+            <span className="hidden sm:block">
+              <Logo markClassName="h-10 w-10" />
+            </span>
+            <span className="sm:hidden">
+              <Logo variant="mark" markClassName="h-10 w-10" />
+            </span>
           </Link>
-          <nav aria-label="Principal" className="flex items-center gap-2">
+          <nav aria-label="Principal" className="flex items-center gap-0.5 sm:gap-2">
             <ButtonLink href="/receitas" variant="ghost" size="sm">
               Receitas
             </ButtonLink>

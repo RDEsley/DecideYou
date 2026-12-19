@@ -15,6 +15,7 @@ import {
 import { getCurrentUser } from "@/lib/auth/session";
 import { getRecipe } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
+import { swapPlanFor } from "@/lib/kitchen/swaps";
 import { getDensity } from "@/lib/preferences/repo";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -45,7 +46,14 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
   const isPreview = recipe.status !== "published";
   // Fora de "publicada", só admin vê (pré-visualização da curadoria).
   if (isPreview && user?.role !== "admin") notFound();
-  const density = user ? await getDensity(user.id) : null;
+  const [density, swapPlan] = await Promise.all([
+    user ? getDensity(user.id) : null,
+    swapPlanFor(
+      user?.id ?? null,
+      recipe.groups.flatMap((g) => g.items),
+      new Date(),
+    ),
+  ]);
   const diets = recipe.dietTagsComputed.filter((d) => DIET_LABEL[d]);
 
   return (
@@ -123,6 +131,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
         nutrition={recipe.nutrition}
         initialDensity={density}
         loggedIn={Boolean(user)}
+        swapPlan={swapPlan}
       />
     </article>
   );

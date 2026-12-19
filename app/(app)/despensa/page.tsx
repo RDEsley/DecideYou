@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { PantryEditor, type PantryEntry } from "@/components/kitchen/pantry-editor";
+import { requireUser } from "@/lib/auth/session";
+import { loadEngineCatalog } from "@/lib/catalog/engine-data";
+import { getPantryRows } from "@/lib/kitchen/pantry";
+
+export const metadata: Metadata = { title: "Despensa" };
+
+export default function PantryPage() {
+  return (
+    <div className="space-y-6">
+      <header>
+        <h1 className="font-display text-3xl font-extrabold">Minha despensa</h1>
+        <p className="mt-1 text-lg text-muted">
+          Marque o que tem em casa. As sugestões usam isso para dizer o que falta e o que dá para trocar.
+        </p>
+      </header>
+      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+        <Pantry />
+      </Suspense>
+    </div>
+  );
+}
+
+async function Pantry() {
+  const user = await requireUser();
+  const [catalog, rows] = await Promise.all([loadEngineCatalog(), getPantryRows(user.id)]);
+  const byId = new Map(rows.map((r) => [r.ingredientId, r]));
+  const entries: PantryEntry[] = catalog.ingredients.map((i) => {
+    const row = byId.get(i.id);
+    return {
+      id: i.id,
+      name: i.name,
+      section: i.marketSection,
+      basic: i.isHouseholdBasic,
+      hasIt: row ? row.hasIt : false,
+      alwaysHave: row ? row.alwaysHave : i.isHouseholdBasic,
+      expiresOn: row?.expiresOn ?? null,
+      custom: Boolean(row),
+    };
+  });
+  return <PantryEditor entries={entries} />;
+}

@@ -117,3 +117,23 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   não precisar de banco.
 - **Consequência:** páginas de receita rápidas e baratas; a sessão é lida à parte (`io()` depois de `headers()`), fora
   do cache compartilhado.
+
+## D-016 — Fase 3 em duas entregas
+
+- **Decisão:** a parte 1 traz despensa, motor de faltas e trocas, sugestões do Hoje e “Decide pra mim”. A parte 2 traz
+  swipe, favoritos, histórico, modo cozinha e PWA offline.
+- **Consequência:** o núcleo do produto (decidir com o que há em casa) é validado antes das camadas em volta dele.
+
+## D-017 — Trocas curadas: 48 pares, e sem troca quando não há uma segura
+
+- **Contexto:** o prompt pede 120 substituições. As 10 receitas atuais usam uma fração dos ingredientes.
+- **Decisão:** começar com 48 pares escritos à mão, com proporção, efeito no sabor e passo extra. Cada troca passa pelas
+  alergias e pela dieta da pessoa; a que não serve aparece com o motivo, nunca como opção. Ingrediente essencial sem
+  troca bloqueia a receita e leva para “Só com o que tenho”.
+- **Consequência:** a lista cresce junto com o catálogo, sem pares que nenhuma receita usa.
+
+## D-018 — Básicos da casa contam como “sempre tenho”
+
+- **Decisão:** sal, óleo, água e afins valem como disponíveis até a pessoa desmarcar; só a exceção é gravada. Remarcar
+  apaga a linha e volta ao padrão do catálogo.
+- **Consequência:** a despensa já ajuda no primeiro acesso, sem preencher dezenas de itens.
