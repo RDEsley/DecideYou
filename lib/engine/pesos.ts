@@ -25,3 +25,16 @@ export const GOSTO = {
   cozinha: 0.3,
   meiaVidaDias: 14,
 } as const;
+
+/** Ajustes do "Montar semana" sobre a pontuação de cada receita. */
+export const SEMANA = {
+  /** A cada vez que o prato já aparece na semana. */
+  repetir: 0.3,
+  /** Prato igual na véspera ou no dia seguinte. */
+  vizinho: 0.4,
+  mesmaProteina: 0.1,
+  /** Por ingrediente fresco em comum com o que já está planejado. */
+  reuso: 0.04,
+  reusoMaximo: 0.12,
+  acaso: 0.08,
+} as const;

@@ -1,7 +1,9 @@
 import "server-only";
-import { and, desc, eq, gte, inArray } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNull } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 import type { ReasonCode, TasteSignals } from "@/lib/engine/gosto";
+import { dateIn, TIMEZONE } from "@/lib/engine/datas";
+import { recipeMeal } from "@/lib/planning/diary";
 import type { CookReport } from "@/lib/kitchen/cook-report";
 
 const s = schema;
@@ -67,6 +69,8 @@ export async function canUseRecipe(recipeId: string, isAdmin: boolean): Promise<
 
 /** Grava o histórico e, se a pessoa confirmou, tira da despensa o que acabou. Reenvio não duplica. */
 export async function logCook(userId: string, report: CookReport): Promise<void> {
+  const cookedOn = dateIn(TIMEZONE, new Date(report.cookedAt));
+  const meal = report.diary && (await recipeMeal(report.recipeId, report.diary.portions));
   await db().transaction(async (tx) => {
     const inserted = await tx
       .insert(s.cookLog)
@@ -83,7 +87,20 @@ export async function logCook(userId: string, report: CookReport): Promise<void>
       })
       .onConflictDoNothing()
       .returning({ id: s.cookLog.id });
-    if (!inserted.length || !report.usedUp.length) return;
+    if (!inserted.length) return;
+    await tx
+      .update(s.mealPlanEntry)
+      .set({ status: "cooked" })
+      .where(
+        and(
+          eq(s.mealPlanEntry.userId, userId),
+          eq(s.mealPlanEntry.recipeId, report.recipeId),
+          eq(s.mealPlanEntry.date, cookedOn),
+          isNull(s.mealPlanEntry.leftoverOf),
+        ),
+      );
+    if (meal) await tx.insert(s.mealLog).values({ userId, date: cookedOn, mealType: report.diary!.meal, ...meal });
+    if (!report.usedUp.length) return;
     // Só ids que existem: um ingrediente removido do catálogo não pode derrubar o registro.
     const known = await tx
       .select({ id: s.ingredient.id })

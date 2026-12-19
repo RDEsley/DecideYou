@@ -9,6 +9,7 @@ import { factorFor } from "@/lib/engine/porcoes";
 import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
+import type { MealCode } from "@/lib/preferences/options";
 import { CookFinish } from "./cook-finish";
 import { useTimers, useWakeLock } from "./use-cook-helpers";
 
@@ -34,6 +35,8 @@ export type CookModeProps = {
   swapPlan: SwapPlan;
   density: "beginner" | "expert" | null;
   userId: string | null;
+  /** Refeição sugerida para o diário; null = pessoa não usa metas. */
+  diaryMeal: MealCode | null;
   /** Ingredientes básicos (sal, óleo…) não entram na pergunta "o que acabou?". */
   basicIds: string[];
 };
@@ -50,7 +53,7 @@ export function CookMode(props: CookModeProps) {
   return ready ? <Cooking {...props} /> : <div className="flex-1 animate-pulse bg-surface-2" />;
 }
 
-function Cooking({ recipe, swapPlan, density: savedDensity, userId, basicIds }: CookModeProps) {
+function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, basicIds }: CookModeProps) {
   const [session, setSession] = useState<Omit<CookSession, "savedAt">>(() => {
     const saved = loadSession(recipe.slug);
     if (saved) return { ...saved, step: Math.min(Math.max(0, saved.step), recipe.steps.length) };
@@ -163,6 +166,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, basicIds }: 
           <CookFinish
             recipe={recipe}
             userId={userId}
+            diaryMeal={diaryMeal}
             servings={servings}
             swaps={swaps}
             pantryItems={recipe.items.filter((i) => !missing.includes(i.id) && !basicIds.includes(i.ingredientId))}

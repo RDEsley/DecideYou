@@ -29,6 +29,13 @@
       "when": 1797696218875,
       "tag": "0003_historico",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797699473150,
+      "tag": "0004_planejamento",
+      "breakpoints": true
     }
   ]
 }

@@ -20,6 +20,10 @@ const {
   recipe,
   recommendationFeedback,
   cookLog,
+  mealPlanEntry,
+  shoppingItem,
+  shoppingPrefs,
+  mealLog,
 } = schema;
 
 export type StoredPreferences = PreferencesInput & { onboardingDone: boolean };
@@ -154,64 +158,103 @@ export async function revokeHealthConsent(userId: string): Promise<void> {
 /** Portabilidade (LGPD art. 18, V): tudo que guardamos sobre a pessoa, sem segredos. */
 export async function exportUserData(userId: string) {
   const d = db();
-  const [account, profile, meals, diet, equipment, health, consents, sessions, pantry, favorites, choices, cooked] =
-    await Promise.all([
-      d.query.user.findFirst({ where: eq(user.id, userId) }),
-      d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
-      d.select().from(userMealSchedule).where(eq(userMealSchedule.userId, userId)),
-      d.query.userDiet.findFirst({ where: eq(userDiet.userId, userId) }),
-      d.select().from(userEquipment).where(eq(userEquipment.userId, userId)),
-      d.query.userHealthRestriction.findFirst({ where: eq(userHealthRestriction.userId, userId) }),
-      d.select().from(consentRecord).where(eq(consentRecord.userId, userId)),
-      d
-        .select({
-          createdAt: session.createdAt,
-          expiresAt: session.expiresAt,
-          ipAddress: session.ipAddress,
-          userAgent: session.userAgent,
-        })
-        .from(session)
-        .where(eq(session.userId, userId)),
-      d
-        .select({
-          ingredient: ingredient.name,
-          hasIt: pantryItem.hasIt,
-          alwaysHave: pantryItem.alwaysHave,
-          expiresOn: pantryItem.expiresOn,
-        })
-        .from(pantryItem)
-        .innerJoin(ingredient, eq(ingredient.id, pantryItem.ingredientId))
-        .where(eq(pantryItem.userId, userId)),
-      d
-        .select({ recipe: recipe.title })
-        .from(favorite)
-        .innerJoin(recipe, eq(recipe.id, favorite.recipeId))
-        .where(eq(favorite.userId, userId)),
-      d
-        .select({
-          recipe: recipe.title,
-          action: recommendationFeedback.action,
-          reason: recommendationFeedback.reason,
-          context: recommendationFeedback.context,
-          createdAt: recommendationFeedback.createdAt,
-        })
-        .from(recommendationFeedback)
-        .innerJoin(recipe, eq(recipe.id, recommendationFeedback.recipeId))
-        .where(eq(recommendationFeedback.userId, userId)),
-      d
-        .select({
-          recipe: recipe.title,
-          cookedAt: cookLog.cookedAt,
-          servings: cookLog.servings,
-          rating: cookLog.rating,
-          wouldRepeat: cookLog.wouldRepeat,
-          notes: cookLog.notes,
-          substitutionsUsed: cookLog.substitutionsUsed,
-        })
-        .from(cookLog)
-        .innerJoin(recipe, eq(recipe.id, cookLog.recipeId))
-        .where(eq(cookLog.userId, userId)),
-    ]);
+  const [
+    account,
+    profile,
+    meals,
+    diet,
+    equipment,
+    health,
+    consents,
+    sessions,
+    pantry,
+    favorites,
+    choices,
+    cooked,
+    plan,
+    shopping,
+    shoppingPreferences,
+    diary,
+  ] = await Promise.all([
+    d.query.user.findFirst({ where: eq(user.id, userId) }),
+    d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
+    d.select().from(userMealSchedule).where(eq(userMealSchedule.userId, userId)),
+    d.query.userDiet.findFirst({ where: eq(userDiet.userId, userId) }),
+    d.select().from(userEquipment).where(eq(userEquipment.userId, userId)),
+    d.query.userHealthRestriction.findFirst({ where: eq(userHealthRestriction.userId, userId) }),
+    d.select().from(consentRecord).where(eq(consentRecord.userId, userId)),
+    d
+      .select({
+        createdAt: session.createdAt,
+        expiresAt: session.expiresAt,
+        ipAddress: session.ipAddress,
+        userAgent: session.userAgent,
+      })
+      .from(session)
+      .where(eq(session.userId, userId)),
+    d
+      .select({
+        ingredient: ingredient.name,
+        hasIt: pantryItem.hasIt,
+        alwaysHave: pantryItem.alwaysHave,
+        expiresOn: pantryItem.expiresOn,
+      })
+      .from(pantryItem)
+      .innerJoin(ingredient, eq(ingredient.id, pantryItem.ingredientId))
+      .where(eq(pantryItem.userId, userId)),
+    d
+      .select({ recipe: recipe.title })
+      .from(favorite)
+      .innerJoin(recipe, eq(recipe.id, favorite.recipeId))
+      .where(eq(favorite.userId, userId)),
+    d
+      .select({
+        recipe: recipe.title,
+        action: recommendationFeedback.action,
+        reason: recommendationFeedback.reason,
+        context: recommendationFeedback.context,
+        createdAt: recommendationFeedback.createdAt,
+      })
+      .from(recommendationFeedback)
+      .innerJoin(recipe, eq(recipe.id, recommendationFeedback.recipeId))
+      .where(eq(recommendationFeedback.userId, userId)),
+    d
+      .select({
+        recipe: recipe.title,
+        cookedAt: cookLog.cookedAt,
+        servings: cookLog.servings,
+        rating: cookLog.rating,
+        wouldRepeat: cookLog.wouldRepeat,
+        notes: cookLog.notes,
+        substitutionsUsed: cookLog.substitutionsUsed,
+      })
+      .from(cookLog)
+      .innerJoin(recipe, eq(recipe.id, cookLog.recipeId))
+      .where(eq(cookLog.userId, userId)),
+    d
+      .select({
+        date: mealPlanEntry.date,
+        meal: mealPlanEntry.mealType,
+        recipe: recipe.title,
+        servings: mealPlanEntry.servings,
+        status: mealPlanEntry.status,
+      })
+      .from(mealPlanEntry)
+      .innerJoin(recipe, eq(recipe.id, mealPlanEntry.recipeId))
+      .where(eq(mealPlanEntry.userId, userId)),
+    d
+      .select({
+        ingredient: ingredient.name,
+        customName: shoppingItem.customName,
+        quantityG: shoppingItem.quantityG,
+        checked: shoppingItem.checked,
+      })
+      .from(shoppingItem)
+      .leftJoin(ingredient, eq(ingredient.id, shoppingItem.ingredientId))
+      .where(eq(shoppingItem.userId, userId)),
+    d.select().from(shoppingPrefs).where(eq(shoppingPrefs.userId, userId)),
+    d.select().from(mealLog).where(eq(mealLog.userId, userId)),
+  ]);
 
   return {
     exportedAt: new Date().toISOString(),
@@ -234,6 +277,10 @@ export async function exportUserData(userId: string) {
     favorites: favorites.map((f) => f.recipe),
     recipeChoices: choices,
     cookHistory: cooked,
+    weekPlan: plan,
+    shoppingList: shopping,
+    shoppingPreferences: shoppingPreferences[0] ?? null,
+    goalsDiary: diary,
   };
 }
 

@@ -138,6 +138,8 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
         nutrition={recipe.nutrition}
         initialDensity={density}
         loggedIn={Boolean(user)}
+        canPlan={Boolean(user) && !isPreview}
+        mealTypes={recipe.mealTypes}
         swapPlan={swapPlan}
       />
     </article>

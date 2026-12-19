@@ -100,3 +100,15 @@ test("cabeçalhos de segurança presentes", async ({ request }) => {
   expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(h["x-powered-by"]).toBeUndefined();
 });
+
+test("plano, compras e metas exigem login", async ({ page }) => {
+  for (const path of ["plano", "compras", "metas"]) {
+    await page.goto(`/${path}`);
+    await expect(page).toHaveURL(new RegExp(`/entrar\\?next=%2F${path}`));
+  }
+});
+
+test("marcar compras exige login e JSON", async ({ request }) => {
+  expect((await request.post("/api/shopping/check", { data: {} })).status()).toBe(401);
+  expect((await request.post("/api/shopping/check", { form: { a: "1" } })).status()).toBe(415);
+});

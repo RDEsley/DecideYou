@@ -13,9 +13,15 @@ export type CatalogIngredient = IngredientMeta & {
   category: string;
   marketSection: string;
   isHouseholdBasic: boolean;
+  namePlural: string | null;
+  defaultUnit: string;
+  unitWeightG: number | null;
+  densityGPerMl: number | null;
 };
 
-export type EngineRecipe = RecipeCandidate & {
+export type EngineRecipe = Omit<RecipeCandidate, "lines"> & {
+  baseServings: number;
+  lines: (RecipeLine & { quantityG: number | null; scales: boolean })[];
   slug: string;
   title: string;
   subtitle: string | null;
@@ -59,6 +65,10 @@ export async function loadEngineCatalog(): Promise<{
       category: i.category,
       marketSection: i.marketSection,
       isHouseholdBasic: i.isHouseholdBasic,
+      namePlural: i.namePlural,
+      defaultUnit: i.defaultUnit,
+      unitWeightG: i.unitWeightG,
+      densityGPerMl: i.densityGPerMl,
       allergens: i.allergenCodes,
       dietFlags: i.dietFlags,
     })),
@@ -80,7 +90,7 @@ export async function loadEngineCatalog(): Promise<{
           return {
             quantityG: l.quantityG,
             negligible: l.unit === "pitada" || l.unit === "a_gosto",
-            per100g: { kcal: ing.kcal100g, protein: ing.protein100g },
+            per100g: { kcal: ing.kcal100g, protein: ing.protein100g, carb: ing.carb100g, fat: ing.fat100g },
           };
         }),
         r.baseServings,
@@ -100,12 +110,20 @@ export async function loadEngineCatalog(): Promise<{
         moodTags: r.moodTags,
         equipmentRequired: r.equipmentRequired,
         dietTags: r.dietTagsComputed,
-        proteinPerServing: nutrition.protein,
-        lines: own.map((l): RecipeLine => ({
+        baseServings: r.baseServings,
+        nutrition: {
+          kcal: nutrition.kcal,
+          protein: nutrition.protein,
+          carb: nutrition.carb,
+          fat: nutrition.fat,
+        },
+        lines: own.map((l) => ({
           lineId: l.id,
           ingredientId: l.ingredientId,
           importance: l.importance,
           role: l.role,
+          quantityG: l.quantityG,
+          scales: l.scales,
         })),
       };
     }),

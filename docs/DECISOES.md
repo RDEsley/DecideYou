@@ -160,3 +160,33 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Baixa na despensa:** o app pergunta o que acabou, em vez de descontar gramas. A despensa guarda “tenho / não tenho”,
   e cobrar quantidades exatas da pessoa traria atrito sem ganho.
 - **Experimentar sem conta:** a despensa local para visitantes (seção 7.5) vai para a Fase 4, com a lista de compras.
+
+## D-022 — Sobra é um prato do plano ligado ao de origem
+
+- **Decisão:** “Render o almoço seguinte” dobra as porções do prato e cria uma entrada ligada a ele. A sobra não entra na
+  lista de compras (já está nas porções extras), não pode cair antes do prato que a rendeu e sai junto com ele.
+- **Consequência:** a conta de compras fica certa sem regra especial na tela.
+
+## D-023 — “Montar semana” só preenche o que está vazio
+
+- **Decisão:** o montador usa a mesma pontuação do Hoje, com descontos por repetição e bônus por reaproveitar
+  ingrediente fresco. Nunca mexe no que a pessoa já escolheu nem em dias passados.
+- **Consequência:** dá para fixar dois ou três pratos e deixar o resto por conta do app.
+
+## D-024 — Lista de compras: soma em gramas, mostra na unidade de compra e respeita alergias
+
+- **Decisão:** cada item guarda de onde veio (receita, semana ou à mão). Gerar de novo refaz só o que veio dali e ainda não
+  foi comprado. Ingrediente que conflita com alergia ou dieta nunca vai para a lista: entra a troca segura, se existir.
+- **Offline:** `/compras` também é guardada pelo service worker (amplia a D-019), porque no mercado o sinal some. As
+  marcações vão para uma fila no aparelho que guarda só o último estado de cada item, com o dono junto. O cache continua
+  sendo apagado ao sair.
+
+## D-025 — Diário de metas é opcional e copia os números
+
+- **Decisão:** sem meta no perfil, o diário não aparece. Nome e macros são gravados no momento, para o passado não mudar
+  quando a receita mudar. Passar da meta não gera alerta: é registro, não cobrança.
+
+## D-026 — O que fica para a parte 2 da Fase 4
+
+- **Experimentar sem conta** (despensa local do visitante) e **avisos por push** (validade e refeição planejada). O push
+  precisa de um agendador, então depende do deploy.

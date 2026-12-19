@@ -7,6 +7,7 @@ import {
   integer,
   jsonb,
   numeric,
+  type AnyPgColumn,
   pgEnum,
   pgTable,
   primaryKey,
@@ -548,4 +549,93 @@ export const cookLog = pgTable(
     substitutionsUsed: jsonb("substitutions_used").$type<{ from: string; to: string }[]>().notNull().default([]),
   },
   (t) => [index("cook_log_user_idx").on(t.userId, t.cookedAt)],
+);
+
+/* ------------------------------------------------------------------ */
+/* Planejamento: semana, compras e diário de metas                     */
+/* ------------------------------------------------------------------ */
+
+const owner = () =>
+  uuid("user_id")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" });
+
+export const planStatus = pgEnum("plan_status", ["planned", "cooked", "skipped"]);
+
+export const mealPlanEntry = pgTable(
+  "meal_plan_entry",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    userId: owner(),
+    date: date("date").notNull(),
+    mealType: text("meal_type").notNull(),
+    recipeId: uuid("recipe_id")
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    servings: integer("servings").notNull(),
+    /** Sobra de outro prato do plano: some junto com ele. */
+    leftoverOf: uuid("leftover_of").references((): AnyPgColumn => mealPlanEntry.id, { onDelete: "cascade" }),
+    status: planStatus("status").notNull().default("planned"),
+  },
+  (t) => [
+    uniqueIndex("meal_plan_slot").on(t.userId, t.date, t.mealType),
+    index("meal_plan_leftover_idx").on(t.leftoverOf),
+  ],
+);
+
+export const shoppingItem = pgTable(
+  "shopping_item",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    userId: owner(),
+    ingredientId: uuid("ingredient_id").references(() => ingredient.id, { onDelete: "cascade" }),
+    customName: text("custom_name"),
+    quantityG: numeric("quantity_g", { mode: "number" }),
+    /** Só para itens escritos à mão; ingrediente usa shopping_prefs. */
+    section: text("section"),
+    checked: boolean("checked").notNull().default(false),
+    /** "manual", "recipe:<id>" ou "plan:<segunda-feira>": gerar de novo troca só o que veio dali. */
+    origin: text("origin").notNull(),
+    recipeIds: uuid("recipe_ids")
+      .array()
+      .notNull()
+      .default(sql`'{}'::uuid[]`),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("shopping_item_user_idx").on(t.userId)],
+);
+
+export const shoppingPrefs = pgTable("shopping_prefs", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  sectionOrder: textArray("section_order"),
+  sectionNames: jsonb("section_names").$type<Record<string, string>>().notNull().default({}),
+  overrides: jsonb("overrides").$type<Record<string, string>>().notNull().default({}),
+});
+
+/** Diário: nome e macros são cópia do momento, para o passado não mudar com a receita. */
+export const mealLog = pgTable(
+  "meal_log",
+  {
+    id: uuid("id")
+      .primaryKey()
+      .$defaultFn(() => uuidv7()),
+    userId: owner(),
+    date: date("date").notNull(),
+    mealType: text("meal_type").notNull(),
+    recipeId: uuid("recipe_id").references(() => recipe.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    portions: numeric("portions", { mode: "number" }).notNull().default(1),
+    kcal: numeric("kcal", { mode: "number" }),
+    protein: numeric("protein", { mode: "number" }),
+    carb: numeric("carb", { mode: "number" }),
+    fat: numeric("fat", { mode: "number" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("meal_log_user_idx").on(t.userId, t.date)],
 );

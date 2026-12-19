@@ -8,6 +8,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { sendReport } from "@/lib/kitchen/outbox";
 import type { SwapInfo } from "@/lib/kitchen/swaps";
+import { labelOf, MEALS, type MealCode } from "@/lib/preferences/options";
 import { cn } from "@/lib/utils";
 
 const RATINGS = ["Ruim", "Mais ou menos", "Bom", "Muito bom", "Incrível"];
@@ -15,6 +16,7 @@ const RATINGS = ["Ruim", "Mais ou menos", "Bom", "Muito bom", "Incrível"];
 export function CookFinish({
   recipe,
   userId,
+  diaryMeal,
   servings,
   swaps,
   pantryItems,
@@ -23,6 +25,7 @@ export function CookFinish({
 }: {
   recipe: { id: string; items: RecipeIngredientView[]; platingTip: string | null };
   userId: string | null;
+  diaryMeal: MealCode | null;
   servings: number;
   swaps: Record<string, SwapInfo>;
   pantryItems: RecipeIngredientView[];
@@ -35,6 +38,8 @@ export function CookFinish({
   const [again, setAgain] = useState<boolean | null>(null);
   const [notes, setNotes] = useState("");
   const [usedUp, setUsedUp] = useState<string[]>([]);
+  // Desligado até a pessoa pedir: cozinhar não quer dizer que ela comeu, nem quanto.
+  const [portions, setPortions] = useState(0);
   const [status, setStatus] = useState<"idle" | "saving" | "sent" | "queued" | "failed">("idle");
 
   async function save() {
@@ -54,6 +59,7 @@ export function CookFinish({
         to: swap.name,
       })),
       usedUp,
+      diary: diaryMeal && portions ? { meal: diaryMeal, portions } : null,
     });
     setStatus(result);
     if (result !== "failed") onDone();
@@ -145,6 +151,22 @@ export function CookFinish({
                     </Chip>
                   );
                 })}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {diaryMeal ? (
+            <fieldset>
+              <legend className="font-display text-xl font-extrabold">Anotar no diário de metas?</legend>
+              <p className="mb-2 text-sm text-muted">
+                Quantas porções você comeu ({labelOf(MEALS, diaryMeal).toLowerCase()}).
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[0, 0.5, 1, 1.5, 2].map((n) => (
+                  <Chip key={n} on={portions === n} onClick={() => setPortions(n)}>
+                    {n ? String(n).replace(".", ",") : "Não anotar"}
+                  </Chip>
+                ))}
               </div>
             </fieldset>
           ) : null}

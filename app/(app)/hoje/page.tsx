@@ -154,8 +154,11 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                 );
               })}
             </ul>
-            <Link href="/despensa" className="mt-4 inline-block text-sm font-bold underline underline-offset-4">
+            <Link href="/despensa" className="mt-4 block text-sm font-bold underline underline-offset-4">
               Atualizar minha despensa
+            </Link>
+            <Link href="/favoritos" className="mt-3 block text-sm font-bold underline underline-offset-4">
+              Favoritos e histórico
             </Link>
           </nav>
         </aside>

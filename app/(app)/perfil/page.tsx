@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { BookOpen, Heart, ShieldCheck, Target } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -7,6 +7,12 @@ import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
 
 export const metadata: Metadata = { title: "Perfil" };
+
+const LINKS = [
+  { href: "/receitas", label: "Receitas", Icon: BookOpen },
+  { href: "/favoritos", label: "Favoritos e histórico", Icon: Heart },
+  { href: "/metas", label: "Diário de metas", Icon: Target },
+] as const;
 
 export default function ProfilePage() {
   return (
@@ -37,6 +43,18 @@ async function Profile() {
           Privacidade e dados
         </Link>
       </header>
+      <nav aria-label="Mais" className="grid grid-cols-3 gap-3">
+        {LINKS.map(({ href, label, Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            className="cartoon flex min-h-20 flex-col items-center justify-center gap-1 rounded-card bg-surface p-2 text-center font-display text-sm font-bold hover:bg-surface-2"
+          >
+            <Icon className="h-6 w-6 text-primary" aria-hidden />
+            {label}
+          </Link>
+        ))}
+      </nav>
       <ProfileForm initial={prefs} />
     </>
   );

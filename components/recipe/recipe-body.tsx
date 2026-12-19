@@ -21,6 +21,7 @@ import { loadSession, saveSession } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleWarning } from "@/lib/engine/porcoes";
 import { cn } from "@/lib/utils";
+import { RecipePlanning } from "@/components/planning/recipe-planning";
 import { buttonClasses } from "@/components/ui/button";
 import { FavoriteButton } from "./favorite-button";
 import { describeLine, LineText, MissingHint } from "./ingredient-line";
@@ -65,6 +66,9 @@ export type RecipeBodyProps = {
   };
   initialDensity: Density | null;
   loggedIn: boolean;
+  /** Logado e receita publicada. */
+  canPlan: boolean;
+  mealTypes: string[];
   swapPlan: SwapPlan;
 };
 
@@ -98,6 +102,11 @@ export function RecipeBody(p: RecipeBodyProps) {
   const toBuy = allItems.filter(
     (i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "swap_buy" && !accepted.has(i.id),
   );
+
+  // O que falta de verdade: opcional fica de fora e troca que já está em casa não se compra.
+  const shopping = allItems
+    .filter((i) => missing.has(i.id) && i.importance !== "optional" && !accepted.get(i.id)?.inPantry)
+    .map((i) => ({ lineId: i.id, toId: accepted.get(i.id)?.toId ?? null }));
 
   function accept(lineId: string, swap: SwapInfo | null) {
     setAccepted((prev) => {
@@ -143,6 +152,10 @@ export function RecipeBody(p: RecipeBodyProps) {
         </a>
         {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} /> : null}
       </div>
+
+      {p.canPlan ? (
+        <RecipePlanning recipeId={p.recipeId} servings={servings} mealTypes={p.mealTypes} toBuy={shopping} />
+      ) : null}
 
       {/* Controles */}
       <div className="cartoon flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4">

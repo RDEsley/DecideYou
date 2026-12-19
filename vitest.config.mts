@@ -24,6 +24,7 @@ export default defineConfig({
         "lib/kitchen/cook-report.ts",
         "lib/kitchen/cook-session.ts",
         "lib/kitchen/outbox.ts",
+        "lib/planning/check-queue.ts",
         "lib/preferences/next-meal.ts",
         "lib/validators/preferences.ts",
       ],

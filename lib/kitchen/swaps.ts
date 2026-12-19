@@ -5,6 +5,7 @@ import { resolveMissing, type EngineContext, type RecipeLine } from "@/lib/engin
 import { kitchenFor } from "@/lib/kitchen/suggest";
 
 export type SwapInfo = {
+  toId: string;
   name: string;
   ratio: number;
   ratioNote: string | null;
@@ -26,6 +27,7 @@ export type LineOutcome =
 export type SwapPlan = { initialMissing: string[]; outcomes: Record<string, LineOutcome> };
 
 const info = (c: SwapInfo): SwapInfo => ({
+  toId: c.toId,
   name: c.name,
   ratio: c.ratio,
   ratioNote: c.ratioNote,

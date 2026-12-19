@@ -3,6 +3,7 @@
  * e sorteio do "Decide pra mim". Puro e determinístico com um rng injetado.
  */
 import { isSafeFor, pantryCoverage, type EngineContext, type PantryBadge, type RecipeLine } from "./faltas";
+import { goalFit, type Goals, type Macros } from "./metas";
 import { CHANCE_DESAFIO, PESOS, TOP_SORTEIO } from "./pesos";
 
 export type Mood = "comfort" | "light" | "impress" | "quick" | "meal_prep";
@@ -17,7 +18,8 @@ export type RecipeCandidate = {
   moodTags: readonly string[];
   equipmentRequired: readonly string[];
   dietTags: readonly string[];
-  proteinPerServing: number;
+  /** Por porção. */
+  nutrition: Macros & { kcal: number; protein: number };
   lines: readonly RecipeLine[];
 };
 
@@ -26,7 +28,8 @@ export type RecommendInput = {
   /** Vazio = pessoa não informou; não filtra. */
   userEquipment: readonly string[];
   cookingLevel: "beginner" | "intermediate" | "advanced";
-  proteinTargetG: number | null;
+  /** Quanto a refeição deveria trazer para o dia fechar perto da meta. Null = pessoa não usa metas. */
+  mealTarget: Goals | null;
   filters: { maxMinutes?: number; mood?: Mood; onlyPantry?: boolean };
   /** Notas/aceites anteriores por receita (0..1). Sem histórico = 0,5. */
   taste?: ReadonlyMap<string, number>;
@@ -63,14 +66,14 @@ export function rank(candidates: readonly RecipeCandidate[], input: RecommendInp
     const challenge = r.difficulty === level + 1 && rng() < CHANCE_DESAFIO;
     if (r.difficulty > level && !challenge && r.difficulty - level > 1) continue;
     const difficultyFit = challenge ? 0.8 : 1 - Math.abs(r.difficulty - level) / 2;
-    const goalFit = input.proteinTargetG ? Math.min(1, r.proteinPerServing / (input.proteinTargetG / 3)) : 0.5;
+    const goal = goalFit(r.nutrition, input.mealTarget);
     const taste = input.taste?.get(r.id) ?? 0.5;
     const novelty = input.recentlyCooked?.has(r.id) ? 0 : 1;
     const moodFit = input.filters.mood ? 1 : 0.5;
 
     const score =
       PESOS.despensa * coverage.score +
-      PESOS.metas * goalFit +
+      PESOS.metas * goal +
       PESOS.gosto * taste +
       PESOS.novidade * novelty +
       PESOS.dificuldade * difficultyFit +

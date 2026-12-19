@@ -215,14 +215,14 @@ const cand = (id: string, over: Partial<RecipeCandidate> = {}): RecipeCandidate 
   moodTags: [],
   equipmentRequired: ["stove"],
   dietTags: ["vegetarian", "vegan", "lactose_free", "gluten_free"],
-  proteinPerServing: 20,
+  nutrition: { kcal: 500, protein: 20, carb: 40, fat: 15 },
   lines: [line(`${id}-base`, "essential")],
   ...over,
 });
 
 describe("recomendação", () => {
   const ctx = ctxWith(["a-base", "b-base", "c-base", "d-base"]);
-  const base = { meal: "lunch", userEquipment: ["stove"], cookingLevel: "beginner" as const, proteinTargetG: null };
+  const base = { meal: "lunch", userEquipment: ["stove"], cookingLevel: "beginner" as const, mealTarget: null };
 
   it("aplica filtros duros: refeição, equipamento, tempo, humor, dieta e alergia", () => {
     const list = [
@@ -263,8 +263,8 @@ describe("recomendação", () => {
 
   it("despensa, meta de proteína e novidade pesam na ordem", () => {
     const r = rank(
-      [cand("x"), cand("a", { proteinPerServing: 40 }), cand("b")],
-      { ...base, proteinTargetG: 120, filters: {}, recentlyCooked: new Set(["b"]) },
+      [cand("x"), cand("a", { nutrition: { kcal: 500, protein: 40, carb: 40, fat: 15 } }), cand("b")],
+      { ...base, mealTarget: { kcal: null, protein: 40 }, filters: {}, recentlyCooked: new Set(["b"]) },
       ctx,
     );
     expect(r.map((x) => x.id)).toEqual(["a", "b", "x"]);

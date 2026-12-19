@@ -11,7 +11,7 @@ const OFFLINE = "/offline";
 const MAX_PAGES = 40;
 const MAX_ASSETS = 400;
 
-const isCookable = (path) => /^\/(receita|cozinhar)\/[a-z0-9-]+$/.test(path);
+const isSavable = (path) => path === "/compras" || /^\/(receita|cozinhar)\/[a-z0-9-]+$/.test(path);
 const isAsset = (url) =>
   url.pathname.startsWith("/_next/static/") ||
   url.pathname.startsWith("/_next/image") ||
@@ -32,7 +32,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("message", (event) => {
   if (event.data?.type !== "save-pages") return;
-  const paths = event.data.paths.filter(isCookable);
+  const paths = event.data.paths.filter(isSavable);
   event.waitUntil(Promise.all(paths.map((p) => savePage(p, PAGES).catch(() => {}))));
 });
 
@@ -49,7 +49,7 @@ async function navigate(request, url) {
   try {
     return await fetch(request);
   } catch {
-    const saved = isCookable(url.pathname) ? await caches.match(url.pathname, { cacheName: PAGES }) : null;
+    const saved = isSavable(url.pathname) ? await caches.match(url.pathname, { cacheName: PAGES }) : null;
     return saved ?? (await caches.match(OFFLINE, { cacheName: ASSETS })) ?? Response.error();
   }
 }

@@ -13,6 +13,7 @@ const PROTECTED = [
   "/favoritos",
   "/compras",
   "/plano",
+  "/metas",
   "/perfil",
   "/admin",
 ];

@@ -202,3 +202,14 @@ const DIET_NAME: Record<string, string> = {
   lactose_free: "sem lactose",
   gluten_free: "sem glúten",
 };
+
+/**
+ * O que comprar para uma linha: o próprio ingrediente ou, se ele não serve para a pessoa
+ * (alergia ou dieta), a melhor troca. Null = nada a comprar.
+ */
+export function safePurchase(line: RecipeLine, ctx: EngineContext): { ingredientId: string; ratio: number } | null {
+  const meta = ctx.ingredients.get(line.ingredientId);
+  if (!meta || !conflictFor(meta, ctx)) return { ingredientId: line.ingredientId, ratio: 1 };
+  const best = candidatesFor(line, ctx).valid[0];
+  return best && !best.inPantry ? { ingredientId: best.toId, ratio: best.ratio } : null;
+}

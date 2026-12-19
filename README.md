@@ -135,7 +135,8 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
       (10 receitas escritas, aguardando o teste na cozinha para publicar)
 - [x] **Fase 3 (parte 1) — Despensa e decisão:** despensa com validade, motor de faltas e trocas, sugestões do dia, “Decide pra mim”
 - [x] **Fase 3 (parte 2) — Na cozinha:** cartas com gesto, favoritos, histórico, modo cozinha com timers e tela acesa, uso offline
-- [ ] **Fase 4 — Planejamento:** lista de compras, plano da semana, diário de metas
+- [x] **Fase 4 (parte 1) — Planejamento:** plano da semana com sobras, lista de compras que funciona no mercado sem sinal, diário de metas
+- [ ] **Fase 4 (parte 2) — Alcance:** experimentar sem conta, avisos opcionais por push
 - [ ] **Fase 5 — IA (opcional):** variações a partir da despensa, sempre rotuladas e validadas no servidor
 
 ## Licença

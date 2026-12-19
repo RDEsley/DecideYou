@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { flushOutbox } from "@/lib/kitchen/outbox";
+import { flushChecks } from "@/lib/planning/check-queue";
 
 const OWNER_KEY = "decideyou:owner";
 
@@ -10,6 +11,12 @@ export async function forgetSavedPages(): Promise<void> {
   if (!("caches" in window)) return;
   const keys = await caches.keys();
   await Promise.all(keys.filter((k) => k.startsWith("pages-")).map((k) => caches.delete(k)));
+}
+
+/** Pede ao service worker uma cópia nova destas páginas, para abrir sem internet. */
+export async function savePages(paths: string[]): Promise<void> {
+  if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator) || !navigator.onLine) return;
+  (await navigator.serviceWorker.ready).active?.postMessage({ type: "save-pages", paths });
 }
 
 /**
@@ -30,9 +37,9 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
       // Em desenvolvimento os arquivos mudam a toda hora: cache só atrapalha.
       if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
       await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
-      const registration = await navigator.serviceWorker.ready;
-      if (active && paths && navigator.onLine)
-        registration.active?.postMessage({ type: "save-pages", paths: paths.split(" ") });
+      // Antes de guardar a lista de compras, envia o que foi marcado sem sinal.
+      if (userId) await flushChecks(userId);
+      if (active && paths) await savePages(paths.split(" "));
     })().catch(() => {
       // Sem service worker o app funciona igual, só não abre offline.
     });
@@ -43,7 +50,10 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
 
   useEffect(() => {
     if (!userId) return;
-    const flush = () => void flushOutbox(userId);
+    const flush = () => {
+      void flushOutbox(userId);
+      void flushChecks(userId);
+    };
     flush();
     window.addEventListener("online", flush);
     return () => window.removeEventListener("online", flush);

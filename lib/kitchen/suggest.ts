@@ -1,10 +1,14 @@
 import "server-only";
-import { loadEngineCatalog, type EngineRecipe } from "@/lib/catalog/engine-data";
+import { loadEngineCatalog, type CatalogIngredient, type EngineRecipe } from "@/lib/catalog/engine-data";
 import type { EngineContext } from "@/lib/engine/faltas";
 import { decide, pickThree, rank, type Mood, type Ranked, type RecommendInput } from "@/lib/engine/recomendacao";
 import { recentlyCookedFor, skippedLately, tasteFor } from "@/lib/engine/gosto";
 import { getTasteSignals } from "@/lib/kitchen/history";
 import { expiringSoon, getPantryRows, pantryHas } from "@/lib/kitchen/pantry";
+import { dateIn, TIMEZONE } from "@/lib/engine/datas";
+import { mealTarget, sumDay } from "@/lib/engine/metas";
+import { getDiary } from "@/lib/planning/diary";
+import { clockIn, mealsLeft } from "@/lib/preferences/next-meal";
 import { getPreferences } from "@/lib/preferences/repo";
 
 export const SHORTCUTS = [
@@ -28,6 +32,7 @@ export type KitchenState = {
   ctx: EngineContext;
   input: Omit<RecommendInput, "meal" | "filters" | "rng">;
   recipes: EngineRecipe[];
+  catalog: CatalogIngredient[];
   expiringNames: string[];
   /** "Hoje não" das últimas 12 horas. */
   skipped: ReadonlySet<string>;
@@ -44,9 +49,13 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
   ]);
   const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));
   const expiring = expiringSoon(rows, today);
+  const goals = { kcal: prefs.kcalTarget, protein: prefs.proteinTargetG };
+  const usesGoals = goals.kcal != null || goals.protein != null;
+  const eaten = sumDay(usesGoals ? await getDiary(userId, dateIn(TIMEZONE, today)) : []);
   const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
   return {
     recipes: catalog.recipes,
+    catalog: catalog.ingredients,
     skipped: skippedLately(signals, today),
     favorites: signals.favorites,
     expiringNames: [...expiring].map((id) => byId.get(id)?.name ?? "").filter(Boolean),
@@ -60,7 +69,7 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
     input: {
       userEquipment: prefs.equipment,
       cookingLevel: prefs.cookingLevel,
-      proteinTargetG: prefs.proteinTargetG,
+      mealTarget: mealTarget(goals, eaten, mealsLeft(prefs.meals, clockIn(TIMEZONE, today))),
       expiring,
       taste: tasteFor(catalog.recipes, signals, today),
       recentlyCooked: recentlyCookedFor(signals, today),

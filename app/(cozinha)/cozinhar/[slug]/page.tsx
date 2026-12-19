@@ -7,7 +7,10 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { loadEngineCatalog } from "@/lib/catalog/engine-data";
 import { getRecipe } from "@/lib/catalog/queries";
 import { swapPlanFor } from "@/lib/kitchen/swaps";
-import { getDensity } from "@/lib/preferences/repo";
+import { TIMEZONE } from "@/lib/engine/datas";
+import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
+import { MEALS } from "@/lib/preferences/options";
+import { getDensity, getPreferences } from "@/lib/preferences/repo";
 
 export const metadata: Metadata = { title: "Modo cozinha", robots: { index: false } };
 
@@ -37,6 +40,11 @@ async function Cook({ params }: { params: PageProps<"/cozinhar/[slug]">["params"
     swapPlanFor(user?.id ?? null, items, new Date()),
     loadEngineCatalog(),
   ]);
+  const prefs = user && recipe.status === "published" ? await getPreferences(user.id) : null;
+  const usesGoals = prefs?.kcalTarget != null || prefs?.proteinTargetG != null;
+  const meals = MEALS.filter((m) => recipe.mealTypes.includes(m.code)).map((m) => m.code);
+  const upcoming = prefs && nextMeal(prefs.meals, clockIn(TIMEZONE, new Date()));
+  const diaryMeal = usesGoals ? (meals.find((m) => m === upcoming) ?? meals[0] ?? null) : null;
   const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));
 
   return (
@@ -64,6 +72,7 @@ async function Cook({ params }: { params: PageProps<"/cozinhar/[slug]">["params"
         swapPlan={swapPlan}
         density={density}
         userId={user?.id ?? null}
+        diaryMeal={diaryMeal}
         basicIds={items.map((i) => i.ingredientId).filter((id) => basics.has(id))}
       />
     </>

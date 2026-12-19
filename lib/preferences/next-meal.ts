@@ -31,3 +31,10 @@ export function clockIn(timezone: string, date = new Date()): { hours: number; m
   const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
   return { hours: get("hour"), minutes: get("minute") };
 }
+
+/** Quantas refeições da pessoa ainda faltam hoje (com a mesma tolerância de 45 min). */
+export function mealsLeft(meals: readonly Meal[], now: { hours: number; minutes: number }): number {
+  const current = now.hours * 60 + now.minutes;
+  return meals.filter((m) => current <= toMinutes(m.time ?? MEALS.find((x) => x.code === m.code)!.defaultTime) + 45)
+    .length;
+}
