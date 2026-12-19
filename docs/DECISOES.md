@@ -66,3 +66,26 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** o tema segue `prefers-color-scheme` por CSS; a escolha manual (claro/escuro) virá do perfil,
   aplicada no servidor como classe no `<html>`.
 - **Consequência:** sem “flash” de tema e sem script inline extra na CSP.
+
+## D-010 — Onboarding em 6 passos; despensa fica para a Fase 3
+
+- **Contexto:** o prompt pede 7 passos, o último sendo a "despensa rápida", e ao mesmo tempo limita o onboarding a 6.
+  A despensa depende do catálogo de ingredientes (Fase 2).
+- **Decisão:** 6 passos (boas-vindas, nível, refeições, dieta e metas, alergias, equipamentos). Todos puláveis menos o
+  primeiro. A despensa entra como convite na tela Hoje quando o catálogo existir.
+- **Consequência:** menos atrito no primeiro acesso e nenhuma tela que dependa de dados que ainda não existem.
+
+## D-011 — Alergias só existem com consentimento ativo
+
+- **Decisão:** `user_health_restriction` referencia o `consent_record` que a autorizou. Desmarcar o consentimento,
+  pular o passo ou revogar em Privacidade apaga a linha na mesma transação e marca `revoked_at`. O esquema Zod recusa
+  alergias sem consentimento, então a regra vale também para chamadas diretas à Server Action.
+- **Consequência:** o histórico de consentimentos fica auditável e o dado sensível não sobrevive à revogação.
+
+## D-012 — Tema salvo no perfil, aplicado no cliente
+
+- **Contexto:** D-009 previa a classe do tema no `<html>` vinda do servidor, mas ler o perfil no layout raiz tornaria
+  todas as páginas dinâmicas e anularia o pré-render parcial.
+- **Decisão:** sem escolha manual, o CSS segue o sistema. Com escolha, um componente pequeno dentro da área logada
+  aplica a classe depois de carregar.
+- **Consequência:** páginas públicas seguem estáticas; quem força um tema pode ver um piscar breve na primeira pintura.

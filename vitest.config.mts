@@ -16,7 +16,14 @@ export default defineConfig({
     setupFiles: ["tests/setup.ts"],
     coverage: {
       provider: "v8",
-      include: ["lib/engine/**", "lib/auth/password-policy.ts", "lib/auth/safe-next.ts", "lib/db/uuid.ts"],
+      include: [
+        "lib/engine/**",
+        "lib/auth/password-policy.ts",
+        "lib/auth/safe-next.ts",
+        "lib/db/uuid.ts",
+        "lib/preferences/next-meal.ts",
+        "lib/validators/preferences.ts",
+      ],
       thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
     },
   },

@@ -125,7 +125,7 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 
 - [x] **Fase 0 — Fundação:** Next.js + TS strict, tokens do design system, CI, segurança de repositório
 - [x] **Fase 1 (parte 1) — Autenticação:** entrar, cadastrar, verificação de e-mail, recuperação de senha, Google
-- [ ] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade
+- [x] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade (exportar, revogar, excluir)
 - [ ] **Fase 2 — Catálogo e receita:** schema do catálogo, curadoria, densidade, porções, técnicas, nutrição
 - [ ] **Fase 3 — MVP público:** despensa, motor de faltas e trocas, “Decide pra mim”, swipe, modo cozinha, PWA offline
 - [ ] **Fase 4 — Planejamento:** lista de compras, plano da semana, diário de metas
