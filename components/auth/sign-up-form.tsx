@@ -8,6 +8,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import { fieldErrors, signUpSchema, type FieldErrors } from "@/lib/validators/auth";
 import { OrDivider } from "./auth-card";
@@ -17,6 +18,7 @@ import { PasswordMeter } from "./password-meter";
 type Values = { name: string; email: string; password: string; terms: boolean };
 
 export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boolean; emailReady: boolean }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors<Values>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -87,7 +89,7 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
           <OrDivider />
         </>
       ) : null}
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
         <Field
           label="Como quer ser chamado(a)?"
           name="name"
@@ -149,7 +151,7 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
             </p>
           ) : null}
         </div>
-        <Button type="submit" size="lg" block disabled={pending} className="mt-2">
+        <Button type="submit" size="lg" block disabled={pending || !hydrated} className="mt-2">
           {pending ? "Criando sua conta…" : "Criar minha conta"}
         </Button>
       </form>

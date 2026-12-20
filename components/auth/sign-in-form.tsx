@@ -7,13 +7,17 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { safeNext } from "@/lib/auth/safe-next";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { fieldErrors, signInSchema, type FieldErrors } from "@/lib/validators/auth";
 import { OrDivider } from "./auth-card";
 import { GoogleButton } from "./google-button";
 
 type Values = { email: string; password: string };
 
-export function SignInForm({ googleEnabled, next = "/hoje" }: { googleEnabled: boolean; next?: string }) {
+export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
+  const hydrated = useHydrated();
+  const next = safeNext(hydrated ? (new URLSearchParams(window.location.search).get("next") ?? undefined) : undefined);
   const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors<Values>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -47,7 +51,7 @@ export function SignInForm({ googleEnabled, next = "/hoje" }: { googleEnabled: b
           {formError}
         </Alert>
       ) : null}
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
         <Field
           label="E-mail"
           name="email"
@@ -72,7 +76,7 @@ export function SignInForm({ googleEnabled, next = "/hoje" }: { googleEnabled: b
             </Link>
           }
         />
-        <Button type="submit" size="lg" block disabled={pending} className="mt-2">
+        <Button type="submit" size="lg" block disabled={pending || !hydrated} className="mt-2">
           {pending ? "Entrando…" : "Entrar"}
         </Button>
       </form>

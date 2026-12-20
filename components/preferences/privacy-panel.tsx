@@ -130,7 +130,7 @@ function DeleteWithPassword({ onCancel }: { onCancel: () => void }) {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       <Field label="Sua senha" name="password" type="password" autoComplete="current-password" error={error} required />
       <div className="flex flex-wrap gap-3">
         <Button type="submit" variant="danger" disabled={pending}>

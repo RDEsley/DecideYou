@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { AuthCard } from "@/components/auth/auth-card";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { Alert } from "@/components/ui/alert";
-import { safeNext } from "@/lib/auth/safe-next";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -24,16 +23,17 @@ export default function SignInPage({ searchParams }: PageProps<"/entrar">) {
         </>
       }
     >
-      <Suspense fallback={<SignInForm googleEnabled={googleEnabled} />}>
-        <SignInWithParams searchParams={searchParams} />
+      {/* O formulário fica fora do Suspense: se fosse trocado ao chegar o resto da página, apagaria o que já foi digitado. */}
+      <Suspense fallback={null}>
+        <SignInNotices searchParams={searchParams} />
       </Suspense>
+      <SignInForm googleEnabled={googleEnabled} />
     </AuthCard>
   );
 }
 
-async function SignInWithParams({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
+async function SignInNotices({ searchParams }: Pick<PageProps<"/entrar">, "searchParams">) {
   const params = await searchParams;
-  const next = safeNext(params.next);
   return (
     <>
       {params.senha === "nova" ? (
@@ -46,7 +46,6 @@ async function SignInWithParams({ searchParams }: Pick<PageProps<"/entrar">, "se
           Sua sessão terminou. Entre de novo para continuar.
         </Alert>
       ) : null}
-      <SignInForm googleEnabled={googleEnabled} next={next} />
     </>
   );
 }

@@ -112,3 +112,15 @@ test("marcar compras exige login e JSON", async ({ request }) => {
   expect((await request.post("/api/shopping/check", { data: {} })).status()).toBe(401);
   expect((await request.post("/api/shopping/check", { form: { a: "1" } })).status()).toBe(415);
 });
+
+for (const path of ["/entrar", "/cadastrar"]) {
+  test(`${path}: antes do JavaScript carregar, a senha não vai para a URL`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(path);
+    const form = page.locator("form").first();
+    await expect(form).toHaveAttribute("method", "post");
+    await expect(form.locator("button[type=submit]")).toBeDisabled();
+    await context.close();
+  });
+}

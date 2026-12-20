@@ -7,10 +7,12 @@ import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { fieldErrors, forgotSchema, resetSchema, type FieldErrors } from "@/lib/validators/auth";
 import { PasswordMeter } from "./password-meter";
 
 export function ForgotPasswordForm() {
+  const hydrated = useHydrated();
   const [error, setError] = useState<string | undefined>();
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState(false);
@@ -44,7 +46,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-4">
+    <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
       <Field
         label="E-mail da conta"
         name="email"
@@ -55,7 +57,7 @@ export function ForgotPasswordForm() {
         error={error}
         required
       />
-      <Button type="submit" size="lg" block disabled={pending}>
+      <Button type="submit" size="lg" block disabled={pending || !hydrated}>
         {pending ? "Enviando…" : "Enviar link"}
       </Button>
     </form>
@@ -65,6 +67,7 @@ export function ForgotPasswordForm() {
 type ResetValues = { password: string; confirm: string };
 
 export function ResetPasswordForm({ token }: { token: string | null }) {
+  const hydrated = useHydrated();
   const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors<ResetValues>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -111,7 +114,7 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
           </Link>
         </Alert>
       ) : null}
-      <form onSubmit={onSubmit} noValidate className="space-y-4">
+      <form method="post" onSubmit={onSubmit} noValidate className="space-y-4">
         <div className="space-y-2">
           <Field
             label="Nova senha"
@@ -133,7 +136,7 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
           error={errors.confirm}
           required
         />
-        <Button type="submit" size="lg" block disabled={pending}>
+        <Button type="submit" size="lg" block disabled={pending || !hydrated}>
           {pending ? "Salvando…" : "Salvar nova senha"}
         </Button>
       </form>
