@@ -1204,7 +1204,7 @@ export const MASSAS = [
     moods: ["light", "quick", "meal_prep"],
     equipment: ["stove"],
     utensils: ["Panela grande", "Tigela grande", "Escorredor"],
-    imageAlt: "Salada fria de macarrão parafuso com atum, tomate, milho, azeitona preta e salsinha.",
+    imageAlt: "Salada fria de macarrão curto com atum, tomate, milho, azeitona preta e salsinha.",
     groups: {
       Salada: `
         macarrao-curto; 300 g; E base; tipo parafuso

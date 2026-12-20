@@ -757,7 +757,7 @@ export const ALMOCO = [
     moods: ["comfort", "meal_prep"],
     equipment: ["stove"],
     utensils: ["Panela média com tampa", "Garfo"],
-    imageAlt: "Panela de arroz branco soltinho, com o garfo levantando os grãos.",
+    imageAlt: "Panela de arroz branco soltinho, com uma colher de pau apoiada na borda.",
     groups: {
       Arroz: `
         oleo; 1.5 cs; I fat
