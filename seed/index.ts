@@ -1,21 +1,35 @@
 import { INGREDIENTS } from "./ingredientes";
 import { ALMOCO } from "./receitas-almoco";
 import { CAFE } from "./receitas-cafe";
+import { CLASSICOS } from "./receitas-classicos";
 import { DOCES } from "./receitas-doces";
 import { JANTAR } from "./receitas-jantar";
 import { LANCHE } from "./receitas-lanche";
+import { MASSAS } from "./receitas-massas";
 import { RECIPES_1 } from "./receitas-1";
 import { RECIPES_2 } from "./receitas-2";
 import { SUBSTITUTIONS as SUBSTITUTIONS_1 } from "./substituicoes";
 import { SUBSTITUTIONS_2 } from "./substituicoes-2";
+import { SUBSTITUTIONS_3 } from "./substituicoes-3";
 import { TECHNIQUES as TECHNIQUES_1 } from "./tecnicas";
 import { TECHNIQUES_2 } from "./tecnicas-2";
+import { TECHNIQUES_3 } from "./tecnicas-3";
 import type { SeedRecipe } from "./types";
 
 export { INGREDIENTS };
-export const TECHNIQUES = [...TECHNIQUES_1, ...TECHNIQUES_2];
-export const SUBSTITUTIONS = [...SUBSTITUTIONS_1, ...SUBSTITUTIONS_2];
-export const RECIPES: SeedRecipe[] = [...RECIPES_1, ...RECIPES_2, ...CAFE, ...ALMOCO, ...LANCHE, ...JANTAR, ...DOCES];
+export const TECHNIQUES = [...TECHNIQUES_1, ...TECHNIQUES_2, ...TECHNIQUES_3];
+export const SUBSTITUTIONS = [...SUBSTITUTIONS_1, ...SUBSTITUTIONS_2, ...SUBSTITUTIONS_3];
+export const RECIPES: SeedRecipe[] = [
+  ...RECIPES_1,
+  ...RECIPES_2,
+  ...CAFE,
+  ...ALMOCO,
+  ...LANCHE,
+  ...JANTAR,
+  ...DOCES,
+  ...MASSAS,
+  ...CLASSICOS,
+];
 
 /** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */
 export function validateSeed(): string[] {

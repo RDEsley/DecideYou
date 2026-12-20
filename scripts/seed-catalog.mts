@@ -86,7 +86,7 @@ await db.transaction(async (tx) => {
   const recipeIds = new Map<string, string>();
   for (const r of RECIPES) {
     const used = r.groups.flatMap((g) => g.items.map((x) => ingBySlug.get(x.i)!));
-    const image = `/images/pratos/${r.slug}.jpg`;
+    const image = `/images/receitas/${r.slug}.webp`;
     const values = {
       slug: r.slug,
       title: r.title,

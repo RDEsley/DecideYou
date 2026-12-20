@@ -60,7 +60,7 @@ Escolhidas para cobrir as 5 refeições, os dois tiers, dietas e equipamentos. *
 
 Cobertura: 6 café · 8 almoço · 6 lanche · 7 jantar · 3 sobremesa/ceia · 16 clássicos e 14 simples-e-caprichados · 15 brasileiras · 15 vegetarianas (3 veganas) · 10 sem lactose · 18 sem glúten · 5 com airfryer ou micro-ondas (2 como alternativa ao forno).
 
-## Acervo atual (65 receitas)
+## Acervo atual (85 receitas)
 
 Textos próprios, nos dois modos de leitura, com técnica, temperos explicados e sinal de ponto em todo passo de fogo.
 As 30 da lista acima estão no acervo. Os arquivos ficam em `seed/receitas-*.ts`, por refeição, e usam a escrita curta
@@ -70,7 +70,8 @@ de `seed/escrita.ts`: uma linha por ingrediente, com os gramas calculados a part
 
 1. `pnpm db:seed` carrega como **em revisão** e `pnpm db:publish` publica, com o selo.
 2. Cozinhar seguindo o texto e ajustar quantidades e tempos no seed.
-3. Fotografar (ou usar a imagem aprovada), salvar em `public/images/pratos/<slug>.jpg` e rodar `pnpm db:seed`.
+3. Fotografar (ou usar a imagem aprovada), salvar em `public/images/pratos/<slug>.jpg` (fora do git), rodar
+   `pnpm images:build` e depois `pnpm db:seed`.
 4. No admin (`/admin/receitas`), “Cozinhei e revisei”: o selo sai e a receita continua no ar.
 
 Temperaturas seguras usadas nos textos: aves e sobras 74 °C, carne moída 71 °C, cortes inteiros e peixes 63 °C.

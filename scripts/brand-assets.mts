@@ -24,13 +24,13 @@ const pages: Array<{ file: string; w: number; h: number; html: string }> = [
     file: "icon-maskable-512.png",
     w: 512,
     h: 512,
-    html: `<div style="width:512px;height:512px;background:#C93A17;display:grid;place-items:center"><div style="width:330px;height:330px">${icon}</div></div>`,
+    html: `<div style="width:512px;height:512px;background:#FF9A7B;display:grid;place-items:center"><div style="width:330px;height:330px">${icon}</div></div>`,
   },
   {
     file: "apple-icon.png",
     w: 180,
     h: 180,
-    html: `<div style="width:180px;height:180px;background:#FFF8EE;display:grid;place-items:center"><div style="width:150px;height:150px">${icon}</div></div>`,
+    html: `<div style="width:180px;height:180px;background:#FF9A7B;display:grid;place-items:center"><div style="width:180px;height:180px">${icon}</div></div>`,
   },
   {
     file: "logo.png",
@@ -38,20 +38,20 @@ const pages: Array<{ file: string; w: number; h: number; html: string }> = [
     h: 360,
     html: `<div style="width:1200px;height:360px;display:flex;align-items:center;justify-content:center;gap:40px;background:transparent">
       <div style="width:220px;height:220px">${icon}</div>
-      <div><div style="font:800 150px/1 'Baloo 2';letter-spacing:-3px;color:#2B2118">Decide<span style="color:#C93A17">You</span></div>
-      <div style="font:700 40px 'Nunito';color:#6B5D51;margin-top:10px">Menos dúvida, mais panela.</div></div></div>`,
+      <div><div style="font:800 150px/1 'Baloo 2';letter-spacing:-3px;color:#3D3029">Decide<span style="color:#A8402A">You</span></div>
+      <div style="font:700 40px 'Nunito';color:#675A50;margin-top:10px">Menos dúvida, mais panela.</div></div></div>`,
   },
   {
     file: "og-image.png",
     w: 1200,
     h: 630,
-    html: `<div style="position:relative;width:1200px;height:630px;background:#FFF8EE;color:#2B2118;overflow:hidden;display:flex;align-items:center;padding:0 90px;box-sizing:border-box;gap:70px">
-      ${pattern}<svg style="position:absolute;inset:0;width:1200px;height:630px;color:#2B2118;opacity:.12"><rect width="1200" height="630" fill="url(#p)"/></svg>
+    html: `<div style="position:relative;width:1200px;height:630px;background:#F6EDE1;color:#3D3029;overflow:hidden;display:flex;align-items:center;padding:0 90px;box-sizing:border-box;gap:70px">
+      ${pattern}<svg style="position:absolute;inset:0;width:1200px;height:630px;color:#3D3029;opacity:.12"><rect width="1200" height="630" fill="url(#p)"/></svg>
       <div style="position:relative;width:300px;height:300px;flex:none">${icon}</div>
       <div style="position:relative">
-        <div style="display:inline-block;font:700 28px Nunito;background:#FFC145;border:3px solid #2B2118;border-radius:999px;padding:6px 22px;box-shadow:4px 4px 0 #2B2118">Abre, decide, cozinha.</div>
-        <div style="font:800 120px/1 'Baloo 2';letter-spacing:-2px;margin-top:22px">Decide<span style="color:#C93A17">You</span></div>
-        <div style="font:700 44px/1.2 Nunito;color:#6B5D51;margin-top:14px">Menos dúvida, mais panela.</div>
+        <div style="display:inline-block;font:700 28px Nunito;background:#F8DC9C;border:3px solid #8C7767;border-radius:999px;padding:6px 22px;box-shadow:4px 4px 0 #DFCDB9">Abre, decide, cozinha.</div>
+        <div style="font:800 120px/1 'Baloo 2';letter-spacing:-2px;margin-top:22px">Decide<span style="color:#A8402A">You</span></div>
+        <div style="font:700 44px/1.2 Nunito;color:#675A50;margin-top:14px">Menos dúvida, mais panela.</div>
       </div></div>`,
   },
 ];

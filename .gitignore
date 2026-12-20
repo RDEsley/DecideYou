@@ -52,3 +52,8 @@ yarn-error.log*
 
 # gerado por extensão do editor
 .github/modernize/
+
+# fotos originais (o site usa as versões leves de public/images/receitas)
+/public/images/pratos/
+/public/images/marca/*.jpg
+/public/images/marca/*.png
