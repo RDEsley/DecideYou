@@ -1,7 +1,7 @@
 import "server-only";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, getSessionFromCtx } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
 import { db, schema } from "@/lib/db/client";
 import { uuidv7 } from "@/lib/db/uuid";
@@ -13,6 +13,7 @@ const PASSWORD_PATHS = new Set(["/sign-up/email", "/reset-password", "/change-pa
 
 function createAuth() {
   const e = env();
+  const emailReady = isEmailReady();
   return betterAuth({
     appName: "DecideYou",
     baseURL: e.BETTER_AUTH_URL,
@@ -34,21 +35,23 @@ function createAuth() {
       },
       deleteUser: {
         enabled: true,
-        sendDeleteAccountVerification: async ({ user, url }) => {
-          await sendMail({
-            to: user.email,
-            subject: "Confirme a exclusão da sua conta",
-            heading: "Quer mesmo excluir sua conta?",
-            body: "Ao confirmar, apagamos seus dados pessoais do DecideYou. Isso não pode ser desfeito.",
-            cta: { label: "Excluir minha conta", url },
-          });
-        },
+        // Sem envio de e-mail, quem confirma é a senha (ver o hook de /delete-user).
+        sendDeleteAccountVerification: emailReady
+          ? async ({ user, url }) => {
+              await sendMail({
+                to: user.email,
+                subject: "Confirme a exclusão da sua conta",
+                heading: "Quer mesmo excluir sua conta?",
+                body: "Ao confirmar, apagamos seus dados pessoais do DecideYou. Isso não pode ser desfeito.",
+                cta: { label: "Excluir minha conta", url },
+              });
+            }
+          : undefined,
       },
     },
     emailAndPassword: {
       enabled: true,
-      disableSignUp: !isEmailReady(),
-      requireEmailVerification: true,
+      requireEmailVerification: emailReady,
       minPasswordLength: MIN_PASSWORD_LENGTH,
       maxPasswordLength: MAX_PASSWORD_LENGTH,
       revokeSessionsOnPasswordReset: true,
@@ -63,7 +66,9 @@ function createAuth() {
       },
     },
     emailVerification: {
-      sendOnSignUp: true,
+      sendOnSignUp: emailReady,
+      // Conta criada antes de haver envio de e-mail recebe o link ao entrar.
+      sendOnSignIn: emailReady,
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
         await sendMail({
@@ -108,8 +113,18 @@ function createAuth() {
     },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        if (!PASSWORD_PATHS.has(ctx.path)) return;
         const body = (ctx.body ?? {}) as { password?: unknown; newPassword?: unknown };
+        if (ctx.path === "/delete-user" && !emailReady && !body.password) {
+          const session = await getSessionFromCtx(ctx);
+          const accounts = session ? await ctx.context.internalAdapter.findAccounts(session.user.id) : [];
+          if (accounts.some((a) => a.providerId === "credential")) {
+            throw new APIError("BAD_REQUEST", {
+              message: "Digite sua senha para confirmar.",
+              code: "PASSWORD_REQUIRED",
+            });
+          }
+        }
+        if (!PASSWORD_PATHS.has(ctx.path)) return;
         const candidate = typeof body.newPassword === "string" ? body.newPassword : body.password;
         if (typeof candidate !== "string") return;
         const check = checkPassword(candidate);

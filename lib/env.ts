@@ -13,7 +13,10 @@ export function isGoogleEnabled(): boolean {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 }
 
-/** Sem RESEND_API_KEY no deploy ninguém receberia o link de confirmação: cadastro e recuperação ficam fechados. */
+/**
+ * Sem RESEND_API_KEY no deploy ninguém receberia links: a conta entra sem confirmar o e-mail, a recuperação de
+ * senha fica fechada e a exclusão pede a senha. Com a chave, tudo volta a passar pelo e-mail (D-030).
+ */
 export function isEmailReady(): boolean {
   return Boolean(process.env.RESEND_API_KEY) || process.env.VERCEL !== "1";
 }

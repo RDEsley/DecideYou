@@ -13,6 +13,10 @@ export function authErrorMessage(
   switch (error.code) {
     case "INVALID_EMAIL_OR_PASSWORD":
       return "E-mail ou senha não conferem.";
+    case "INVALID_PASSWORD":
+      return "Senha incorreta. Confira e tente de novo.";
+    case "PASSWORD_REQUIRED":
+      return "Digite sua senha para confirmar.";
     case "EMAIL_NOT_VERIFIED":
       return "Confirme seu e-mail antes de entrar. Reenviamos o link para você.";
     case "USER_ALREADY_EXISTS":

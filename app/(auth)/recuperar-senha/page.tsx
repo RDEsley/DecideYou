@@ -12,7 +12,11 @@ export default function ForgotPasswordPage() {
   return (
     <AuthCard
       title="Esqueceu a senha?"
-      subtitle="Acontece nas melhores cozinhas. Mandamos um link para você criar outra."
+      subtitle={
+        isEmailReady()
+          ? "Acontece nas melhores cozinhas. Mandamos um link para você criar outra."
+          : "Acontece nas melhores cozinhas."
+      }
       footer={
         <Link href="/entrar" className="font-bold text-primary underline-offset-4 hover:underline">
           Lembrei! Voltar para entrar
@@ -22,7 +26,10 @@ export default function ForgotPasswordPage() {
       {isEmailReady() ? (
         <ForgotPasswordForm />
       ) : (
-        <Alert tone="info">A recuperação por e-mail ainda não está aberta.</Alert>
+        <Alert tone="info">
+          Ainda não enviamos e-mails, então não dá para recuperar a senha por aqui. Se não lembrar, crie uma conta nova
+          com outro e-mail.
+        </Alert>
       )}
     </AuthCard>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthCard } from "@/components/auth/auth-card";
-import { GoogleOnlySignUp, SignUpForm } from "@/components/auth/sign-up-form";
+import { SignUpForm } from "@/components/auth/sign-up-form";
 
 import { isEmailReady } from "@/lib/env";
 
@@ -13,11 +13,7 @@ export default function SignUpPage() {
   return (
     <AuthCard
       title="Bora cozinhar?"
-      subtitle={
-        isEmailReady()
-          ? "Crie sua conta em menos de 1 minuto. É grátis."
-          : "As receitas já estão abertas para todo mundo."
-      }
+      subtitle="Crie sua conta em menos de 1 minuto. É grátis."
       footer={
         <>
           Já tem conta?{" "}
@@ -27,11 +23,7 @@ export default function SignUpPage() {
         </>
       }
     >
-      {isEmailReady() ? (
-        <SignUpForm googleEnabled={googleEnabled} />
-      ) : (
-        <GoogleOnlySignUp googleEnabled={googleEnabled} />
-      )}
+      <SignUpForm googleEnabled={googleEnabled} emailReady={isEmailReady()} />
     </AuthCard>
   );
 }

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { MailCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { authClient, authErrorMessage } from "@/lib/auth/client";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
@@ -15,7 +16,8 @@ import { PasswordMeter } from "./password-meter";
 
 type Values = { name: string; email: string; password: string; terms: boolean };
 
-export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
+export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boolean; emailReady: boolean }) {
+  const router = useRouter();
   const [errors, setErrors] = useState<FieldErrors<Values>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -40,11 +42,18 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
     setPending(true);
     const { name, email, password: pw } = parsed.data;
     const { error } = await authClient.signUp.email({ name, email, password: pw, callbackURL: "/boas-vindas" });
-    setPending(false);
     if (error) {
+      setPending(false);
       setFormError(authErrorMessage(error));
       return;
     }
+    if (!emailReady) {
+      // Sem confirmação por e-mail, a conta já nasce com a sessão aberta.
+      router.replace("/boas-vindas");
+      router.refresh();
+      return;
+    }
+    setPending(false);
     setSentTo(email);
   }
 
@@ -111,6 +120,7 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
             required
           />
           <PasswordMeter password={password} />
+          {emailReady ? null : <Alert tone="info">Guarde bem a senha: ainda não dá para recuperar por e-mail.</Alert>}
         </div>
         <div>
           <label className="flex cursor-pointer items-start gap-3 text-sm text-ink">
@@ -144,21 +154,6 @@ export function SignUpForm({ googleEnabled }: { googleEnabled: boolean }) {
         </Button>
       </form>
     </>
-  );
-}
-
-/** Deploy sem envio de e-mail: só o Google cria conta; sem ele, avisa e leva às receitas. */
-export function GoogleOnlySignUp({ googleEnabled }: { googleEnabled: boolean }) {
-  const [error, setError] = useState<string | null>(null);
-  return (
-    <div className="space-y-5">
-      {error ? <Alert tone="error">{error}</Alert> : null}
-      <Alert tone="info">O cadastro por e-mail ainda não está aberto.</Alert>
-      {googleEnabled ? <GoogleButton callbackURL="/boas-vindas" onError={setError} /> : null}
-      <ButtonLink href="/receitas" size="lg" block>
-        Ver as receitas
-      </ButtonLink>
-    </div>
   );
 }
 

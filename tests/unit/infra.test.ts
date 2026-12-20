@@ -42,7 +42,7 @@ describe("validação de ambiente", () => {
 
   it("exige Resend em produção", () => {
     expect(() => parseServerEnv({ ...base, NODE_ENV: "production" })).toThrow(/RESEND_API_KEY/);
-    // Na Vercel sobe sem a chave, com o cadastro fechado.
+    // Na Vercel sobe sem a chave, com cadastro sem confirmação de e-mail.
     expect(() => parseServerEnv({ ...base, NODE_ENV: "production", VERCEL: "1" })).not.toThrow();
   });
 });

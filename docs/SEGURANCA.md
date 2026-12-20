@@ -11,18 +11,18 @@ O repositório é público. Nada aqui depende de segredo estar escondido no cód
 
 ## Autenticação (Better Auth)
 
-| Controle                          | Onde                                                                 |
-| --------------------------------- | -------------------------------------------------------------------- |
-| Verificação de e-mail obrigatória | `lib/auth/server.ts` → `requireEmailVerification`                    |
-| Senha ≥ 10 caracteres, sem comuns | `lib/auth/password-policy.ts` (cliente e hook no servidor)           |
-| Recuperação sem enumeração        | resposta idêntica exista ou não a conta                              |
-| Sessões revogadas ao trocar senha | `revokeSessionsOnPasswordReset`                                      |
-| Rate limit persistido em banco    | tabela `rate_limit`, regras mais duras em login/cadastro/recuperação |
-| IP confiável                      | `x-vercel-forwarded-for` (reescrito pela plataforma)                 |
-| Cookies                           | `httpOnly`, `secure` em produção, `sameSite=lax`                     |
-| Origem                            | `trustedOrigins` restrito à URL do app                               |
-| Open redirect                     | `lib/auth/safe-next.ts` (testado)                                    |
-| Exclusão de conta                 | confirmação por e-mail                                               |
+| Controle                          | Onde                                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------------------- |
+| Verificação de e-mail             | `lib/auth/server.ts` → obrigatória com `RESEND_API_KEY`; sem a chave, desligada (D-030) |
+| Senha ≥ 10 caracteres, sem comuns | `lib/auth/password-policy.ts` (cliente e hook no servidor)                              |
+| Recuperação sem enumeração        | resposta idêntica exista ou não a conta                                                 |
+| Sessões revogadas ao trocar senha | `revokeSessionsOnPasswordReset`                                                         |
+| Rate limit persistido em banco    | tabela `rate_limit`, regras mais duras em login/cadastro/recuperação                    |
+| IP confiável                      | `x-vercel-forwarded-for` (reescrito pela plataforma)                                    |
+| Cookies                           | `httpOnly`, `secure` em produção, `sameSite=lax`                                        |
+| Origem                            | `trustedOrigins` restrito à URL do app                                                  |
+| Open redirect                     | `lib/auth/safe-next.ts` (testado)                                                       |
+| Exclusão de conta                 | confirmação por e-mail; sem envio, pela senha                                           |
 
 ## Aplicação
 

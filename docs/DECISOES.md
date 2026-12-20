@@ -209,3 +209,11 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** na Vercel, sem `RESEND_API_KEY`, o site sobe com as receitas abertas e o cadastro por e-mail fechado, no
   servidor e na tela. Fora da Vercel, produção sem a chave continua sendo erro.
 - **Consequência:** a vitrine não depende de domínio de e-mail, e ninguém cria conta que não consegue confirmar.
+
+## D-030 — Sem chave de e-mail, a conta entra sem confirmar
+
+- **Decisão:** substitui a D-029. Na Vercel, sem `RESEND_API_KEY`, o cadastro fica aberto e entra direto. A recuperação
+  de senha fica fechada, com aviso no cadastro, e a exclusão de conta pede a senha (validada no servidor).
+- **Risco aceito:** dá para usar um e-mail que não é seu e criar contas falsas. O limite de tentativas segue ativo, e uma
+  conta sem e-mail confirmado não é vinculada sozinha ao login do Google.
+- **Volta atrás:** com a chave configurada, confirmação e recuperação por e-mail voltam sem mudar código.

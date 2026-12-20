@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PrivacyPanel } from "@/components/preferences/privacy-panel";
+import { isEmailReady } from "@/lib/env";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
 
@@ -34,5 +35,5 @@ export default function PrivacySettingsPage() {
 async function Panel() {
   const user = await requireUser();
   const prefs = await getPreferences(user.id);
-  return <PrivacyPanel hasHealthConsent={prefs.healthConsent} email={user.email} />;
+  return <PrivacyPanel hasHealthConsent={prefs.healthConsent} email={user.email} emailReady={isEmailReady()} />;
 }

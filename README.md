@@ -96,7 +96,7 @@ Princípios que guiam o código:
 ## Segurança
 
 - Senhas com no mínimo 10 caracteres e bloqueio de senhas comuns (no cliente **e** no servidor).
-- Verificação de e-mail obrigatória, recuperação sem revelar se a conta existe, sessões revogadas ao trocar a senha.
+- Verificação de e-mail obrigatória quando há envio de e-mail configurado (D-030), recuperação sem revelar se a conta existe, sessões revogadas ao trocar a senha.
 - Rate limit persistido no banco (o padrão em memória não funciona em serverless), com regras mais duras em login,
   cadastro e recuperação. IP lido de cabeçalho que a plataforma reescreve.
 - Proteção contra _open redirect_ no parâmetro `next`.
