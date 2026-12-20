@@ -1,5 +1,6 @@
-import { Eye, FlaskConical } from "lucide-react";
+import { ArrowLeft, Eye, FlaskConical } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RecipeBody } from "@/components/recipe/recipe-body";
@@ -31,7 +32,10 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
 
 export default function RecipePage({ params }: PageProps<"/receita/[slug]">) {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-6xl space-y-4 px-4 pt-4 pb-8">
+      <Link href="/receitas" className="inline-flex min-h-11 items-center gap-2 font-display font-bold hover:underline">
+        <ArrowLeft className="h-4 w-4" aria-hidden /> Receitas
+      </Link>
       <Suspense fallback={<div className="h-[70vh] animate-pulse rounded-card bg-surface-2" />}>
         <Recipe params={params} />
       </Suspense>
@@ -62,13 +66,13 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
   return (
     <article className="space-y-6">
       {isPreview ? (
-        <p className="flex items-center gap-2 rounded-2xl border-2 border-ink bg-accent px-4 py-3 font-display font-bold text-[#2B2118]">
+        <p className="flex items-center gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-display font-bold text-[#2B2118]">
           <Eye className="h-5 w-5" aria-hidden /> Pré-visualização ({STATUS_LABEL[recipe.status]}): só admins veem esta
           página.
         </p>
       ) : null}
       {!isPreview && !recipe.testedAt ? (
-        <p className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-surface-2 px-4 py-3">
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-line bg-surface-2 px-4 py-3">
           <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
             <strong className="font-display">Ainda não testada na nossa cozinha.</strong> Use os sinais de ponto mais do
@@ -83,7 +87,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
           alt={recipe.imageAlt}
           title={recipe.title}
           priority
-          className="aspect-[4/3] border-b-2 border-ink md:aspect-auto md:min-h-80 md:border-r-2 md:border-b-0"
+          className="aspect-[4/3] border-b-2 border-line md:aspect-auto md:min-h-80 md:border-r-2 md:border-b-0"
           sizes="(min-width: 768px) 50vw, 100vw"
         />
         <div className="flex flex-col gap-4 p-6">
@@ -99,7 +103,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
             {recipe.originNote ? <p className="mt-1 text-sm font-bold text-muted">{recipe.originNote}</p> : null}
           </div>
           {recipe.whyGood ? (
-            <p className="rounded-2xl border-2 border-ink bg-surface-2 p-4">
+            <p className="rounded-2xl border-2 border-line bg-surface-2 p-4">
               <strong className="font-display">Por que é boa: </strong>
               {recipe.whyGood}
             </p>

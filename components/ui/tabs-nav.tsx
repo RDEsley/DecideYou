@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+export type TabLink = { href: string; label: string; on: boolean };
+
+/**
+ * Filtros em grade de colunas iguais: todas as opções à vista, sem rolar para o lado.
+ * No celular usa `cols` colunas; a partir de 640 px, uma linha só.
+ */
+export function TabsNav({ label, tabs, cols }: { label: string; tabs: TabLink[]; cols: 4 | 5 }) {
+  return (
+    <nav aria-label={label}>
+      <ul
+        className={cn(
+          "grid gap-1.5 sm:auto-cols-fr sm:grid-flow-col sm:grid-cols-none sm:gap-2",
+          cols === 5 ? "grid-cols-5" : "grid-cols-4",
+        )}
+      >
+        {tabs.map((t) => (
+          <li key={t.label}>
+            <Link
+              href={t.href}
+              scroll={false}
+              aria-current={t.on ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center justify-center rounded-2xl border-2 border-line px-1 text-center font-display text-sm font-bold sm:text-base",
+                t.on ? "bg-accent text-[#2B2118]" : "bg-surface hover:bg-surface-2",
+              )}
+            >
+              {t.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

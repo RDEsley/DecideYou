@@ -62,7 +62,7 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
   if (sentTo) {
     return (
       <div className="text-center">
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-ink bg-accent text-[#2B2118] shadow-cartoon-sm">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-line bg-accent text-[#2B2118] shadow-cartoon-sm">
           <MailCheck className="h-8 w-8" aria-hidden />
         </div>
         <h2 className="mt-4 font-display text-2xl font-extrabold">Confira seu e-mail</h2>
@@ -129,17 +129,17 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
             <input
               type="checkbox"
               name="terms"
-              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-md border-2 border-ink accent-[var(--primary)]"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded-md border-2 border-line accent-[var(--brand)]"
               aria-invalid={errors.terms ? true : undefined}
               aria-describedby={errors.terms ? "terms-error" : undefined}
             />
             <span>
               Li e aceito os{" "}
-              <Link href="/termos" className="font-bold text-primary underline underline-offset-2" target="_blank">
+              <Link href="/termos" className="font-bold text-brand underline underline-offset-2" target="_blank">
                 Termos de uso
               </Link>{" "}
               e a{" "}
-              <Link href="/privacidade" className="font-bold text-primary underline underline-offset-2" target="_blank">
+              <Link href="/privacidade" className="font-bold text-brand underline underline-offset-2" target="_blank">
                 Política de privacidade
               </Link>
               .

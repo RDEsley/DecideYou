@@ -13,10 +13,10 @@ import { getPreferences } from "@/lib/preferences/repo";
 
 export const SHORTCUTS = [
   { code: "despensa", label: "Só com o que tenho" },
-  { code: "rapidinho", label: "Rapidinho (até 15 min)" },
-  { code: "impressionar", label: "Quero impressionar" },
+  { code: "rapidinho", label: "Até 15 min" },
+  { code: "impressionar", label: "Impressionar" },
   { code: "leve", label: "Algo leve" },
-  { code: "conforto", label: "Comida de conforto" },
+  { code: "conforto", label: "Conforto" },
 ] as const;
 export type ShortcutCode = (typeof SHORTCUTS)[number]["code"];
 

@@ -37,7 +37,7 @@ async function Week({ searchParams }: { searchParams: PageProps<"/plano">["searc
   // Refeições da pessoa, mais as que já têm prato (a sobra cai no almoço mesmo de quem não marcou almoço).
   const used = new Set([...prefs.meals.map((m) => m.code as string), ...entries.map((e) => e.meal)]);
   const reuse = reuseNotes(entries, kitchen);
-  const arrow = "grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-surface hover:bg-surface-2";
+  const arrow = "grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-surface hover:bg-surface-2";
 
   return (
     <>

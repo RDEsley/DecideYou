@@ -105,7 +105,7 @@ export function OnboardingWizard({ initial, firstName }: { initial: PreferencesI
           <span>{current.title}</span>
         </div>
         <div
-          className="h-3 overflow-hidden rounded-full border-2 border-ink bg-surface-2"
+          className="h-3 overflow-hidden rounded-full border-2 border-line bg-surface-2"
           role="progressbar"
           aria-label="Progresso do onboarding"
           aria-valuemin={1}

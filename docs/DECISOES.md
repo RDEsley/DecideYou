@@ -217,3 +217,20 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Risco aceito:** dá para usar um e-mail que não é seu e criar contas falsas. O limite de tentativas segue ativo, e uma
   conta sem e-mail confirmado não é vinculada sozinha ao login do Google.
 - **Volta atrás:** com a chave configurada, confirmação e recuperação por e-mail voltam sem mudar código.
+
+## D-031 — Um cabeçalho só para quem está na conta
+
+- **Contexto:** Receitas é uma página pública. Quem vinha do app caía no menu de visitante e perdia o caminho de volta.
+- **Decisão:** com cookie de sessão, as páginas públicas mostram o mesmo `AppHeader` do app, com a barra de abas no
+  celular. A checagem é só do cookie; a autorização continua em cada página e ação.
+
+## D-032 — Fotos em WebP no repositório, originais fora
+
+- **Decisão:** `pnpm images:build` gera versões de cerca de 50 KB em `public/images/receitas/`. Os originais ficam só na
+  máquina de quem edita. O seed aponta a imagem quando o arquivo existe; sem foto, o cartão mostra o Dedê.
+
+## D-033 — Estampa como máscara de CSS
+
+- **Contexto:** a estampa era um SVG repetido em cada cartão, e a lista de receitas passava de 8 mil elementos.
+- **Decisão:** um arquivo (`public/brand/pattern.svg`) aplicado como máscara, e a lista mostra 24 receitas por vez. A
+  página caiu para cerca de 800 elementos.

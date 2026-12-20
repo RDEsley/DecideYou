@@ -71,7 +71,7 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
           error={errors.password}
           required
           trailing={
-            <Link href="/recuperar-senha" className="text-sm font-bold text-primary underline-offset-4 hover:underline">
+            <Link href="/recuperar-senha" className="text-sm font-bold text-brand underline-offset-4 hover:underline">
               Esqueci a senha
             </Link>
           }

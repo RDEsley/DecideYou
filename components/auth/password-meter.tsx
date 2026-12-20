@@ -2,7 +2,7 @@ import { passwordStrength } from "@/lib/auth/password-policy";
 import { cn } from "@/lib/utils";
 
 const LABELS = ["", "Fraca", "Ok", "Boa", "Ótima"] as const;
-const COLORS = ["", "bg-danger", "bg-accent", "bg-secondary-soft", "bg-secondary"] as const;
+const COLORS = ["", "bg-danger", "bg-accent", "bg-secondary/60", "bg-secondary"] as const;
 
 export function PasswordMeter({ password }: { password: string }) {
   const score = passwordStrength(password);
@@ -14,7 +14,7 @@ export function PasswordMeter({ password }: { password: string }) {
           <span
             key={i}
             className={cn(
-              "h-2 flex-1 rounded-full border border-ink/40 transition-colors",
+              "h-2 flex-1 rounded-full border border-line/40 transition-colors",
               i <= score ? COLORS[score] : "bg-surface-2",
             )}
           />

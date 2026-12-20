@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/receitas", label: "Receitas", Icon: BookOpen },
   { href: "/favoritos", label: "Favoritos e histórico", Icon: Heart },
   { href: "/metas", label: "Diário de metas", Icon: Target },
+  { href: "/perfil/privacidade", label: "Privacidade e dados", Icon: ShieldCheck },
 ] as const;
 
 export default function ProfilePage() {
@@ -30,27 +31,18 @@ async function Profile() {
   void onboardingDone;
   return (
     <>
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-3xl font-extrabold">Seu perfil</h1>
-          <p className="text-muted">{user.email}</p>
-        </div>
-        <Link
-          href="/perfil/privacidade"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-display font-bold underline-offset-4 hover:underline"
-        >
-          <ShieldCheck className="h-5 w-5 text-primary" aria-hidden />
-          Privacidade e dados
-        </Link>
+      <header>
+        <h1 className="font-display text-3xl font-extrabold">Seu perfil</h1>
+        <p className="break-words text-muted">{user.email}</p>
       </header>
-      <nav aria-label="Mais" className="grid grid-cols-3 gap-3">
+      <nav aria-label="Mais" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {LINKS.map(({ href, label, Icon }) => (
           <Link
             key={href}
             href={href}
             className="cartoon flex min-h-20 flex-col items-center justify-center gap-1 rounded-card bg-surface p-2 text-center font-display text-sm font-bold hover:bg-surface-2"
           >
-            <Icon className="h-6 w-6 text-primary" aria-hidden />
+            <Icon className="h-6 w-6 text-brand" aria-hidden />
             {label}
           </Link>
         ))}

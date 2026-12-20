@@ -11,9 +11,9 @@ import { addDays, dateIn, shortDay, TIMEZONE } from "@/lib/engine/datas";
 import { MEALS, type MealCode } from "@/lib/preferences/options";
 
 type Message = { tone: "error" | "success"; text: string; href?: string };
-const field = "min-h-12 rounded-2xl border-2 border-ink bg-bg px-3";
+const field = "min-h-12 rounded-2xl border-2 border-line bg-bg px-3";
 
-/** "Adicionar faltantes à lista" e "Planejar para…", na página da receita. */
+/** "Adicionar faltantes à lista" e "Planejar", na página da receita. */
 export function RecipePlanning({
   recipeId,
   servings,
@@ -43,10 +43,11 @@ export function RecipePlanning({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap gap-3">
+      <div className="grid auto-cols-fr grid-flow-col gap-3 sm:flex">
         {toBuy.length ? (
           <Button
             variant="outline"
+            className="max-sm:px-2"
             disabled={busy}
             onClick={() =>
               run(async () => {
@@ -62,19 +63,19 @@ export function RecipePlanning({
               })
             }
           >
-            <ShoppingCart className="h-5 w-5" aria-hidden /> Pôr {toBuy.length}{" "}
-            {toBuy.length > 1 ? "faltantes" : "faltante"} na lista
+            <ShoppingCart className="h-5 w-5" aria-hidden /> Pôr {toBuy.length} na lista
           </Button>
         ) : null}
         <Button
           variant="outline"
+          className="max-sm:px-2"
           aria-expanded={days !== null}
           onClick={() => {
             const today = dateIn(TIMEZONE, new Date());
             setDays(days ? null : Array.from({ length: 14 }, (_, i) => addDays(today, i)));
           }}
         >
-          <CalendarPlus className="h-5 w-5" aria-hidden /> Planejar para…
+          <CalendarPlus className="h-5 w-5" aria-hidden /> Planejar
         </Button>
       </div>
 

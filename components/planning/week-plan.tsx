@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 type Cell = { date: string; meal: MealCode };
 type Message = { tone: "error" | "success" | "info"; text: string; link?: { href: string; label: string } };
-const field = "min-h-12 w-full rounded-2xl border-2 border-ink bg-bg px-3";
+const field = "min-h-12 w-full rounded-2xl border-2 border-line bg-bg px-3";
 
 export function WeekPlan({
   start,
@@ -67,8 +67,9 @@ export function WeekPlan({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap gap-3">
+      <div className="grid grid-cols-2 gap-3 sm:flex">
         <Button
+          className="max-sm:px-2"
           disabled={busy || days[6]! < today}
           onClick={() =>
             run(async () => {
@@ -87,6 +88,7 @@ export function WeekPlan({
         </Button>
         <Button
           variant="outline"
+          className="max-sm:px-2"
           disabled={busy || !planned.length}
           onClick={() =>
             run(async () => {
@@ -122,13 +124,15 @@ export function WeekPlan({
           <li
             key={date}
             className={cn(
-              "rounded-card border-2 border-ink p-3 lg:p-2",
+              "rounded-card border-2 border-line p-3 lg:p-2",
+              // No celular, dia que já passou sem nada planejado só ocuparia espaço.
+              days.includes(today) && date < today && !entries.some((e) => e.date === date) && "max-lg:hidden",
               date === today ? "bg-surface-2" : "bg-surface",
             )}
           >
             <h2 className="mb-2 font-display font-extrabold">
               {shortDay(date)}
-              {date === today ? <span className="ml-1 text-sm text-primary">hoje</span> : null}
+              {date === today ? <span className="ml-1 text-sm text-brand">hoje</span> : null}
             </h2>
             <ul className="space-y-2">
               {meals.map((m) => {
@@ -159,17 +163,19 @@ export function WeekPlan({
                       }}
                       onClick={() => open(c)}
                       className={cn(
-                        "flex min-h-14 w-full flex-col items-start justify-center rounded-xl border-2 p-2 text-left",
-                        entry ? "border-ink bg-bg hover:bg-surface-2" : "border-dashed border-ink/40 hover:border-ink",
+                        "flex min-h-11 w-full items-center gap-2 rounded-xl border-2 px-3 py-1.5 text-left lg:min-h-14 lg:flex-col lg:items-start lg:justify-center lg:gap-0 lg:p-2",
+                        entry
+                          ? "border-line bg-bg hover:bg-surface-2"
+                          : "border-dashed border-line/40 hover:border-line",
                         over === key && "outline-3 outline-accent",
                       )}
                     >
-                      <span className="text-xs font-bold text-muted">{m.label}</span>
+                      <span className="w-24 shrink-0 text-xs font-bold text-muted lg:w-auto">{m.label}</span>
                       {entry ? (
-                        <>
+                        <span className="min-w-0">
                           <span
                             className={cn(
-                              "leading-tight font-bold break-words",
+                              "block leading-tight font-bold break-words",
                               entry.status === "skipped" && "text-muted line-through",
                             )}
                           >
@@ -184,7 +190,7 @@ export function WeekPlan({
                             {entry.leftoverOf ? "sobra · " : ""}
                             {entry.servings} {entry.servings > 1 ? "porções" : "porção"}
                           </span>
-                        </>
+                        </span>
                       ) : (
                         <span className="flex items-center gap-1 text-sm font-semibold">
                           <Plus className="h-4 w-4" aria-hidden /> Escolher
@@ -331,7 +337,7 @@ function CellEditor({
 
       {entry ? (
         <>
-          <fieldset className="grid grid-cols-2 gap-2 border-t-2 border-ink/10 pt-3">
+          <fieldset className="grid grid-cols-2 gap-2 border-t-2 border-line/10 pt-3">
             <legend className="sr-only">Mover para</legend>
             <select aria-label="Dia" value={date} onChange={(e) => setDate(e.target.value)} className={field}>
               {days.map((d) => (

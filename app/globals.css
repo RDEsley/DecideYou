@@ -1,30 +1,39 @@
 @import "tailwindcss";
 
-/* Tema controlado por classe (.dark) e pela preferência do sistema. */
-@custom-variant dark (&:where(.dark, .dark *));
-/* Sem classe explícita, segue o sistema (sem script inline). */
+/* Sem escolha salva, o tema segue o aparelho; .light/.dark no <html> fixam um deles (lib/theme.ts). */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
 
 /* ------------------------------------------------------------------
    Tokens do DecideYou — "cozinha ilustrada"
    Todas as combinações texto/fundo conferidas para WCAG AA (ver docs/DESIGN.md).
    ------------------------------------------------------------------ */
 :root {
-  --bg: #fff8ee;
-  --surface: #ffffff;
-  --surface-2: #fdeedb;
-  --ink: #2b2118;
-  --muted: #6b5d51;
-  --primary: #c93a17;
-  --primary-hover: #a92f12;
-  --primary-soft: #f2542d;
-  --primary-ink: #ffffff;
-  --secondary: #2e7d32;
-  --secondary-soft: #3fa34d;
-  --accent: #ffc145;
-  --info: #2f6fa8;
-  --danger: #c62828;
-  --success: #2e7d32;
-  --pattern-opacity: 0.16;
+  --bg: #f6ede1;
+  --surface: #fffaf3;
+  --surface-2: #eee2d3;
+  --ink: #3d3029;
+  --muted: #675a50;
+  --line: #8c7767;
+  --shadow: #dfcdb9;
+  --primary: #f5a188;
+  --primary-hover: #f8b39e;
+  --primary-ink: #3d2118;
+  --brand: #a8402a;
+  --secondary: #336e3a;
+  --accent: #f8dc9c;
+  --info: #2a6096;
+  --danger: #b3352b;
+  --success: #336e3a;
+  --pattern-opacity: 0.08;
   color-scheme: light;
 }
 
@@ -35,12 +44,13 @@
     --surface-2: #352c23;
     --ink: #f5e9da;
     --muted: #b9a99a;
+    --line: #f5e9da;
+    --shadow: #f5e9da;
     --primary: #ff7a55;
     --primary-hover: #ff9373;
-    --primary-soft: #ff7a55;
     --primary-ink: #1e1914;
+    --brand: #ff7a55;
     --secondary: #6fcf75;
-    --secondary-soft: #3fa34d;
     --accent: #ffc145;
     --info: #7fb5e6;
     --danger: #ff8a80;
@@ -56,12 +66,13 @@
   --surface-2: #352c23;
   --ink: #f5e9da;
   --muted: #b9a99a;
+  --line: #f5e9da;
+  --shadow: #f5e9da;
   --primary: #ff7a55;
   --primary-hover: #ff9373;
-  --primary-soft: #ff7a55;
   --primary-ink: #1e1914;
+  --brand: #ff7a55;
   --secondary: #6fcf75;
-  --secondary-soft: #3fa34d;
   --accent: #ffc145;
   --info: #7fb5e6;
   --danger: #ff8a80;
@@ -78,10 +89,10 @@
   --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
-  --color-primary-soft: var(--primary-soft);
+  --color-brand: var(--brand);
+  --color-line: var(--line);
   --color-primary-ink: var(--primary-ink);
   --color-secondary: var(--secondary);
-  --color-secondary-soft: var(--secondary-soft);
   --color-accent: var(--accent);
   --color-info: var(--info);
   --color-danger: var(--danger);
@@ -91,9 +102,9 @@
   --font-sans: var(--font-nunito), system-ui, sans-serif;
 
   --radius-card: 16px;
-  --shadow-cartoon: 4px 4px 0 0 var(--ink);
-  --shadow-cartoon-sm: 2px 2px 0 0 var(--ink);
-  --shadow-cartoon-lg: 6px 6px 0 0 var(--ink);
+  --shadow-cartoon: 4px 4px 0 0 var(--shadow);
+  --shadow-cartoon-sm: 2px 2px 0 0 var(--shadow);
+  --shadow-cartoon-lg: 6px 6px 0 0 var(--shadow);
 }
 
 @layer base {
@@ -114,7 +125,7 @@
   }
   /* Foco visível no estilo cartoon */
   :focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--brand);
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -122,11 +133,11 @@
 
 @layer components {
   .cartoon {
-    border: 2px solid var(--ink);
+    border: 2px solid var(--line);
     box-shadow: var(--shadow-cartoon);
   }
   .cartoon-sm {
-    border: 2px solid var(--ink);
+    border: 2px solid var(--line);
     box-shadow: var(--shadow-cartoon-sm);
   }
 }

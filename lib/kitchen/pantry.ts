@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 
 const s = schema;
@@ -39,15 +39,18 @@ export function expiringSoon(rows: readonly PantryRow[], today: Date): Set<strin
   return new Set(rows.filter((r) => r.hasIt && r.expiresOn && r.expiresOn <= iso).map((r) => r.ingredientId));
 }
 
-export async function upsertPantryItem(
-  userId: string,
-  ingredientId: string,
-  patch: { hasIt: boolean; alwaysHave: boolean; expiresOn: string | null },
-): Promise<void> {
+export async function upsertPantryItems(userId: string, rows: readonly PantryRow[]): Promise<void> {
   await db()
     .insert(s.pantryItem)
-    .values({ userId, ingredientId, ...patch })
-    .onConflictDoUpdate({ target: [s.pantryItem.userId, s.pantryItem.ingredientId], set: patch });
+    .values(rows.map((r) => ({ userId, ...r })))
+    .onConflictDoUpdate({
+      target: [s.pantryItem.userId, s.pantryItem.ingredientId],
+      set: {
+        hasIt: sql`excluded.has_it`,
+        alwaysHave: sql`excluded.always_have`,
+        expiresOn: sql`excluded.expires_on`,
+      },
+    });
 }
 
 export async function deletePantryItem(userId: string, ingredientId: string): Promise<void> {

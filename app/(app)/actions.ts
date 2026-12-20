@@ -3,7 +3,7 @@
 import { refresh } from "next/cache";
 import { requireUser } from "@/lib/auth/session";
 import { z } from "zod";
-import { revokeHealthConsent, savePreferences, setDensity } from "@/lib/preferences/repo";
+import { revokeHealthConsent, savePreferences, setDensity, setTheme } from "@/lib/preferences/repo";
 import { preferencesSchema } from "@/lib/validators/preferences";
 
 export type ActionResult = { ok: true } | { ok: false; error: string; fieldErrors?: Record<string, string> };
@@ -43,5 +43,14 @@ export async function setDensityAction(density: unknown): Promise<ActionResult> 
   const parsed = z.enum(["beginner", "expert"]).safeParse(density);
   if (!parsed.success) return { ok: false, error: "Valor inválido." };
   await setDensity(user.id, parsed.data);
+  return { ok: true };
+}
+
+/** Tema trocado pelo botão do cabeçalho. */
+export async function setThemeAction(theme: unknown): Promise<ActionResult> {
+  const user = await requireUser();
+  const parsed = z.enum(["light", "dark", "system"]).safeParse(theme);
+  if (!parsed.success) return { ok: false, error: "Valor inválido." };
+  await setTheme(user.id, parsed.data);
   return { ok: true };
 }

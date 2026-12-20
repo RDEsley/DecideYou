@@ -8,8 +8,9 @@ type LogoMarkProps = {
 };
 
 /**
- * Marca do DecideYou: o Dedê, uma panelinha com tampa-chapéu,
- * de onde sai um vapor em forma de "check" (decidido!).
+ * Marca do DecideYou: o Dedê, uma panelinha que levanta a tampa
+ * e solta um "check" no lugar do vapor (decidido!).
+ * Mesmo desenho de app/icon.svg.
  */
 export function LogoMark({ className, animated = false, title }: LogoMarkProps) {
   return (
@@ -20,50 +21,37 @@ export function LogoMark({ className, animated = false, title }: LogoMarkProps) 
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      {/* sombra cartoon */}
-      <rect x="5" y="5" width="56" height="56" rx="16" fill="#2B2118" />
-      {/* fundo tomate */}
-      <rect x="2" y="2" width="56" height="56" rx="16" fill="#C93A17" stroke="#2B2118" strokeWidth="2.5" />
-      {/* vapor-check */}
+      <rect width="64" height="64" rx="19" fill="#FF9A7B" />
       <path
-        d="M24 10.5l4 4L37 5.5"
+        d="M25 12.5l5 5L41 7"
         fill="none"
-        stroke="#FFF8EE"
-        strokeWidth="3.6"
+        stroke="#fff"
+        strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
         className={animated ? "animate-steam" : undefined}
       />
-      <g transform="translate(0 2)">
-        {/* alças */}
-        <rect x="7" y="33" width="8" height="5" rx="2.5" fill="#FFF8EE" stroke="#2B2118" strokeWidth="2.2" />
-        <rect x="45" y="33" width="8" height="5" rx="2.5" fill="#FFF8EE" stroke="#2B2118" strokeWidth="2.2" />
-        {/* corpo da panela */}
-        <path
-          d="M13 31h34v8.5c0 6-4.5 10.5-10.5 10.5h-13C17.5 50 13 45.5 13 39.5z"
-          fill="#FFF8EE"
-          stroke="#2B2118"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        {/* tampa (chapéu) */}
-        <path
-          d="M12 31c1.5-7.5 9-11.5 18-11.5S46.5 23.5 48 31z"
-          fill="#FFC145"
-          stroke="#2B2118"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-        />
-        <circle cx="30" cy="18.5" r="2.6" fill="#FFC145" stroke="#2B2118" strokeWidth="2.2" />
-        {/* rosto */}
-        <circle cx="24.5" cy="38.5" r="2.1" fill="#2B2118" />
-        <circle cx="35.5" cy="38.5" r="2.1" fill="#2B2118" />
-        <circle cx="25.2" cy="37.8" r="0.6" fill="#FFF8EE" />
-        <circle cx="36.2" cy="37.8" r="0.6" fill="#FFF8EE" />
-        <path d="M27 43.2c1.8 1.8 4.2 1.8 6 0" fill="none" stroke="#2B2118" strokeWidth="2" strokeLinecap="round" />
-        <ellipse cx="20.5" cy="42.5" rx="2" ry="1.2" fill="#F2542D" opacity="0.55" />
-        <ellipse cx="39.5" cy="42.5" rx="2" ry="1.2" fill="#F2542D" opacity="0.55" />
-      </g>
+      {/* alças e corpo */}
+      <path d="M9.5 41.5h45" stroke="#4A332A" strokeWidth="6.5" strokeLinecap="round" />
+      <path
+        d="M14 35.5h36V43c0 7.5-5.5 13-13 13H27c-7.5 0-13-5.5-13-13z"
+        fill="#FFFAF3"
+        stroke="#4A332A"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {/* tampa levantada */}
+      <path
+        d="M13.5 32.5C15 25 22 21 31.5 20.5S49 24 51 30.5z"
+        fill="#FFD56B"
+        stroke="#4A332A"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {/* rosto */}
+      <path d="M25.5 43v.5M38.5 43v.5" stroke="#4A332A" strokeWidth="4.6" strokeLinecap="round" />
+      <path d="M28.5 48c2 2.2 5 2.2 7 0" fill="none" stroke="#4A332A" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M20.5 47.5h1M42.5 47.5h1" stroke="#FFB49C" strokeWidth="3.4" strokeLinecap="round" />
     </svg>
   );
 }
@@ -86,8 +74,8 @@ export function Logo({ className, markClassName, animated, variant = "full", fix
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark className={markClassName} animated={animated} />
       <span className="font-display text-2xl leading-none font-extrabold tracking-tight">
-        <span className={fixedColors ? "text-[#2B2118]" : "text-ink"}>Decide</span>
-        <span className={fixedColors ? "text-[#C93A17]" : "text-primary"}>You</span>
+        <span className={fixedColors ? "text-[#3D3029]" : "text-ink"}>Decide</span>
+        <span className={fixedColors ? "text-[#A8402A]" : "text-brand"}>You</span>
       </span>
     </span>
   );

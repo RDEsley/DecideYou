@@ -289,6 +289,11 @@ export async function setDensity(userId: string, density: "beginner" | "expert")
   await db().update(userProfile).set({ densityDefault: density }).where(eq(userProfile.userId, userId));
 }
 
+/** Tema do botão do cabeçalho. Sem perfil ainda (onboarding), nada a gravar: o aparelho já guardou. */
+export async function setTheme(userId: string, theme: "light" | "dark" | "system"): Promise<void> {
+  await db().update(userProfile).set({ theme }).where(eq(userProfile.userId, userId));
+}
+
 export async function getDensity(userId: string): Promise<"beginner" | "expert" | null> {
   const row = await db().query.userProfile.findFirst({
     where: eq(userProfile.userId, userId),

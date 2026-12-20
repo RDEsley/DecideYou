@@ -17,7 +17,7 @@ export default function SignInPage({ searchParams }: PageProps<"/entrar">) {
       footer={
         <>
           Novo por aqui?{" "}
-          <Link href="/cadastrar" className="font-bold text-primary underline-offset-4 hover:underline">
+          <Link href="/cadastrar" className="font-bold text-brand underline-offset-4 hover:underline">
             Criar conta grátis
           </Link>
         </>

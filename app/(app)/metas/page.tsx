@@ -48,7 +48,7 @@ async function Diary({ searchParams }: { searchParams: PageProps<"/metas">["sear
   const date = parseDate(params.dia) ?? today;
   const [entries, catalog] = await Promise.all([getDiary(user.id, date), loadEngineCatalog()]);
   const total = sumDay(entries);
-  const arrow = "grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-surface hover:bg-surface-2";
+  const arrow = "grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-surface hover:bg-surface-2";
 
   return (
     <>
@@ -108,7 +108,7 @@ function Meter({ label, unit, value, goal }: { label: string; unit: string; valu
         aria-valuemax={goal}
         aria-valuenow={Math.min(value, goal)}
         aria-valuetext={`${value} de ${goal} ${unit}`}
-        className="mt-1 h-4 overflow-hidden rounded-full border-2 border-ink bg-bg"
+        className="mt-1 h-4 overflow-hidden rounded-full border-2 border-line bg-bg"
       >
         {/* Passou da meta: a barra fica cheia, sem cor de alarme. É registro, não cobrança. */}
         <div className="h-full bg-accent" style={{ width: `${Math.min(100, (value / goal) * 100)}%` }} />

@@ -28,14 +28,14 @@ export function formatMinutes(min: number): string {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-/** Dificuldade em panelinhas (ícone + texto, nada só por cor). */
+/** Dificuldade em três barrinhas, sempre com o texto ao lado. */
 export function Difficulty({ level }: { level: number }) {
   const label = ["", "Fácil", "Médio", "Desafio"][level] ?? "Fácil";
   return (
-    <span className="inline-flex flex-wrap items-center gap-x-1.5" title={`Dificuldade: ${label}`}>
+    <span className="inline-flex items-center gap-1.5" title={`Dificuldade: ${label}`}>
       <span aria-hidden className="flex gap-0.5">
         {[1, 2, 3].map((n) => (
-          <LogoMark key={n} className={cn("h-4 w-4", n > level && "opacity-25 grayscale")} />
+          <span key={n} className={cn("h-3 w-1.5 rounded-full", n > level ? "bg-line/35" : "bg-brand")} />
         ))}
       </span>
       <span>{label}</span>
@@ -59,7 +59,7 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border-2 border-ink px-2.5 py-0.5 font-display text-xs font-bold",
+        "inline-flex items-center rounded-full border-2 border-line px-2.5 py-0.5 font-display text-xs font-bold",
         tone === "accent" ? "bg-accent text-[#2B2118]" : "bg-surface text-ink",
       )}
     >
@@ -68,7 +68,7 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
   );
 }
 
-/** Foto do prato; enquanto as fotos não chegam, um quadro ilustrado com o Dedê. */
+/** Foto do prato; sem foto, um quadro ilustrado com o Dedê. */
 export function RecipeImage({
   src,
   alt,
@@ -92,7 +92,7 @@ export function RecipeImage({
     );
   return (
     <div
-      className={cn("relative grid place-items-center overflow-hidden bg-surface-2 text-primary/25", className)}
+      className={cn("relative grid place-items-center overflow-hidden bg-surface-2 text-brand/20", className)}
       role="img"
       aria-label={`Foto de ${title} em breve`}
     >

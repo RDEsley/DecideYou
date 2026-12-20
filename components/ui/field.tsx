@@ -5,7 +5,7 @@ import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const inputBase =
-  "w-full rounded-2xl border-2 border-ink bg-surface px-4 py-3 text-base text-ink " +
+  "w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-base text-ink " +
   "placeholder:text-muted/80 shadow-cartoon-sm transition-shadow " +
   "focus:outline-none focus-visible:outline-none focus:shadow-[3px_3px_0_0_var(--primary)] " +
   "aria-[invalid=true]:border-danger aria-[invalid=true]:shadow-[2px_2px_0_0_var(--danger)]";

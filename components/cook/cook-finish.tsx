@@ -179,7 +179,7 @@ export function CookFinish({
               maxLength={500}
               rows={3}
               placeholder="Ex.: pôr menos sal da próxima vez"
-              className="mt-2 w-full rounded-2xl border-2 border-ink bg-bg p-3"
+              className="mt-2 w-full rounded-2xl border-2 border-line bg-bg p-3"
             />
           </label>
 
@@ -210,7 +210,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
       aria-pressed={on}
       onClick={onClick}
       className={cn(
-        "min-h-11 rounded-full border-2 border-ink px-4 font-bold",
+        "min-h-11 rounded-full border-2 border-line px-4 font-bold",
         on ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2",
       )}
     >

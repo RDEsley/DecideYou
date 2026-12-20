@@ -37,7 +37,7 @@ contrário:
 | Passo a passo para quem já sabe     | **Duas densidades** de leitura (Iniciante / Já cozinho) com técnicas em acordeão |
 | Mudei as porções, o resto não mudou | **Porções que se propagam**: receita, lista de compras e nutrição juntas         |
 | Nutrição “de cabeça”                | **Nutrição com fonte** (TACO/TBCA), sinalizada como estimativa                   |
-| Receitas sem padrão                 | **65 receitas no mesmo formato**, com selo honesto enquanto ninguém cozinhou     |
+| Receitas sem padrão                 | **85 receitas no mesmo formato**, com selo honesto enquanto ninguém cozinhou     |
 
 ## Telas
 
@@ -81,7 +81,7 @@ lib/
   engine/           regras puras e testadas: porções e medidas caseiras, nutrição, selos, checagem de publicação
   validators/       schemas Zod
 drizzle/            migrations SQL versionadas
-seed/               141 ingredientes, 43 técnicas, 104 trocas e 65 receitas
+seed/               152 ingredientes, 47 técnicas, 117 trocas e 85 receitas
 docs/               decisões, segurança, design, acessibilidade, curadoria
 tests/              unit/ (Vitest) e e2e/ (Playwright + axe)
 ```
@@ -130,6 +130,7 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 | `pnpm db:seed`       | carrega o catálogo de exemplo (idempotente)           |
 | `pnpm admin:promote` | promove um usuário a admin (só local)                 |
 | `pnpm brand:assets`  | gera ícones PWA, logo e imagem social a partir do SVG |
+| `pnpm images:build`  | converte as fotos originais em WebP leve (~50 KB)     |
 
 ## Roadmap
 
@@ -137,7 +138,7 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 1 (parte 1) — Autenticação:** entrar, cadastrar, verificação de e-mail, recuperação de senha, Google
 - [x] **Fase 1 (parte 2) — Onboarding e perfil:** nível, refeições, dieta, alergias com consentimento LGPD, privacidade (exportar, revogar, excluir)
 - [x] **Fase 2 — Catálogo e receita:** schema do catálogo, admin de curadoria, densidade, porções, técnicas, nutrição
-      (65 receitas publicadas; o selo “Ainda não testada” sai quando alguém cozinha e confirma)
+      (85 receitas publicadas; o selo “Ainda não testada” sai quando alguém cozinha e confirma)
 - [x] **Fase 3 (parte 1) — Despensa e decisão:** despensa com validade, motor de faltas e trocas, sugestões do dia, “Decide pra mim”
 - [x] **Fase 3 (parte 2) — Na cozinha:** cartas com gesto, favoritos, histórico, modo cozinha com timers e tela acesa, uso offline
 - [x] **Fase 4 (parte 1) — Planejamento:** plano da semana com sobras, lista de compras que funciona no mercado sem sinal, diário de metas

@@ -127,11 +127,11 @@ export function ShoppingList({
       >
         <input
           aria-label="Adicionar item"
-          placeholder="Adicionar item (ex.: papel-toalha)"
+          placeholder="Ex.: papel-toalha"
           value={text}
           maxLength={80}
           onChange={(e) => setText(e.target.value)}
-          className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-ink bg-surface px-4"
+          className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface px-4"
         />
         <Button type="submit" disabled={busy} aria-label="Adicionar">
           <Plus className="h-5 w-5" aria-hidden />
@@ -170,7 +170,7 @@ export function ShoppingList({
                       if (!to) e.currentTarget.value = section.name;
                       else if (to !== section.name) run(() => renameSectionAction({ from: section.name, to }));
                     }}
-                    className="min-h-11 min-w-0 flex-1 rounded-xl border-2 border-ink bg-bg px-3 font-display text-lg font-extrabold"
+                    className="min-h-11 min-w-0 flex-1 rounded-xl border-2 border-line bg-bg px-3 font-display text-lg font-extrabold"
                   />
                   <IconButton
                     label={`Subir ${section.name}`}
@@ -192,14 +192,14 @@ export function ShoppingList({
               )}
               <ul>
                 {section.lines.map((line) => (
-                  <li key={line.key} className="border-b-2 border-ink/10 py-1 last:border-0">
+                  <li key={line.key} className="border-b-2 border-line/10 py-1 last:border-0">
                     <div className="flex items-center gap-2">
                       <label className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl px-1 hover:bg-surface-2">
                         <input
                           type="checkbox"
                           checked={line.checked}
                           onChange={() => void toggle(line)}
-                          className="h-6 w-6 shrink-0 accent-[var(--primary)]"
+                          className="h-6 w-6 shrink-0 accent-[var(--brand)]"
                         />
                         <span className="min-w-0">
                           <span className={cn("font-bold", line.checked && "text-muted line-through")}>
@@ -290,7 +290,7 @@ function MoveForm({
   onMove: (section: string) => void;
 }) {
   const [creating, setCreating] = useState(false);
-  const cls = "min-h-11 w-full rounded-xl border-2 border-ink bg-bg px-3 text-sm";
+  const cls = "min-h-11 w-full rounded-xl border-2 border-line bg-bg px-3 text-sm";
   if (creating)
     return (
       <form

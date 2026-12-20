@@ -42,7 +42,7 @@ export function MissingHint({
   onAccept: (s: SwapInfo | null) => void;
   className?: string;
 }) {
-  const box = cn("rounded-xl border-2 border-dashed border-ink/50 p-3", className);
+  const box = cn("rounded-xl border-2 border-dashed border-line/50 p-3", className);
   if (outcome.kind === "skip") return <p className={box}>É opcional: pode seguir sem.</p>;
   if (outcome.kind === "without") return <p className={box}>Dá para fazer sem; o prato fica um pouco mais simples.</p>;
   if (outcome.kind === "blocked")
@@ -76,7 +76,7 @@ export function MissingHint({
             <button
               type="button"
               onClick={() => onAccept(o)}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink bg-surface px-3 font-bold hover:bg-surface-2"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-line bg-surface px-3 font-bold hover:bg-surface-2"
             >
               <ArrowRightLeft className="h-4 w-4" aria-hidden />
               {o.name}

@@ -32,7 +32,7 @@ async function Lists() {
           Favoritas
         </h2>
         {favorites.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {favorites.map((r) => (
               <li key={r.slug}>
                 <RecipeCard recipe={r} />

@@ -7,6 +7,30 @@ import { getPantryRows } from "@/lib/kitchen/pantry";
 
 export const metadata: Metadata = { title: "Despensa" };
 
+/** A "Mercearia" do mercado tem itens demais para uma gaveta só; seções pequenas se juntam. */
+const DRAWER: Record<string, string> = {
+  massas: "Massas e grãos",
+  graos: "Massas e grãos",
+  leguminosas: "Massas e grãos",
+  farinhas: "Farinhas e doces",
+  acucares: "Farinhas e doces",
+  fermentos: "Farinhas e doces",
+  temperos: "Temperos e molhos",
+  molhos: "Temperos e molhos",
+  caldos: "Temperos e molhos",
+  gorduras: "Temperos e molhos",
+  conservas: "Enlatados",
+  sementes: "Castanhas e petiscos",
+  salgadinhos: "Castanhas e petiscos",
+  laticinios: "Ovos e laticínios",
+};
+const SECTION: Record<string, string> = {
+  Açougue: "Carnes e peixes",
+  Peixaria: "Carnes e peixes",
+  Padaria: "Pães e bebidas",
+  Bebidas: "Pães e bebidas",
+};
+
 export default function PantryPage() {
   return (
     <div className="space-y-6">
@@ -32,7 +56,7 @@ async function Pantry() {
     return {
       id: i.id,
       name: i.name,
-      section: i.marketSection,
+      section: (i.marketSection === "Mercearia" ? DRAWER[i.category] : SECTION[i.marketSection]) ?? i.marketSection,
       basic: i.isHouseholdBasic,
       hasIt: row ? row.hasIt : false,
       alwaysHave: row ? row.alwaysHave : i.isHouseholdBasic,

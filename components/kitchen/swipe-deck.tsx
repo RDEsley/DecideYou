@@ -126,24 +126,21 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
                 />
               </AnimatePresence>
             </div>
-            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
-              <Button variant="outline" onClick={() => refuse(top)}>
-                <X className="h-5 w-5" aria-hidden /> Hoje não
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
+              <Button variant="outline" className="px-2 max-sm:gap-1 max-sm:text-sm" onClick={() => refuse(top)}>
+                <X className="h-5 w-5 shrink-0" aria-hidden /> Hoje não
               </Button>
               <button
                 type="button"
                 aria-pressed={favorites.has(top.id)}
                 aria-label="Favoritar"
                 onClick={() => favorite(top)}
-                className="grid h-12 w-12 place-items-center rounded-full border-2 border-ink bg-surface hover:bg-surface-2"
+                className="grid h-12 w-12 place-items-center rounded-full border-2 border-line bg-surface hover:bg-surface-2"
               >
-                <Heart
-                  className={favorites.has(top.id) ? "h-6 w-6 fill-primary text-primary" : "h-6 w-6"}
-                  aria-hidden
-                />
+                <Heart className={favorites.has(top.id) ? "h-6 w-6 fill-brand text-brand" : "h-6 w-6"} aria-hidden />
               </button>
-              <Button onClick={() => accept(top)}>
-                <Check className="h-5 w-5" aria-hidden /> Quero esse
+              <Button className="px-2 max-sm:gap-1 max-sm:text-sm" onClick={() => accept(top)}>
+                <Check className="h-5 w-5 shrink-0" aria-hidden /> Quero esse
               </Button>
             </div>
             <p className="text-center text-sm text-muted">
@@ -216,7 +213,7 @@ function Card({
           alt={card.imageAlt}
           title={card.title}
           priority
-          className="aspect-[4/3] border-b-2 border-ink"
+          className="aspect-[4/3] border-b-2 border-line"
           sizes="(min-width: 640px) 24rem, 100vw"
         />
         <motion.span style={{ opacity: yes }} aria-hidden className={`${stamp} left-4 -rotate-6 bg-accent`}>
@@ -245,4 +242,4 @@ function Card({
 }
 
 const stamp =
-  "absolute top-4 rounded-xl border-2 border-ink px-3 py-1 font-display text-xl font-extrabold text-[#2B2118]";
+  "absolute top-4 rounded-xl border-2 border-line px-3 py-1 font-display text-xl font-extrabold text-[#2B2118]";

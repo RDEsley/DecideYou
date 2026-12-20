@@ -124,3 +124,37 @@ for (const path of ["/entrar", "/cadastrar"]) {
     await context.close();
   });
 }
+
+test("o tema escolhido vale depois de recarregar", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" }); // o botão só responde com o JavaScript no ar
+  const html = page.locator("html");
+  await page.getByRole("button", { name: "Alternar tema claro e escuro" }).click();
+  await expect(html).toHaveClass(/\bdark\b/);
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(html).toHaveClass(/\bdark\b/);
+  await page.getByRole("button", { name: "Alternar tema claro e escuro" }).click();
+  await expect(html).toHaveClass(/\blight\b/);
+});
+
+test("com sessão, as páginas públicas mantêm o menu do app", async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: "better-auth.session_token", value: "qualquer", url: baseURL! }]);
+  await page.goto("/termos");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  await expect(nav.getByRole("link", { name: "Hoje" })).toHaveAttribute("href", "/hoje");
+  await expect(nav.getByRole("link", { name: "Criar conta" })).toHaveCount(0);
+});
+
+test("página inexistente mostra o aviso com saída", async ({ page }) => {
+  const res = await page.goto("/nao-existe");
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: "Essa panela está vazia" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Ver receitas" })).toBeVisible();
+});
+
+test("no celular, nenhuma página pública rola para o lado", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ["/", "/entrar", "/cadastrar", "/termos"]) {
+    await page.goto(path);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBe(0);
+  }
+});

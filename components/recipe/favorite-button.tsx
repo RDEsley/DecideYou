@@ -28,9 +28,9 @@ export function FavoriteButton({ recipeId, initial }: { recipeId: string; initia
 
   return (
     <div className="flex items-center gap-3">
-      <Button variant="outline" size="lg" aria-pressed={on} onClick={toggle} disabled={pending}>
-        <Heart className={on ? "h-5 w-5 fill-primary text-primary" : "h-5 w-5"} aria-hidden />
-        {on ? "Favorita" : "Favoritar"}
+      <Button variant="outline" size="lg" className="max-sm:px-5" aria-pressed={on} onClick={toggle} disabled={pending}>
+        <Heart className={on ? "h-6 w-6 fill-brand text-brand" : "h-6 w-6"} aria-hidden />
+        <span className="max-sm:sr-only">{on ? "Favorita" : "Favoritar"}</span>
       </Button>
       {failed ? (
         <p role="alert" className="text-sm font-bold text-danger">

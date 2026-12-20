@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { forgetSavedPages } from "@/components/pwa/pwa";
-import { authClient } from "@/lib/auth/client";
 
 export function SignOutButton() {
   const router = useRouter();
@@ -18,6 +17,8 @@ export function SignOutButton() {
       onClick={async () => {
         setPending(true);
         await forgetSavedPages().catch(() => {});
+        // Carrega sob demanda: o botão também vai nas páginas públicas, que não precisam desse código.
+        const { authClient } = await import("@/lib/auth/client");
         await authClient.signOut();
         router.replace("/entrar");
         router.refresh();

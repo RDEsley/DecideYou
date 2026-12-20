@@ -13,7 +13,7 @@ export type SectionProps = {
 };
 
 const chip =
-  "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink px-4 py-2 font-display font-bold " +
+  "inline-flex min-h-11 items-center gap-2 rounded-2xl border-2 border-line px-4 py-2 font-display font-bold " +
   "transition-[background-color,box-shadow] shadow-cartoon-sm has-[:focus-visible]:outline-3 " +
   "has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent cursor-pointer select-none";
 
@@ -48,7 +48,7 @@ function ChoiceGroup<T extends string>({
               key={o.code}
               className={cn(
                 chip,
-                o.hint && "flex-col items-start rounded-2xl px-4 py-3",
+                o.hint && "flex-col items-start py-3",
                 on ? "bg-accent text-[#2B2118]" : "bg-surface text-ink hover:bg-surface-2",
               )}
             >
@@ -101,14 +101,14 @@ export function MealsSection({ value, onChange, errors }: SectionProps) {
             <li
               key={meal.code}
               className={cn(
-                "flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-ink px-4 py-2.5",
+                "flex items-center justify-between gap-2 rounded-2xl border-2 border-line px-3 py-1",
                 on ? "bg-surface" : "bg-surface-2",
               )}
             >
               <label className="flex min-h-11 cursor-pointer items-center gap-3 font-display font-bold">
                 <input
                   type="checkbox"
-                  className="h-5 w-5 accent-[var(--primary)]"
+                  className="h-5 w-5 accent-[var(--brand)]"
                   checked={on}
                   onChange={() =>
                     onChange({
@@ -124,10 +124,10 @@ export function MealsSection({ value, onChange, errors }: SectionProps) {
               </label>
               {on ? (
                 <label className="flex items-center gap-2 text-sm font-semibold text-muted">
-                  por volta de
+                  <span className="max-sm:sr-only">por volta de</span>
                   <input
                     type="time"
-                    className="rounded-xl border-2 border-ink bg-surface px-2 py-1.5 font-semibold text-ink"
+                    className="rounded-xl border-2 border-line bg-surface px-2 py-1.5 font-semibold text-ink"
                     value={current?.time ?? ""}
                     aria-label={`Horário do ${meal.label.toLowerCase()}`}
                     onChange={(e) =>
@@ -177,7 +177,7 @@ function NumberInput({
           id={id}
           type="number"
           inputMode="numeric"
-          className="w-36 rounded-2xl border-2 border-ink bg-surface px-4 py-2.5 shadow-cartoon-sm aria-[invalid=true]:border-danger"
+          className="w-36 rounded-2xl border-2 border-line bg-surface px-4 py-2.5 shadow-cartoon-sm aria-[invalid=true]:border-danger"
           value={value ?? ""}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-err` : undefined}
@@ -236,9 +236,9 @@ export function AllergySection({ value, onChange, errors }: SectionProps) {
   const consentId = useId();
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border-2 border-ink bg-surface-2 p-4">
+      <div className="rounded-2xl border-2 border-line bg-surface-2 p-4">
         <div className="flex gap-3">
-          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />
+          <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
           <div className="space-y-2 text-sm">
             <p className="font-display text-base font-extrabold">Alergias são dado de saúde</p>
             <p>
@@ -250,7 +250,7 @@ export function AllergySection({ value, onChange, errors }: SectionProps) {
               <input
                 id={consentId}
                 type="checkbox"
-                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--primary)]"
+                className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--brand)]"
                 checked={value.healthConsent}
                 onChange={(e) =>
                   onChange(e.target.checked ? { healthConsent: true } : { healthConsent: false, allergens: [] })

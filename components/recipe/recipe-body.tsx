@@ -141,12 +141,12 @@ export function RecipeBody(p: RecipeBodyProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-3">
+      <div className="flex gap-3">
         {/* <a> de propósito: o carregamento completo passa pelo service worker e funciona sem internet. */}
         <a
           href={`/cozinhar/${p.slug}`}
           onClick={handOff}
-          className={cn(buttonClasses({ size: "lg" }), "grow sm:grow-0")}
+          className={cn(buttonClasses({ size: "lg" }), "min-w-0 grow max-sm:px-3 sm:grow-0")}
         >
           <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
         </a>
@@ -183,7 +183,7 @@ export function RecipeBody(p: RecipeBodyProps) {
             </StepperButton>
           </div>
         </div>
-        <fieldset className="flex rounded-full border-2 border-ink bg-surface-2 p-1">
+        <fieldset className="flex rounded-full border-2 border-line bg-surface-2 p-1">
           <legend className="sr-only">Modo de leitura</legend>
           {(
             [
@@ -212,7 +212,7 @@ export function RecipeBody(p: RecipeBodyProps) {
       </div>
       {warning ? (
         <p
-          className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-surface-2 px-4 py-3 text-sm font-semibold"
+          className="flex items-start gap-2 rounded-2xl border-2 border-line bg-surface-2 px-4 py-3 text-sm font-semibold"
           role="status"
         >
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {warning}
@@ -224,7 +224,7 @@ export function RecipeBody(p: RecipeBodyProps) {
           {/* Ingredientes */}
           <Section title="Ingredientes">
             {accepted.size ? (
-              <div className="mb-3 rounded-xl border-2 border-ink bg-surface-2 p-3 text-sm" role="status">
+              <div className="mb-3 rounded-xl border-2 border-line bg-surface-2 p-3 text-sm" role="status">
                 <p className="font-display font-extrabold">Trocas feitas</p>
                 <ul className="mt-1 space-y-1">
                   {[...accepted].map(([lineId, swap]) => (
@@ -235,7 +235,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                       <button
                         type="button"
                         onClick={() => accept(lineId, null)}
-                        className="inline-flex min-h-9 items-center gap-1 rounded-full border-2 border-ink px-2 text-xs font-bold"
+                        className="inline-flex min-h-9 items-center gap-1 rounded-full border-2 border-line px-2 text-xs font-bold"
                       >
                         <Undo2 className="h-3.5 w-3.5" aria-hidden /> Desfazer
                       </button>
@@ -245,7 +245,7 @@ export function RecipeBody(p: RecipeBodyProps) {
               </div>
             ) : null}
             {blockedLines.length ? (
-              <div className="mb-3 rounded-xl border-2 border-ink bg-primary-soft/20 p-3 text-sm" role="alert">
+              <div className="mb-3 rounded-xl border-2 border-line bg-primary/20 p-3 text-sm" role="alert">
                 <p className="font-bold">
                   Sem {blockedLines.map((i) => i.name.toLowerCase()).join(" e ")} esta receita não funciona, e não há
                   troca segura.
@@ -280,7 +280,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-1 py-1.5 hover:bg-surface-2">
                           <input
                             type="checkbox"
-                            className="mt-1 h-5 w-5 shrink-0 accent-[var(--primary)]"
+                            className="mt-1 h-5 w-5 shrink-0 accent-[var(--brand)]"
                             checked={have}
                             onChange={() =>
                               setMissing((prev) => {
@@ -296,7 +296,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                           <span className={cn("leading-snug", !have && !swap && "text-muted line-through")}>
                             <LineText line={line} />
                             {item.importance === "optional" ? (
-                              <span className="ml-1.5 rounded-full border border-ink/40 px-1.5 text-xs font-bold text-muted">
+                              <span className="ml-1.5 rounded-full border border-line/40 px-1.5 text-xs font-bold text-muted">
                                 opcional
                               </span>
                             ) : null}
@@ -327,9 +327,9 @@ export function RecipeBody(p: RecipeBodyProps) {
           <Section title="Temperos e por quê">
             <ul className="space-y-3">
               {p.seasonings.map((s) => (
-                <li key={s.label} className={cn(s.upgrade && "rounded-2xl border-2 border-dashed border-ink/40 p-3")}>
+                <li key={s.label} className={cn(s.upgrade && "rounded-2xl border-2 border-dashed border-line/40 p-3")}>
                   <p className="font-display font-extrabold">
-                    {s.upgrade ? <Sparkles className="mr-1 inline h-4 w-4 text-primary" aria-hidden /> : null}
+                    {s.upgrade ? <Sparkles className="mr-1 inline h-4 w-4 text-brand" aria-hidden /> : null}
                     {s.label}
                     {s.upgrade ? <span className="ml-1 text-sm font-bold text-muted">(upgrade opcional)</span> : null}
                   </p>
@@ -358,7 +358,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                 <li key={step.id} className="flex gap-3">
                   <span
                     aria-hidden
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-accent font-display font-extrabold text-[#2B2118]"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-line bg-accent font-display font-extrabold text-[#2B2118]"
                   >
                     {step.position}
                   </span>
@@ -397,7 +397,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                       </p>
                     ) : null}
                     {step.technique ? (
-                      <details className="group rounded-2xl border-2 border-ink bg-surface-2">
+                      <details className="group rounded-2xl border-2 border-line bg-surface-2">
                         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-display text-sm font-bold">
                           <span>Como faço isso? · {step.technique.title}</span>
                           <ChevronDown
@@ -506,7 +506,7 @@ function StepperButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-surface shadow-cartoon-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-40"
+      className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-surface shadow-cartoon-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:opacity-40"
     >
       {children}
     </button>
@@ -517,7 +517,7 @@ function Section({ title, Icon, children }: { title: string; Icon?: typeof Utens
   return (
     <section className="cartoon rounded-card bg-surface p-5">
       <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-extrabold">
-        {Icon ? <Icon className="h-5 w-5 text-primary" aria-hidden /> : null}
+        {Icon ? <Icon className="h-5 w-5 text-brand" aria-hidden /> : null}
         {title}
       </h2>
       {children}

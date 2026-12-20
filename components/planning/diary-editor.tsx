@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { labelOf, MEALS, type MealCode } from "@/lib/preferences/options";
 
 type Entry = { id: string; meal: string; title: string; portions: number; kcal: number | null; protein: number | null };
-const field = "min-h-12 w-full min-w-0 rounded-2xl border-2 border-ink bg-bg px-3";
+const field = "min-h-12 w-full min-w-0 rounded-2xl border-2 border-line bg-bg px-3";
 const FREE = "";
 
 export function DiaryEditor({

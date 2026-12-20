@@ -1,48 +1,51 @@
 # Design system — “cozinha ilustrada”
 
-Formas arredondadas, **contorno escuro de 2 px**, **sombra deslocada sólida** (`4px 4px 0`), cores quentes e muito
-respiro. Referência: livro de receitas ilustrado moderno, não app infantil.
+Formas arredondadas, **contorno de 2 px**, **sombra deslocada sólida** (`4px 4px 0`), cores quentes e muito respiro.
+Referência: livro de receitas ilustrado moderno, não app infantil. O tema claro é bege e suave; o escuro tem contraste forte.
 
 ## Marca
 
-- **Logo:** o Dedê (panelinha com tampa-chapéu) dentro de um quadrado arredondado cor de tomate; o vapor forma um
-  “check” — a decisão tomada. Fonte única: `app/icon.svg` e `components/brand/logo.tsx`.
-- **Wordmark:** “Decide” em tinta + “You” em tomate, Baloo 2 ExtraBold.
+- **Logo:** o Dedê (panelinha com tampa-chapéu) dentro de um quadrado arredondado coral, com a tampa levantada
+  soltando um “check”: a decisão tomada. Fonte única: `app/icon.svg` e `components/brand/logo.tsx`.
+- **Wordmark:** “Decide” em tinta + “You” em terracota, Baloo 2 ExtraBold.
 - **Bordão:** “Menos dúvida, mais panela.” · **Promessa:** “Abre, decide, cozinha.”
 - Arquivos gerados (`pnpm brand:assets`): `public/brand/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`,
   `logo.png`, `og-image.png` e `app/apple-icon.png`.
 
 ## Tokens (`app/globals.css`)
 
-| Token           | Claro     | Escuro    | Uso                                               |
-| --------------- | --------- | --------- | ------------------------------------------------- |
-| `--bg`          | `#FFF8EE` | `#1E1914` | fundo                                             |
-| `--surface`     | `#FFFFFF` | `#2A231C` | cards                                             |
-| `--ink`         | `#2B2118` | `#F5E9DA` | texto, contornos, sombras                         |
-| `--muted`       | `#6B5D51` | `#B9A99A` | texto secundário                                  |
-| `--primary`     | `#C93A17` | `#FF7A55` | botões e links                                    |
-| `--primary-ink` | `#FFFFFF` | `#1E1914` | texto sobre o primário                            |
-| `--secondary`   | `#2E7D32` | `#6FCF75` | selos positivos                                   |
-| `--accent`      | `#FFC145` | `#FFC145` | destaques e foco (sempre com texto `--ink` claro) |
+| Token           | Claro     | Escuro    | Uso                                      |
+| --------------- | --------- | --------- | ---------------------------------------- |
+| `--bg`          | `#F6EDE1` | `#1E1914` | fundo                                    |
+| `--surface`     | `#FFFAF3` | `#2A231C` | cartões                                  |
+| `--surface-2`   | `#EEE2D3` | `#352C23` | avisos, item sob o cursor                |
+| `--ink`         | `#3D3029` | `#F5E9DA` | texto                                    |
+| `--muted`       | `#675A50` | `#B9A99A` | texto secundário                         |
+| `--line`        | `#8C7767` | `#F5E9DA` | contornos                                |
+| `--shadow`      | `#DFCDB9` | `#F5E9DA` | sombra deslocada                         |
+| `--primary`     | `#F5A188` | `#FF7A55` | fundo do botão principal                 |
+| `--primary-ink` | `#3D2118` | `#1E1914` | texto sobre o primário                   |
+| `--brand`       | `#A8402A` | `#FF7A55` | links, ícones e foco                     |
+| `--secondary`   | `#336E3A` | `#6FCF75` | selos positivos                          |
+| `--accent`      | `#F8DC9C` | `#FFC145` | item escolhido (sempre com texto escuro) |
+
+Sem escolha salva, o tema segue o aparelho. O botão sol/lua guarda a escolha no aparelho e, com conta, no perfil. Um
+script curto no `<head>` aplica o tema antes da primeira pintura, para a página não piscar (`lib/theme.ts`).
 
 ### Contraste (WCAG AA, conferido)
 
 Razões calculadas pela fórmula de luminância relativa do WCAG.
 
-| Combinação                                | Razão  |
-| ----------------------------------------- | ------ |
-| `--ink` sobre `--bg`                      | 14,9:1 |
-| `--muted` sobre `--bg`                    | 6,0:1  |
-| branco sobre `--primary`                  | 5,1:1  |
-| `--primary` sobre `--bg` (links)          | 4,9:1  |
-| `#2B2118` sobre `--accent`                | 9,7:1  |
-| branco sobre `--secondary`                | 5,1:1  |
-| `--ink` escuro sobre `--bg` escuro        | 14,6:1 |
-| `--muted` escuro sobre `--surface` escuro | 6,8:1  |
-| `#1E1914` sobre primário escuro           | 6,8:1  |
-
-> `--accent` (gema) sobre `--primary` dá só 3,2:1: nunca usar como texto. Por isso o selo “Abre, decide,
-> cozinha.” do painel vermelho é uma pílula amarela com texto escuro.
+| Combinação                                   | Razão  |
+| -------------------------------------------- | ------ |
+| `--ink` sobre `--bg`                         | 11,0:1 |
+| `--muted` sobre `--surface-2` (pior caso)    | 5,2:1  |
+| `--brand` sobre `--surface-2` (pior caso)    | 4,8:1  |
+| `--primary-ink` sobre `--primary`            | 7,2:1  |
+| `--line` sobre `--surface-2` (contorno, 3:1) | 3,3:1  |
+| `--ink` escuro sobre `--bg` escuro           | 14,6:1 |
+| `--muted` escuro sobre `--surface-2` escuro  | 6,0:1  |
+| `#1E1914` sobre primário escuro              | 6,8:1  |
 
 O axe roda no CI em todas as páginas públicas, em viewport de celular e de desktop.
 
@@ -54,3 +57,10 @@ Base 16 px; modo cozinha 22–28 px.
 ## Movimento
 
 Micro-interações entre 150 e 400 ms. Com `prefers-reduced-motion`, tudo vira instantâneo (regra global).
+
+## Layout
+
+- **Celular primeiro, sem rolagem lateral.** Filtros e abas usam grade de colunas iguais (`components/ui/tabs-nav.tsx`).
+- **Cartões de receita iguais:** cada linha (título, descrição, selo, rodapé) tem altura reservada. No celular, a foto
+  fica ao lado do texto.
+- **Listas longas viram gavetas:** despensa e perfil abrem por seção, com o resumo à vista.

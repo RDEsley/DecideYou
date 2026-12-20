@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { DecideButton } from "@/components/kitchen/decide-button";
 import { RecipeCard } from "@/components/recipe/recipe-card";
+import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { requireUser } from "@/lib/auth/session";
 import { badgeLabel } from "@/lib/engine/faltas";
 import { kitchenFor, SHORTCUTS, suggest } from "@/lib/kitchen/suggest";
@@ -14,6 +15,7 @@ import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { labelOf, MEALS } from "@/lib/preferences/options";
 import { getPreferences } from "@/lib/preferences/repo";
 import { ButtonLink } from "@/components/ui/button";
+import { TabsNav } from "@/components/ui/tabs-nav";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Hoje" };
@@ -29,7 +31,7 @@ export default function TodayPage({ searchParams }: PageProps<"/hoje">) {
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
 const TONE = { all: "ok", swaps: "swap", missing: "missing" } as const;
 const chip =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-ink px-4 font-bold whitespace-nowrap";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-line px-4 font-bold whitespace-nowrap";
 
 async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searchParams"] }) {
   const user = await requireUser();
@@ -73,24 +75,18 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
         </div>
       </section>
 
-      <nav aria-label="Refeição" className="-mx-4 overflow-x-auto px-4 pb-1">
-        <ul className="flex gap-2">
-          {MEALS.map((m) => (
-            <li key={m.code}>
-              <Link
-                href={href(m.code, shortcut)}
-                aria-current={m.code === meal ? "page" : undefined}
-                className={cn(chip, m.code === meal ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2")}
-              >
-                {m.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <TabsNav
+        label="Refeição"
+        cols={5}
+        tabs={MEALS.map((m) => ({
+          href: href(m.code, shortcut),
+          label: MEAL_LABEL[m.code] ?? m.label,
+          on: m.code === meal,
+        }))}
+      />
 
       {kitchen.expiringNames.length ? (
-        <p className="flex items-start gap-2 rounded-2xl border-2 border-ink bg-accent px-4 py-3 font-semibold text-[#2B2118]">
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-semibold text-[#2B2118]">
           <AlarmClock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
             Use logo: <strong>{kitchen.expiringNames.join(", ")}</strong>. As sugestões já dão preferência a eles.
@@ -98,10 +94,13 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
         </p>
       ) : null}
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <section aria-label="Sugestões">
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
+        <section aria-labelledby="sugestoes">
+          <h2 id="sugestoes" className="sr-only">
+            Sugestões
+          </h2>
           {three.length ? (
-            <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
               {three.map((r) => (
                 <li key={r.id}>
                   <RecipeCard
@@ -124,7 +123,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
           )}
         </section>
 
-        <aside className="space-y-4">
+        <aside className="grid gap-4 md:grid-cols-2 xl:block xl:space-y-4">
           <div className="cartoon rounded-card bg-surface p-5">
             <DecideButton meal={meal} shortcut={shortcut} titles={three.map((r) => r.title)} />
             <ButtonLink href={href(meal, shortcut, "/decidir")} variant="outline" block>
@@ -133,17 +132,17 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
           </div>
           <nav aria-label="Atalhos" className="cartoon rounded-card bg-surface p-5">
             <h2 className="mb-3 font-display text-lg font-extrabold">Atalhos</h2>
-            <ul className="flex flex-wrap gap-2">
+            <ul className="grid grid-cols-2 gap-2">
               {SHORTCUTS.map((s) => {
                 const on = s.code === shortcut;
                 return (
-                  <li key={s.code}>
+                  <li key={s.code} className="first:col-span-2">
                     <Link
                       href={href(meal, on ? null : s.code)}
                       aria-current={on ? "page" : undefined}
                       className={cn(
                         chip,
-                        "px-3 text-sm",
+                        "w-full justify-center px-2 text-center text-sm",
                         on ? "bg-accent text-[#2B2118]" : "bg-surface hover:bg-surface-2",
                       )}
                     >
@@ -154,12 +153,20 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                 );
               })}
             </ul>
-            <Link href="/despensa" className="mt-4 block text-sm font-bold underline underline-offset-4">
-              Atualizar minha despensa
-            </Link>
-            <Link href="/favoritos" className="mt-3 block text-sm font-bold underline underline-offset-4">
-              Favoritos e histórico
-            </Link>
+            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-sm">
+              <Link
+                href="/receitas"
+                className="flex min-h-11 items-center justify-center font-bold underline underline-offset-4"
+              >
+                Todas as receitas
+              </Link>
+              <Link
+                href="/favoritos"
+                className="flex min-h-11 items-center justify-center font-bold underline underline-offset-4"
+              >
+                Favoritos
+              </Link>
+            </div>
           </nav>
         </aside>
       </div>

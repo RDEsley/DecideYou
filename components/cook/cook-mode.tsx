@@ -139,7 +139,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(t.clientY - from.y)) go(dx < 0 ? 1 : -1);
       }}
     >
-      <header className="border-b-2 border-ink bg-bg">
+      <header className="border-b-2 border-line bg-bg">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
           <p className="min-w-0 flex-1 truncate font-display font-extrabold">{recipe.title}</p>
           <a
@@ -226,7 +226,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                             aria-label={`Não tenho ${item.name}`}
                             onClick={() => toggleMissing(item.id)}
                             className={cn(
-                              "min-h-11 shrink-0 rounded-full border-2 border-ink px-3 text-sm font-bold",
+                              "min-h-11 shrink-0 rounded-full border-2 border-line px-3 text-sm font-bold",
                               isMissing ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2",
                             )}
                           >
@@ -257,7 +257,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             ) : null}
 
             {step.technique ? (
-              <details key={step.id} className="group rounded-2xl border-2 border-ink bg-surface-2">
+              <details key={step.id} className="group rounded-2xl border-2 border-line bg-surface-2">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 font-display font-bold">
                   Como faço isso? · {step.technique.title}
                   <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden />
@@ -269,7 +269,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         )}
       </main>
 
-      <div className="sticky bottom-0 border-t-2 border-ink bg-bg pb-[env(safe-area-inset-bottom)]">
+      <div className="sticky bottom-0 border-t-2 border-line bg-bg pb-[env(safe-area-inset-bottom)]">
         {timers.length ? (
           <ul
             aria-label="Timers"
@@ -285,7 +285,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                     onClick={() => stopTimer(t.id)}
                     aria-label={over ? `${t.label}: pronto! Dispensar` : `${t.label}: cancelar timer`}
                     className={cn(
-                      "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink px-4 font-display font-bold tabular-nums",
+                      "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line px-4 font-display font-bold tabular-nums",
                       over ? "bg-accent text-[#2B2118] motion-safe:animate-bounce" : "bg-surface",
                     )}
                   >

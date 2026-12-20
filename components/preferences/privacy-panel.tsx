@@ -158,7 +158,7 @@ function Card({
   return (
     <section className="cartoon space-y-3 rounded-card bg-surface p-5 sm:p-6">
       <h2 className="flex items-center gap-2 font-display text-xl font-extrabold">
-        <Icon className={danger ? "h-5 w-5 text-danger" : "h-5 w-5 text-primary"} aria-hidden />
+        <Icon className={danger ? "h-5 w-5 text-danger" : "h-5 w-5 text-brand"} aria-hidden />
         {title}
       </h2>
       <div className="space-y-3 text-sm">{children}</div>

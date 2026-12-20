@@ -12,17 +12,17 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-primary text-primary-ink border-2 border-ink shadow-cartoon hover:bg-primary-hover " +
+    "bg-primary text-primary-ink border-2 border-line shadow-cartoon hover:bg-primary-hover " +
     "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
   secondary:
-    "bg-accent text-[#2B2118] border-2 border-ink shadow-cartoon " +
+    "bg-accent text-[#2B2118] border-2 border-line shadow-cartoon " +
     "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
   outline:
-    "bg-surface text-ink border-2 border-ink shadow-cartoon-sm hover:bg-surface-2 " +
+    "bg-surface text-ink border-2 border-line shadow-cartoon-sm hover:bg-surface-2 " +
     "active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
   ghost: "text-ink hover:bg-surface-2",
   danger:
-    "bg-danger text-white border-2 border-ink shadow-cartoon " +
+    "bg-danger text-bg border-2 border-line shadow-cartoon " +
     "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
 };
 

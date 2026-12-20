@@ -23,6 +23,9 @@ export type RecipeCard = {
   tested: boolean;
 };
 
+/** Cartão da lista pública, com o que a busca e o filtro de massas precisam. */
+export type ListedRecipe = RecipeCard & { isPasta: boolean; ingredientNames: string };
+
 export const cardColumns = {
   slug: s.recipe.slug,
   title: s.recipe.title,
@@ -38,11 +41,22 @@ export const cardColumns = {
 };
 
 /** Receitas publicadas (vitrine pública). Cache compartilhado, invalidado ao publicar. */
-export async function listPublishedRecipes(): Promise<RecipeCard[]> {
+export async function listPublishedRecipes(): Promise<ListedRecipe[]> {
   "use cache";
   cacheTag("recipes");
   cacheLife("hours");
-  return db().select(cardColumns).from(s.recipe).where(eq(s.recipe.status, "published")).orderBy(asc(s.recipe.title));
+  return db()
+    .select({
+      ...cardColumns,
+      isPasta: sql<boolean>`coalesce(bool_or(${s.ingredient.category} = 'massas'), false)`,
+      ingredientNames: sql<string>`coalesce(string_agg(${s.ingredient.name}, ' '), '')`,
+    })
+    .from(s.recipe)
+    .leftJoin(s.recipeIngredient, eq(s.recipeIngredient.recipeId, s.recipe.id))
+    .leftJoin(s.ingredient, eq(s.ingredient.id, s.recipeIngredient.ingredientId))
+    .where(eq(s.recipe.status, "published"))
+    .groupBy(s.recipe.id)
+    .orderBy(asc(s.recipe.title));
 }
 
 export type RecipeIngredientView = {

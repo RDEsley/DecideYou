@@ -18,7 +18,7 @@ export default function ForgotPasswordPage() {
           : "Acontece nas melhores cozinhas."
       }
       footer={
-        <Link href="/entrar" className="font-bold text-primary underline-offset-4 hover:underline">
+        <Link href="/entrar" className="font-bold text-brand underline-offset-4 hover:underline">
           Lembrei! Voltar para entrar
         </Link>
       }
