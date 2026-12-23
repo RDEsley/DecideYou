@@ -19,7 +19,7 @@ export const PAES = [
     moods: ["comfort", "meal_prep", "impress"],
     equipment: ["stove", "oven"],
     utensils: ["Tigela grande", "Rolo de massa", "Assadeira grande", "Pincel", "Frigideira"],
-    imageAlt: "Pão enrolado e dourado, com uma fatia cortada mostrando a espiral de frango desfiado e requeijão.",
+    imageAlt: "Pão enrolado e dourado, com fatias cortadas mostrando a espiral de frango desfiado, requeijão e milho.",
     groups: {
       Massa: `
         leite; 240 ml; E liquid; morno

@@ -667,7 +667,8 @@ export const MASSAS = [
     moods: ["comfort"],
     equipment: ["stove"],
     utensils: ["Panela grande", "Panela média", "Batedor de arame"],
-    imageAlt: "Macarrão curto em molho de queijos claro e cremoso, com pimenta-do-reino e parmesão.",
+    imageAlt:
+      "Tigela de macarrão curto em molho de queijos claro e cremoso, com pedacinhos de gorgonzola e parmesão ralado.",
     groups: {
       Molho: `
         manteiga; 30 g; E fat
@@ -1136,7 +1137,7 @@ export const MASSAS = [
     moods: ["quick", "comfort", "meal_prep"],
     equipment: ["stove"],
     utensils: ["Panela larga e funda"],
-    imageAlt: "Panela de macarrão curto cremoso com cubos de frango dourado, espinafre e parmesão.",
+    imageAlt: "Prato fundo de macarrão curto cremoso com cubos de frango dourado, espinafre e parmesão.",
     groups: {
       Panela: `
         peito-de-frango; 500 g; E protein; em cubos de 2 cm
