@@ -60,7 +60,7 @@ Escolhidas para cobrir as 5 refeições, os dois tiers, dietas e equipamentos. *
 
 Cobertura: 6 café · 8 almoço · 6 lanche · 7 jantar · 3 sobremesa/ceia · 16 clássicos e 14 simples-e-caprichados · 15 brasileiras · 15 vegetarianas (3 veganas) · 10 sem lactose · 18 sem glúten · 5 com airfryer ou micro-ondas (2 como alternativa ao forno).
 
-## Acervo atual (85 receitas)
+## Acervo atual (87 receitas)
 
 Textos próprios, nos dois modos de leitura, com técnica, temperos explicados e sinal de ponto em todo passo de fogo.
 As 30 da lista acima estão no acervo. Os arquivos ficam em `seed/receitas-*.ts`, por refeição, e usam a escrita curta

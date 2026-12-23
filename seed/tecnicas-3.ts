@@ -3,6 +3,17 @@ import type { SeedTechnique } from "./types";
 /** Técnicas das massas. */
 export const TECHNIQUES_3: SeedTechnique[] = [
   {
+    slug: "sovar-massa",
+    title: "Sovar massa de pão",
+    body: "Empurre a massa para a frente com a base da mão, dobre de volta e gire um quarto de volta. Repita sem pressa. No começo ela gruda: resista à vontade de pôr muita farinha, porque massa seca vira pão duro. Está pronta quando fica lisa e, esticada entre os dedos, forma uma película fina antes de rasgar.",
+    level: 2,
+  },
+  {
+    slug: "massa-crescer",
+    title: "Massa que cresce no ponto",
+    body: "O fermento trabalha no morno, perto da temperatura do corpo: líquido quente demais mata o fermento. Cubra a tigela e deixe num lugar sem vento, como o forno desligado. O sinal é o tamanho, não o relógio: em dia frio demora mais. Apertou com o dedo e a marca volta devagar? Cresceu. Se volta na hora, espere mais um pouco.",
+  },
+  {
     slug: "agua-da-massa",
     title: "A água da massa é ingrediente",
     body: "A água do cozimento fica cheia de amido, que une gordura e líquido num molho só. Guarde uma xícara antes de escorrer. Termine a massa dentro do molho, em fogo alto, regando aos poucos e mexendo até ele grudar no macarrão. Não lave a massa nem ponha óleo na água.",

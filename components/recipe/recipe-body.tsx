@@ -24,11 +24,13 @@ import { cn } from "@/lib/utils";
 import { RecipePlanning } from "@/components/planning/recipe-planning";
 import { buttonClasses } from "@/components/ui/button";
 import { FavoriteButton } from "./favorite-button";
+import { ShareButton } from "./share-button";
 import { describeLine, LineText, MissingHint } from "./ingredient-line";
 
 type Density = "beginner" | "expert";
 
 export type RecipeBodyProps = {
+  title: string;
   recipeId: string;
   slug: string;
   favorite: boolean;
@@ -151,6 +153,7 @@ export function RecipeBody(p: RecipeBodyProps) {
           <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
         </a>
         {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} /> : null}
+        <ShareButton title={p.title} />
       </div>
 
       {p.canPlan ? (

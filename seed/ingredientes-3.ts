@@ -3,6 +3,14 @@ import type { SeedIngredient } from "./types";
 /** Ingredientes das massas e dos clássicos. Nutrição aproximada (entra como "manual"). */
 export const INGREDIENTS_3: SeedIngredient[] = [
   {
+    slug: "fermento-biologico",
+    name: "Fermento biológico seco",
+    synonyms: ["fermento de pão", "fermento instantâneo"],
+    category: "fermentos",
+    marketSection: "Mercearia",
+    n: [325, 40.4, 41.2, 7.6, 26.9, 51],
+  },
+  {
     slug: "fettuccine",
     name: "Fettuccine",
     synonyms: ["talharim", "tagliatelle"],

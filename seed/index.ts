@@ -2,6 +2,7 @@ import { INGREDIENTS } from "./ingredientes";
 import { ALMOCO } from "./receitas-almoco";
 import { CAFE } from "./receitas-cafe";
 import { CLASSICOS } from "./receitas-classicos";
+import { PAES } from "./receitas-paes";
 import { DOCES } from "./receitas-doces";
 import { JANTAR } from "./receitas-jantar";
 import { LANCHE } from "./receitas-lanche";
@@ -29,6 +30,7 @@ export const RECIPES: SeedRecipe[] = [
   ...DOCES,
   ...MASSAS,
   ...CLASSICOS,
+  ...PAES,
 ];
 
 /** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */

@@ -135,6 +135,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
       <Pwa userId={user?.id ?? null} savePaths={[`/receita/${slug}`, `/cozinhar/${slug}`]} />
       <RecipeBody
         recipeId={recipe.id}
+        title={recipe.title}
         slug={slug}
         favorite={favorite}
         baseServings={recipe.baseServings}
