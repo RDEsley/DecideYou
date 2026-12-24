@@ -41,6 +41,8 @@ describe("safeNext (sem open redirect)", () => {
     ["https://evil.com", "/hoje"],
     ["javascript:alert(1)", "/hoje"],
     ["/ok\r\nSet-Cookie: x", "/hoje"],
+    ["/\t/evil.com", "/hoje"],
+    ["/ok\\evil.com", "/hoje"],
     [undefined, "/hoje"],
     [["/a", "/b"], "/hoje"],
   ])("%s → %s", (input, expected) => {
