@@ -100,6 +100,9 @@ function createAuth() {
         "/request-password-reset": { window: 60, max: 3 },
         "/forget-password": { window: 60, max: 3 },
         "/send-verification-email": { window: 60, max: 3 },
+        // Confirmam a senha: sem limite próprio, dariam para testar senhas com a sessão aberta.
+        "/change-password": { window: 60, max: 5 },
+        "/delete-user": { window: 60, max: 5 },
       },
     },
     session: {

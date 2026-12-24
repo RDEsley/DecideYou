@@ -26,11 +26,14 @@ export function SignOutButton({ className }: { className?: string }) {
   }
 
   return (
-    <Button variant="ghost" size="sm" className={className} disabled={state === "pending"} onClick={signOut}>
-      <LogOut className="h-4 w-4" aria-hidden />
-      <span role="status">
+    <>
+      <Button variant="ghost" size="sm" className={className} disabled={state === "pending"} onClick={signOut}>
+        <LogOut className="h-4 w-4" aria-hidden />
         {state === "pending" ? "Saindo…" : state === "failed" ? "Não saiu. Tentar de novo" : "Sair"}
+      </Button>
+      <span role="status" className="sr-only">
+        {state === "failed" ? "Não consegui sair. Confira a internet e tente de novo." : ""}
       </span>
-    </Button>
+    </>
   );
 }

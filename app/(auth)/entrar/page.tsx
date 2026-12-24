@@ -41,6 +41,11 @@ async function SignInNotices({ searchParams }: Pick<PageProps<"/entrar">, "searc
           Senha alterada! Agora é só entrar com a nova.
         </Alert>
       ) : null}
+      {params.conta === "excluida" ? (
+        <Alert tone="success" className="mb-5">
+          Conta excluída. Apagamos seus dados pessoais do DecideYou.
+        </Alert>
+      ) : null}
       {params.sessao === "expirada" ? (
         <Alert tone="info" className="mb-5">
           Sua sessão terminou. Entre de novo para continuar.

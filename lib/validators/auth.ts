@@ -34,6 +34,11 @@ export const resetSchema = z
   .object({ password: strongPassword, confirm: z.string() })
   .refine((v) => v.password === v.confirm, { message: "As senhas não são iguais.", path: ["confirm"] });
 
+export const changePasswordSchema = z
+  .object({ current: z.string().min(1, "Digite a senha atual."), password: strongPassword, confirm: z.string() })
+  .refine((v) => v.password === v.confirm, { message: "As senhas não são iguais.", path: ["confirm"] })
+  .refine((v) => v.password !== v.current, { message: "Escolha uma senha diferente da atual.", path: ["password"] });
+
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
 /** Converte erros do Zod em { campo: primeira mensagem }. */

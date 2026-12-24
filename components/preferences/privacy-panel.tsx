@@ -9,6 +9,7 @@ import { Alert } from "@/components/ui/alert";
 import { forgetDevice } from "@/components/pwa/pwa";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/ui/confirm-button";
+import { Panel } from "@/components/ui/panel";
 import { Field } from "@/components/ui/field";
 import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 
@@ -29,7 +30,7 @@ export function PrivacyPanel({
     <div className="space-y-6">
       {status ? <Alert tone={status.tone}>{status.text}</Alert> : null}
 
-      <Card title="Baixar meus dados" Icon={Download}>
+      <Panel title="Baixar meus dados" Icon={Download}>
         <p>
           Um arquivo JSON com tudo que guardamos sobre você: conta, preferências, despensa, favoritos, histórico,
           consentimentos e sessões.
@@ -37,9 +38,9 @@ export function PrivacyPanel({
         <a href="/api/me/export" className={buttonClasses({ variant: "outline" })} download>
           Baixar JSON
         </a>
-      </Card>
+      </Panel>
 
-      <Card title="Consentimento de dados de saúde" Icon={ShieldOff}>
+      <Panel title="Consentimento de dados de saúde" Icon={ShieldOff}>
         {hasHealthConsent ? (
           <>
             <p>Você autorizou guardar suas alergias. Ao revogar, apagamos essas informações na hora.</p>
@@ -65,9 +66,9 @@ export function PrivacyPanel({
         ) : (
           <p>Nenhum dado de saúde guardado. Você pode autorizar em Perfil › Alergias, se quiser.</p>
         )}
-      </Card>
+      </Panel>
 
-      <Card title="Excluir minha conta" Icon={Trash2} danger>
+      <Panel title="Excluir minha conta" Icon={Trash2} danger>
         <p>
           Apagamos sua conta e todos os seus dados pessoais.{" "}
           {emailReady ? (
@@ -111,7 +112,7 @@ export function PrivacyPanel({
             Quero excluir minha conta
           </Button>
         )}
-      </Card>
+      </Panel>
     </div>
   );
 }
@@ -153,27 +154,5 @@ function DeleteWithPassword({ onCancel }: { onCancel: () => void }) {
         </Button>
       </div>
     </form>
-  );
-}
-
-function Card({
-  title,
-  Icon,
-  danger,
-  children,
-}: {
-  title: string;
-  Icon: typeof Download;
-  danger?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="cartoon space-y-3 rounded-card bg-surface p-5 sm:p-6">
-      <h2 className="flex items-center gap-2 font-display text-xl font-extrabold">
-        <Icon className={danger ? "h-5 w-5 text-danger" : "h-5 w-5 text-brand"} aria-hidden />
-        {title}
-      </h2>
-      <div className="space-y-3 text-sm">{children}</div>
-    </section>
   );
 }
