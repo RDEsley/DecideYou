@@ -11,24 +11,27 @@ O repositório é público. Nada aqui depende de segredo estar escondido no cód
 
 ## Autenticação (Better Auth)
 
-| Controle                          | Onde                                                                                    |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| Verificação de e-mail             | `lib/auth/server.ts` → obrigatória com `RESEND_API_KEY`; sem a chave, desligada (D-030) |
-| Senha ≥ 10 caracteres, sem comuns | `lib/auth/password-policy.ts` (cliente e hook no servidor)                              |
-| Recuperação sem enumeração        | resposta idêntica exista ou não a conta                                                 |
-| Sessões revogadas ao trocar senha | `revokeSessionsOnPasswordReset`                                                         |
-| Rate limit persistido em banco    | tabela `rate_limit`, regras mais duras em login/cadastro/recuperação                    |
-| IP confiável                      | `x-vercel-forwarded-for` (reescrito pela plataforma)                                    |
-| Cookies                           | `httpOnly`, `secure` em produção, `sameSite=lax`                                        |
-| Origem                            | `trustedOrigins` restrito à URL do app                                                  |
-| Open redirect                     | `lib/auth/safe-next.ts` (testado)                                                       |
-| Exclusão de conta                 | confirmação por e-mail; sem envio, pela senha                                           |
+| Controle                          | Onde                                                                                              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Verificação de e-mail             | `lib/auth/server.ts` → obrigatória com `RESEND_API_KEY`; sem a chave, desligada (D-030)           |
+| Senha ≥ 10 caracteres, sem comuns | `lib/auth/password-policy.ts` (cliente e hook no servidor)                                        |
+| Recuperação sem enumeração        | resposta idêntica exista ou não a conta                                                           |
+| Sessões revogadas ao trocar senha | `revokeSessionsOnPasswordReset`                                                                   |
+| Rate limit persistido em banco    | tabela `rate_limit`, regras mais duras em login, cadastro, recuperação, troca de senha e exclusão |
+| IP confiável                      | `x-vercel-forwarded-for` (reescrito pela plataforma)                                              |
+| Cookies                           | `httpOnly`, `secure` em produção, `sameSite=lax`                                                  |
+| Origem                            | `trustedOrigins` restrito à URL do app                                                            |
+| Open redirect                     | `lib/auth/safe-next.ts` (testado; recusa barra invertida e caractere de controle)                 |
+| Troca de senha e outros aparelhos | `/perfil/seguranca`; pede a senha atual e encerra as outras sessões (D-038)                       |
+| Saída                             | apaga as páginas guardadas no aparelho e as sessões do modo cozinha                               |
+| Exclusão de conta                 | confirmação por e-mail; sem envio, pela senha                                                     |
 
 ## Aplicação
 
 - Toda leitura de usuário passa por `lib/auth/session.ts`. O `proxy.ts` só faz checagem otimista.
 - Queries apenas via Drizzle (parametrizadas). Funções de dados recebem `userId` já validado no servidor.
-- Cabeçalhos: CSP, HSTS (2 anos, preload), `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`.
+- Cabeçalhos: CSP, HSTS (2 anos, preload), `nosniff`, `Referrer-Policy`, `Permissions-Policy` (câmera, microfone e localização
+  fechados), `Cross-Origin-Opener-Policy`, `X-Frame-Options`.
   Ver decisão D-004 sobre CSP.
 - Logs sem dados pessoais nem de saúde.
 

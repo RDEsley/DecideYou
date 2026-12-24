@@ -234,3 +234,36 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Contexto:** a estampa era um SVG repetido em cada cartão, e a lista de receitas passava de 8 mil elementos.
 - **Decisão:** um arquivo (`public/brand/pattern.svg`) aplicado como máscara, e a lista mostra 24 receitas por vez. A
   página caiu para cerca de 800 elementos.
+
+## D-034 — Ingrediente que a pessoa não pode comer conta como falta
+
+- **Contexto:** com alergia a leite e leite na despensa, a receita dizia “Você tem tudo”.
+- **Decisão:** o que bate com alergia ou dieta nunca conta como disponível (`lib/engine/faltas.ts`). A receita e o modo
+  cozinha avisam no topo e na linha do ingrediente, com o motivo e a troca, quando existe.
+- **Consequência:** a receita pode aparecer com mais faltas do que antes. É o número certo para quem tem a restrição.
+
+## D-035 — Validade no dia do Brasil, vencido separado de “use logo”
+
+- **Decisão:** a conta usa a data de Brasília, não UTC. O que passou da validade sai de “Use logo” e ganha aviso próprio.
+  O app não apaga nada da despensa: só avisa.
+
+## D-036 — Apagar pede um segundo toque no próprio botão
+
+- **Decisão:** `ConfirmButton` troca o rótulo por “Apagar?” e só age no segundo toque. Sem janela por cima da tela. Excluir
+  a conta continua com a confirmação forte (senha ou e-mail).
+
+## D-037 — Sobra acompanha o prato que a rendeu
+
+- **Decisão:** marcar “Não vou fazer” pula também as sobras do prato, e voltar atrás as traz de volta. Sobra já comida não
+  muda.
+
+## D-038 — Senha e acesso no perfil
+
+- **Decisão:** `/perfil/seguranca` troca a senha (pedindo a atual) e encerra a conta nos outros aparelhos. A lista mostra
+  navegador e sistema, nunca IP.
+- **Consequência:** outro aparelho pode levar até 5 minutos para sair, o tempo do cache de sessão em cookie.
+
+## D-039 — Sem internet, toda ação termina em mensagem
+
+- **Decisão:** chamadas ao servidor passam por `attempt` (`lib/attempt.ts`) ou `authCall` (`lib/auth/client.ts`). Sem sinal,
+  a tela diz o que houve e mantém o que foi digitado.

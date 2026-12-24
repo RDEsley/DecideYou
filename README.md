@@ -98,7 +98,7 @@ Princípios que guiam o código:
 - Senhas com no mínimo 10 caracteres e bloqueio de senhas comuns (no cliente **e** no servidor).
 - Verificação de e-mail obrigatória quando há envio de e-mail configurado (D-030), recuperação sem revelar se a conta existe, sessões revogadas ao trocar a senha.
 - Rate limit persistido no banco (o padrão em memória não funciona em serverless), com regras mais duras em login,
-  cadastro e recuperação. IP lido de cabeçalho que a plataforma reescreve.
+  cadastro, recuperação, troca de senha e exclusão. IP lido de cabeçalho que a plataforma reescreve.
 - Proteção contra _open redirect_ no parâmetro `next`.
 - Cabeçalhos: CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'`.
 - gitleaks no pre-commit e no CI, CodeQL semanal e em PRs, Dependabot.
@@ -142,6 +142,8 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 3 (parte 1) — Despensa e decisão:** despensa com validade, motor de faltas e trocas, sugestões do dia, “Decide pra mim”
 - [x] **Fase 3 (parte 2) — Na cozinha:** cartas com gesto, favoritos, histórico, modo cozinha com timers e tela acesa, uso offline
 - [x] **Fase 4 (parte 1) — Planejamento:** plano da semana com sobras, lista de compras que funciona no mercado sem sinal, diário de metas
+- [x] **Revisão geral:** alergia e validade corrigidas na despensa, telas que não travam sem internet, senha e acesso no
+      perfil, metas do dia no Hoje, filtro de dieta
 - [ ] **Fase 4 (parte 2) — Alcance:** experimentar sem conta, avisos opcionais por push
 - [ ] **Fase 5 — IA (opcional):** variações a partir da despensa, sempre rotuladas e validadas no servidor
 

@@ -28,6 +28,7 @@ Referência: livro de receitas ilustrado moderno, não app infantil. O tema clar
 | `--brand`       | `#A8402A` | `#FF7A55` | links, ícones e foco                     |
 | `--secondary`   | `#336E3A` | `#6FCF75` | selos positivos                          |
 | `--accent`      | `#F8DC9C` | `#FFC145` | item escolhido (sempre com texto escuro) |
+| `--accent-ink`  | `#2B2118` | `#2B2118` | texto sobre o destaque, nos dois temas   |
 
 Sem escolha salva, o tema segue o aparelho. O botão sol/lua guarda a escolha no aparelho e, com conta, no perfil. Um
 script curto no `<head>` aplica o tema antes da primeira pintura, para a página não piscar (`lib/theme.ts`).
@@ -64,3 +65,18 @@ Micro-interações entre 150 e 400 ms. Com `prefers-reduced-motion`, tudo vira i
 - **Cartões de receita iguais:** cada linha (título, descrição, selo, rodapé) tem altura reservada. No celular, a foto
   fica ao lado do texto.
 - **Listas longas viram gavetas:** despensa e perfil abrem por seção, com o resumo à vista.
+
+## Componentes de base (`components/ui/`)
+
+Use estes antes de criar outro. Contorno e sombra deslocada vêm da classe `cartoon`.
+
+| Componente                    | Para quê                                                |
+| ----------------------------- | ------------------------------------------------------- |
+| `PageHeader`, `BackLink`      | título da tela e volta                                  |
+| `Panel`                       | bloco com título e ícone                                |
+| `Button`, `IconButton`        | ações; o de ícone sempre tem rótulo para leitor de tela |
+| `ConfirmButton`               | apagar ou desfazer algo, em dois toques (D-036)         |
+| `Field`, `Labeled`, `control` | campos com o mesmo contorno, altura e foco              |
+| `Chip`                        | escolha ligada ou desligada                             |
+| `Alert`                       | retorno de sucesso ou erro                              |
+| `EmptyState`, `Skeleton`      | tela vazia, com o próximo passo, e carregamento         |
