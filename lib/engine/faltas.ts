@@ -200,7 +200,8 @@ export function badgeLabel(badge: PantryBadge): string {
   return badge.count > 1 ? `Faltam ${badge.count} itens` : "Falta 1 item";
 }
 
-const ALLERGEN_NAME: Record<string, string> = {
+/** Nome curto para o meio da frase ("contém leite"). */
+export const ALLERGEN_NAME: Record<string, string> = {
   milk: "leite",
   egg: "ovo",
   wheat_gluten: "trigo/glúten",

@@ -9,17 +9,20 @@ import { cn } from "@/lib/utils";
 
 export type DescribedLine = { amount: string; metric: string | null; name: string; prep: string; note: string | null };
 
+/** "2 xícaras de Arroz" lê mal: no meio da frase, só a primeira letra desce (Queijo Minas → queijo Minas). */
+const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+
 /** Quantidade e nome de uma linha, já com porções e troca aplicadas. */
 export function describeLine(item: RecipeIngredientView, factor: number, swap?: SwapInfo | null): DescribedLine {
   const scaled = scaleItem(item, factor * (swap?.ratio ?? 1));
   const count = (item.quantity ?? 0) * (item.scales ? factor : 1);
   let name = item.name;
-  if (swap) name = swap.name.toLowerCase();
+  if (swap) name = swap.name;
   else if (item.isEgg)
     name = ""; // "3 ovos" já diz o nome
   else if (item.unit === "un" && count >= 1.75 && item.namePlural) name = item.namePlural;
   const prep = !item.prepNote ? "" : swap ? ` (mesmo preparo: ${item.prepNote})` : `, ${item.prepNote}`;
-  return { amount: scaled.amount, metric: scaled.metric, name, prep, note: scaled.note };
+  return { amount: scaled.amount, metric: scaled.metric, name: lowerFirst(name), prep, note: scaled.note };
 }
 
 export function LineText({ line }: { line: DescribedLine }) {
@@ -75,11 +78,14 @@ export function MissingHint({
   outcome,
   swap,
   onAccept,
+  urgent = false,
   className = "mb-2 ml-9 text-sm",
 }: {
   outcome: LineOutcome;
   swap: SwapInfo | null;
   onAccept: (s: SwapInfo | null) => void;
+  /** A linha não serve para a pessoa: a troca aparece aberta mesmo que precise comprar. */
+  urgent?: boolean;
   className?: string;
 }) {
   const box = cn("rounded-xl border-2 border-dashed border-line/50 p-3", className);
@@ -105,11 +111,8 @@ export function MissingHint({
     );
   if (!("swap" in outcome)) return null;
   const options = [outcome.swap, ...outcome.alternatives].slice(0, 3);
-  return (
-    <div className={box}>
-      <p className="mb-2 font-semibold">
-        {outcome.kind === "swap" ? "Troque por algo que você tem:" : "Troca possível (precisa comprar):"}
-      </p>
+  const choices = (
+    <>
       <ul className="flex flex-wrap gap-2">
         {options.map((o) => (
           <li key={o.name}>
@@ -130,6 +133,24 @@ export function MissingHint({
           Não sugeri {outcome.blocked.map((b) => `${b.name} (${b.reason})`).join(", ")}.
         </p>
       ) : null}
-    </div>
+    </>
+  );
+  if (outcome.kind === "swap" || urgent)
+    return (
+      <div className={box}>
+        <p className="mb-2 font-semibold">
+          {outcome.kind === "swap" ? "Troque por algo que você tem:" : "Troca possível (precisa comprar):"}
+        </p>
+        {choices}
+      </div>
+    );
+  // Comprar a troca é plano B: fica a um toque, sem alongar a lista.
+  return (
+    <details className={cn("group", className)}>
+      <summary className="inline-flex min-h-9 cursor-pointer items-center gap-1 font-bold text-muted underline underline-offset-4">
+        Ver troca possível
+      </summary>
+      <div className="mt-1 rounded-xl border-2 border-dashed border-line/50 p-3">{choices}</div>
+    </details>
   );
 }

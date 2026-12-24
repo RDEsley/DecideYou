@@ -1,6 +1,5 @@
-import { ArrowLeft, Eye, FlaskConical } from "lucide-react";
+import { Eye, FlaskConical } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { RecipeBody } from "@/components/recipe/recipe-body";
@@ -16,10 +15,15 @@ import {
 import { getCurrentUser } from "@/lib/auth/session";
 import { getRecipe } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
+import { ALLERGEN_NAME } from "@/lib/engine/faltas";
 import { Pwa } from "@/components/pwa/pwa";
 import { isFavorite } from "@/lib/kitchen/history";
 import { swapPlanFor } from "@/lib/kitchen/swaps";
 import { getDensity } from "@/lib/preferences/repo";
+import { recipeJsonLd } from "@/lib/catalog/json-ld";
+import { servings } from "@/lib/validators/planning";
+import { BackLink } from "@/components/ui/page-header";
+import { BRAND } from "@/lib/brand";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -28,25 +32,40 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
   const { slug } = await params;
   const recipe = SLUG.test(slug) ? await getRecipe(slug) : null;
   if (!recipe || recipe.status !== "published") return { title: "Receita" };
-  return { title: recipe.title, description: recipe.whyGood ?? recipe.subtitle ?? undefined };
+  const description = recipe.whyGood ?? recipe.subtitle ?? undefined;
+  const image = recipe.imageUrl ?? "/brand/og-image.png";
+  return {
+    title: recipe.title,
+    description,
+    alternates: { canonical: `/receita/${slug}` },
+    // O link compartilhado mostra o prato, não a marca. openGraph da página substitui o do layout inteiro.
+    openGraph: {
+      type: "article",
+      locale: "pt_BR",
+      siteName: BRAND.name,
+      title: recipe.title,
+      description,
+      url: `/receita/${slug}`,
+      images: [{ url: image, alt: recipe.imageAlt ?? recipe.title }],
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
-export default function RecipePage({ params }: PageProps<"/receita/[slug]">) {
+export default function RecipePage({ params, searchParams }: PageProps<"/receita/[slug]">) {
   return (
     <main className="mx-auto max-w-6xl space-y-4 px-4 pt-4 pb-8">
-      <Link href="/receitas" className="inline-flex min-h-11 items-center gap-2 font-display font-bold hover:underline">
-        <ArrowLeft className="h-4 w-4" aria-hidden /> Receitas
-      </Link>
+      <BackLink href="/receitas" label="Receitas" />
       <Suspense fallback={<Skeleton className="h-[70vh]" />}>
-        <Recipe params={params} />
+        <Recipe params={params} searchParams={searchParams} />
       </Suspense>
     </main>
   );
 }
 
-async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params"] }) {
+async function Recipe({ params, searchParams }: PageProps<"/receita/[slug]">) {
   const user = await getCurrentUser(); // headers() antes do banco
-  const { slug } = await params;
+  const [{ slug }, { porcoes }] = await Promise.all([params, searchParams]);
   if (!SLUG.test(slug)) notFound();
   const recipe = await getRecipe(slug);
   if (!recipe) notFound();
@@ -62,10 +81,19 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
       new Date(),
     ),
   ]);
+  const asked = servings.safeParse(Number(porcoes));
+  const initialServings = asked.success ? asked.data : recipe.baseServings;
   const diets = recipe.dietTagsComputed.filter((d) => DIET_LABEL[d]);
 
   return (
     <article className="space-y-6">
+      {isPreview ? null : (
+        <script
+          type="application/ld+json"
+          // "<" escapado: um texto da receita nunca fecha a tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeJsonLd(recipe)).replace(/</g, "\\u003c") }}
+        />
+      )}
       {isPreview ? (
         <p className="flex items-center gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-display font-bold text-accent-ink">
           <Eye className="h-5 w-5" aria-hidden /> Pré-visualização ({STATUS_LABEL[recipe.status]}): só admins veem esta
@@ -82,7 +110,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
         </p>
       ) : null}
 
-      <header className="cartoon grid overflow-hidden rounded-card bg-surface md:grid-cols-2">
+      <header className="grid overflow-hidden rounded-card bg-surface cartoon md:grid-cols-2">
         <RecipeImage
           src={recipe.imageUrl}
           alt={recipe.imageAlt}
@@ -125,7 +153,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
               {diets.length ? <span className="font-bold">{diets.map((d) => DIET_LABEL[d]).join(" · ")}</span> : null}
               {recipe.allergensComputed.length ? (
                 <span className="block text-muted">
-                  Contém: {recipe.allergensComputed.map((a) => ALLERGEN_TEXT[a] ?? a).join(", ")}.
+                  Contém: {recipe.allergensComputed.map((a) => ALLERGEN_NAME[a] ?? a).join(", ")}.
                 </span>
               ) : null}
             </p>
@@ -135,6 +163,8 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
 
       <Pwa userId={user?.id ?? null} savePaths={[`/receita/${slug}`, `/cozinhar/${slug}`]} />
       <RecipeBody
+        key={initialServings}
+        initialServings={initialServings}
         recipeId={recipe.id}
         title={recipe.title}
         slug={slug}
@@ -160,18 +190,6 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
     </article>
   );
 }
-
-const ALLERGEN_TEXT: Record<string, string> = {
-  milk: "leite",
-  egg: "ovo",
-  wheat_gluten: "trigo/glúten",
-  peanut: "amendoim",
-  tree_nuts: "castanhas",
-  soy: "soja",
-  fish: "peixe",
-  shellfish: "crustáceos",
-  sesame: "gergelim",
-};
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (

@@ -90,14 +90,14 @@ export function CookFinish({
           </ButtonLink>
         </div>
       ) : !userId ? (
-        <div className="cartoon space-y-4 rounded-card bg-surface p-5 text-center">
+        <div className="space-y-4 rounded-card bg-surface p-5 text-center cartoon">
           <p className="text-lg">Crie uma conta para guardar seu histórico e receber sugestões do seu gosto.</p>
           <ButtonLink href="/cadastrar" block size="lg" onClick={onDone}>
             Criar conta
           </ButtonLink>
         </div>
       ) : (
-        <div className="cartoon space-y-6 rounded-card bg-surface p-5">
+        <div className="space-y-6 rounded-card bg-surface p-5 cartoon">
           <fieldset>
             <legend className="font-display text-xl font-extrabold">Como ficou?</legend>
             <div className="mt-2 flex gap-1">

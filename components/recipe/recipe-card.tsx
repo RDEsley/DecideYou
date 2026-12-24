@@ -23,7 +23,7 @@ export function RecipeCard({
   const diet = recipe.dietTags.filter((t) => t === "vegetarian" || t === "vegan").at(-1);
   const notes = [diet && DIET_LABEL[diet], !recipe.tested && "Não testada"].filter(Boolean).join(" · ");
   return (
-    <article className="cartoon relative grid h-full grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-card bg-surface sm:flex sm:flex-col">
+    <article className="relative grid h-full grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-card bg-surface cartoon has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-brand sm:flex sm:flex-col">
       <div className="relative border-r-2 border-line sm:border-r-0 sm:border-b-2">
         <RecipeImage
           src={recipe.imageUrl}
@@ -60,7 +60,10 @@ export function RecipeCard({
   );
 }
 
-function PantryBadge({ label, tone }: { label: string; tone: "ok" | "swap" | "missing" }) {
+export const BADGE_TONE = { all: "ok", swaps: "swap", missing: "missing" } as const;
+
+/** O que a despensa diz do prato: tudo em casa, com troca ou faltando. */
+export function PantryBadge({ label, tone }: { label: string; tone: "ok" | "swap" | "missing" }) {
   const Icon = tone === "ok" ? CheckCircle2 : tone === "swap" ? Repeat2 : ShoppingBasket;
   return (
     <p className="flex items-center gap-1.5 text-sm font-bold">

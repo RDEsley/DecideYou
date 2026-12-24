@@ -1,13 +1,19 @@
-import { Search } from "lucide-react";
+import { Check, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Form from "next/form";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { chipClasses } from "@/components/ui/chip";
+import { control } from "@/components/ui/control";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
+import { cn } from "@/lib/utils";
 import { TabsNav } from "@/components/ui/tabs-nav";
 import { RecipeCard } from "@/components/recipe/recipe-card";
-import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
+import { DIET_LABEL, MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { listPublishedRecipes, type ListedRecipe } from "@/lib/catalog/queries";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -36,12 +42,10 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 export default function RecipesPage({ searchParams }: PageProps<"/receitas">) {
   return (
     <main className="mx-auto max-w-6xl space-y-5 px-4 pt-6 pb-10">
-      <header className="max-w-3xl space-y-1">
-        <h1 className="font-display text-3xl font-extrabold">Receitas</h1>
-        <p className="text-lg text-muted">
-          Cada uma escrita do zero, com técnica explicada, temperos com o porquê e porções que se ajustam.
-        </p>
-      </header>
+      <PageHeader
+        title="Receitas"
+        text="Cada uma escrita do zero, com técnica explicada, temperos com o porquê e porções que se ajustam."
+      />
       <Suspense fallback={<Skeleton className="h-dvh" />}>
         <RecipeGrid searchParams={searchParams} />
       </Suspense>
@@ -54,26 +58,31 @@ async function RecipeGrid({ searchParams }: Pick<PageProps<"/receitas">, "search
   const recipes = await listPublishedRecipes();
   if (!recipes.length)
     return (
-      <div className="cartoon flex flex-col items-center gap-3 rounded-card bg-surface p-10 text-center">
-        <LogoMark className="h-20 w-20" animated />
-        <p className="font-display text-2xl font-extrabold">O Dedê está revisando as receitas</p>
-        <p className="max-w-md text-muted">As receitas passam por revisão antes de aparecer aqui. Volte em breve!</p>
-      </div>
+      <EmptyState
+        title="O Dedê está revisando as receitas"
+        text="As receitas passam por revisão antes de aparecer aqui. Volte em breve!"
+        icon={<LogoMark className="h-20 w-20" animated />}
+      />
     );
-  const { refeicao, ver, busca } = await searchParams;
+  const { refeicao, dieta, ver, busca } = await searchParams;
   const query = typeof busca === "string" ? busca.trim().slice(0, 60) : "";
   const words = fold(query).split(/\s+/).filter(Boolean);
-  const key = typeof refeicao === "string" && refeicao in FILTERS ? refeicao : null;
+  // hasOwn, e não "in": ?refeicao=constructor acharia o protótipo do objeto e derrubaria a página.
+  const known = (map: object, v: unknown) => (typeof v === "string" && Object.hasOwn(map, v) ? v : null);
+  const key = known(FILTERS, refeicao);
+  const diet = known(DIET_LABEL, dieta);
   const found = recipes.filter((r) => {
     if (key && !FILTERS[key]!.test(r)) return false;
+    if (diet && !r.dietTags.includes(diet)) return false;
     const text = fold(`${r.isPasta ? "massa macarrão " : ""}${r.title} ${r.subtitle ?? ""} ${r.ingredientNames}`);
     return words.every((w) => text.includes(w));
   });
   const limit = Math.max(PAGE, Number(ver) || 0);
   const shown = found.slice(0, limit);
-  const href = (f: string | null, n?: number) => {
+  const href = (f: string | null, d: string | null, n?: number) => {
     const q = new URLSearchParams();
     if (f) q.set("refeicao", f);
+    if (d) q.set("dieta", d);
     if (query) q.set("busca", query);
     if (n) q.set("ver", String(n));
     return q.size ? `/receitas?${q}` : "/receitas";
@@ -82,6 +91,7 @@ async function RecipeGrid({ searchParams }: Pick<PageProps<"/receitas">, "search
     <div className="space-y-5">
       <Form action="/receitas" role="search" className="flex gap-2">
         {key ? <input type="hidden" name="refeicao" value={key} /> : null}
+        {diet ? <input type="hidden" name="dieta" value={diet} /> : null}
         <input
           key={query}
           type="search"
@@ -90,7 +100,7 @@ async function RecipeGrid({ searchParams }: Pick<PageProps<"/receitas">, "search
           maxLength={60}
           aria-label="Buscar receita ou ingrediente"
           placeholder="Prato ou ingrediente"
-          className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface px-4"
+          className={cn(control, "flex-1")}
         />
         <Button type="submit" variant="outline" aria-label="Buscar">
           <Search className="h-5 w-5" aria-hidden />
@@ -100,13 +110,32 @@ async function RecipeGrid({ searchParams }: Pick<PageProps<"/receitas">, "search
         label="Filtrar receitas"
         cols={4}
         tabs={[
-          { href: href(null), label: "Todas", on: !key },
-          ...Object.entries(FILTERS).map(([code, f]) => ({ href: href(code), label: f.label, on: code === key })),
+          { href: href(null, diet), label: "Todas", on: !key },
+          ...Object.entries(FILTERS).map(([code, f]) => ({ href: href(code, diet), label: f.label, on: code === key })),
         ]}
       />
+      <nav aria-label="Filtrar por dieta">
+        <ul className="grid grid-cols-2 gap-2 sm:flex">
+          {Object.entries(DIET_LABEL).map(([code, label]) => (
+            <li key={code}>
+              <Link
+                href={href(key, code === diet ? null : code)}
+                scroll={false}
+                aria-current={code === diet ? "true" : undefined}
+                className={chipClasses(code === diet, "w-full px-3 text-sm")}
+              >
+                {code === diet ? <Check className="h-4 w-4" aria-hidden /> : null}
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <h2 className="text-sm font-bold text-muted">
-        {found.length} {found.length === 1 ? "receita" : "receitas"}
-        {query ? ` com “${query}”` : ""}
+        <span role="status">
+          {found.length} {found.length === 1 ? "receita" : "receitas"}
+          {query ? ` com “${query}”` : ""}
+        </span>
       </h2>
       <ul className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
         {shown.map((r, i) => (
@@ -116,13 +145,15 @@ async function RecipeGrid({ searchParams }: Pick<PageProps<"/receitas">, "search
         ))}
       </ul>
       {!found.length ? (
-        <p className="cartoon rounded-card bg-surface p-6 text-center text-lg text-muted">
-          Nada encontrado. Tente outro nome ou um ingrediente, como “frango”.
-        </p>
+        <EmptyState title="Nada encontrado" text="Tente outro nome ou um ingrediente, como “frango”.">
+          <ButtonLink href="/receitas" variant="outline">
+            Limpar busca e filtros
+          </ButtonLink>
+        </EmptyState>
       ) : null}
       {found.length > limit ? (
         <div className="text-center">
-          <ButtonLink href={href(key, limit + PAGE)} variant="outline" scroll={false}>
+          <ButtonLink href={href(key, diet, limit + PAGE)} variant="outline" scroll={false}>
             Ver mais receitas
           </ButtonLink>
         </div>

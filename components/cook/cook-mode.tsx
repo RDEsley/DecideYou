@@ -213,7 +213,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             ) : null}
 
             {stepItems.length ? (
-              <section aria-label="Ingredientes deste passo" className="cartoon rounded-card bg-surface p-4">
+              <section aria-label="Ingredientes deste passo" className="rounded-card bg-surface p-4 cartoon">
                 <h2 className="mb-2 font-display text-lg font-extrabold">Neste passo</h2>
                 <ul className="divide-y-2 divide-ink/10">
                   {stepItems.map((item) => {
@@ -247,6 +247,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                           <MissingHint
                             outcome={outcome}
                             swap={swap}
+                            urgent={Boolean(swapPlan.conflicts[item.id])}
                             onAccept={(s) => setSwap(item.id, s)}
                             className="mt-2 text-base"
                           />

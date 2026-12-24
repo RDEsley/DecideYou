@@ -5,9 +5,12 @@ import { AnimatePresence, motion, MotionConfig, useMotionValue, useTransform, ty
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { favoriteAction, swipeAction } from "@/app/(app)/decidir/actions";
+import { BADGE_TONE, PantryBadge } from "@/components/recipe/recipe-card";
 import { Badge, Difficulty, Duration, RecipeImage, TIER_LABEL } from "@/components/recipe/recipe-meta";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { IconButton } from "@/components/ui/icon-button";
 import { REASONS, reorderDeck, type DeckCard, type ReasonCode } from "@/lib/engine/gosto";
 
 export type SwipeCard = DeckCard & {
@@ -94,7 +97,7 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
         {failed ? <Alert tone="error">Não consegui salvar sua última escolha. Confira a internet.</Alert> : null}
 
         {asking ? (
-          <section className="cartoon space-y-3 rounded-card bg-surface p-6 text-center" aria-labelledby="motivo">
+          <section className="space-y-3 rounded-card bg-surface p-6 text-center cartoon" aria-labelledby="motivo">
             <h2 id="motivo" className="font-display text-2xl font-extrabold">
               Nada agradou? Por quê?
             </h2>
@@ -114,7 +117,7 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
               {deck[1] ? (
                 <div
                   aria-hidden
-                  className="cartoon col-start-1 row-start-1 translate-y-2 scale-95 rounded-card bg-surface-2"
+                  className="col-start-1 row-start-1 translate-y-2 scale-95 rounded-card bg-surface-2 cartoon"
                 />
               ) : null}
               <AnimatePresence custom={exit} mode="popLayout" initial={false}>
@@ -130,15 +133,15 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
               <Button variant="outline" className="px-2 max-sm:gap-1 max-sm:text-sm" onClick={() => refuse(top)}>
                 <X className="h-5 w-5 shrink-0" aria-hidden /> Hoje não
               </Button>
-              <button
-                type="button"
+              <IconButton
+                label="Favoritar"
+                outline
                 aria-pressed={favorites.has(top.id)}
-                aria-label="Favoritar"
                 onClick={() => favorite(top)}
-                className="grid h-12 w-12 place-items-center rounded-full border-2 border-line bg-surface hover:bg-surface-2"
+                className="h-12 w-12"
               >
                 <Heart className={favorites.has(top.id) ? "h-6 w-6 fill-brand text-brand" : "h-6 w-6"} aria-hidden />
-              </button>
+              </IconButton>
               <Button className="px-2 max-sm:gap-1 max-sm:text-sm" onClick={() => accept(top)}>
                 <Check className="h-5 w-5 shrink-0" aria-hidden /> Quero esse
               </Button>
@@ -149,13 +152,9 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
             </p>
           </>
         ) : (
-          <section className="cartoon space-y-3 rounded-card bg-surface p-8 text-center">
-            <h2 className="font-display text-2xl font-extrabold">Acabaram as cartas</h2>
-            <p className="text-muted">Tente outra refeição ou deixe a sorte escolher em Hoje.</p>
-            <ButtonLink href="/hoje" block>
-              Voltar para Hoje
-            </ButtonLink>
-          </section>
+          <EmptyState as="h2" title="Acabaram as cartas" text="Tente outra refeição ou deixe a sorte escolher em Hoje.">
+            <ButtonLink href="/hoje">Voltar para Hoje</ButtonLink>
+          </EmptyState>
         )}
       </div>
     </MotionConfig>
@@ -205,7 +204,7 @@ function Card({
       dragSnapToOrigin
       dragElastic={0.8}
       onDragEnd={end}
-      className="cartoon relative z-10 col-start-1 row-start-1 cursor-grab touch-none overflow-hidden rounded-card bg-surface select-none active:cursor-grabbing"
+      className="relative z-10 col-start-1 row-start-1 cursor-grab touch-none overflow-hidden rounded-card bg-surface cartoon select-none active:cursor-grabbing"
     >
       <div className="pointer-events-none">
         <RecipeImage
@@ -216,10 +215,14 @@ function Card({
           className="aspect-[4/3] border-b-2 border-line"
           sizes="(min-width: 640px) 24rem, 100vw"
         />
-        <motion.span style={{ opacity: yes }} aria-hidden className={`${stamp} left-4 -rotate-6 bg-accent`}>
+        <motion.span
+          style={{ opacity: yes }}
+          aria-hidden
+          className={`${stamp} left-4 -rotate-6 bg-accent text-accent-ink`}
+        >
           Quero!
         </motion.span>
-        <motion.span style={{ opacity: no }} aria-hidden className={`${stamp} right-4 rotate-6 bg-surface-2`}>
+        <motion.span style={{ opacity: no }} aria-hidden className={`${stamp} right-4 rotate-6 bg-surface-2 text-ink`}>
           Hoje não
         </motion.span>
       </div>
@@ -231,7 +234,7 @@ function Card({
         </div>
         <h2 className="font-display text-2xl leading-tight font-extrabold">{card.title}</h2>
         {card.subtitle ? <p className="text-muted">{card.subtitle}</p> : null}
-        <p className="font-bold">{card.label}</p>
+        <PantryBadge label={card.label} tone={BADGE_TONE[card.badge.kind]} />
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
           <Duration minutes={card.totalMinutes} />
           <Difficulty level={card.difficulty} />
@@ -241,5 +244,4 @@ function Card({
   );
 }
 
-const stamp =
-  "absolute top-4 rounded-xl border-2 border-line px-3 py-1 font-display text-xl font-extrabold text-accent-ink";
+const stamp = "absolute top-4 rounded-xl border-2 border-line px-3 py-1 font-display text-xl font-extrabold";

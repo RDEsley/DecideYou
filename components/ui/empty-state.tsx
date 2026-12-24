@@ -16,7 +16,7 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="cartoon flex flex-col items-center gap-3 rounded-card bg-surface p-6 text-center sm:p-8">
+    <div className="flex flex-col items-center gap-3 rounded-card bg-surface p-6 text-center cartoon sm:p-8">
       {icon}
       <div className="space-y-1">
         <Title className="font-display text-xl font-extrabold text-balance">{title}</Title>

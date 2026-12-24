@@ -35,6 +35,8 @@ export type RecipeBodyProps = {
   slug: string;
   favorite: boolean;
   baseServings: number;
+  /** Porções já ajustadas no link (vem do plano e do histórico). */
+  initialServings: number;
   groups: { title: string; items: RecipeIngredientView[] }[];
   utensils: string[];
   seasonings: { label: string; why: string; upgrade: boolean }[];
@@ -92,7 +94,7 @@ function formatTimer(seconds: number) {
 }
 
 export function RecipeBody(p: RecipeBodyProps) {
-  const [servings, setServings] = useState(p.baseServings);
+  const [servings, setServings] = useState(p.initialServings);
   const [chosen, setChosen] = useState<Density | null>(null);
   const stored = useSyncExternalStore(subscribeStorage, readStoredDensity, () => null);
   // Escolha na tela > perfil (logado) > aparelho (visitante) > iniciante.
@@ -162,7 +164,7 @@ export function RecipeBody(p: RecipeBodyProps) {
       ) : null}
 
       {/* Controles */}
-      <div className="cartoon flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4 cartoon">
         <div className="flex items-center gap-3">
           <span id={servingsId} className="font-display font-bold">
             Porções
@@ -314,7 +316,12 @@ export function RecipeBody(p: RecipeBodyProps) {
                           </span>
                         </label>
                         {!have && outcome ? (
-                          <MissingHint outcome={outcome} swap={swap ?? null} onAccept={(s) => accept(item.id, s)} />
+                          <MissingHint
+                            outcome={outcome}
+                            swap={swap ?? null}
+                            urgent={Boolean(conflict)}
+                            onAccept={(s) => accept(item.id, s)}
+                          />
                         ) : null}
                       </li>
                     );
@@ -461,7 +468,7 @@ export function RecipeBody(p: RecipeBodyProps) {
             ) : null}
           </Section>
 
-          <details className="cartoon group rounded-card bg-surface">
+          <details className="group rounded-card bg-surface cartoon">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 p-5 font-display text-xl font-extrabold">
               Nutrição por porção
               <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden />
@@ -525,7 +532,7 @@ function StepperButton({
 
 function Section({ title, Icon, children }: { title: string; Icon?: typeof Utensils; children: React.ReactNode }) {
   return (
-    <section className="cartoon rounded-card bg-surface p-5">
+    <section className="rounded-card bg-surface p-5 cartoon">
       <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-extrabold">
         {Icon ? <Icon className="h-5 w-5 text-brand" aria-hidden /> : null}
         {title}
