@@ -1,16 +1,30 @@
 "use client";
 
 import { createAuthClient } from "better-auth/react";
+import { OFFLINE } from "@/lib/attempt";
 
 export const authClient = createAuthClient();
 
+type AuthError = { code?: string; message?: string; status?: number };
+
+/** O cliente do Better Auth lança erro quando não há rede; aqui isso vira uma resposta com erro. */
+export async function authCall<T extends { error: AuthError | null }>(
+  call: () => Promise<T>,
+): Promise<T | { data: null; error: AuthError }> {
+  try {
+    return await call();
+  } catch {
+    return { data: null, error: { code: "OFFLINE" } };
+  }
+}
+
 /** Traduz códigos de erro do Better Auth para mensagens amigáveis em pt-BR. */
-export function authErrorMessage(
-  error: { code?: string; message?: string; status?: number } | null | undefined,
-): string {
+export function authErrorMessage(error: AuthError | null | undefined): string {
   if (!error) return "Algo deu errado. Tente de novo em instantes.";
   if (error.status === 429) return "Muitas tentativas seguidas. Respira, espera uns segundos e tenta de novo.";
   switch (error.code) {
+    case "OFFLINE":
+      return OFFLINE;
     case "INVALID_EMAIL_OR_PASSWORD":
       return "E-mail ou senha não conferem.";
     case "INVALID_PASSWORD":

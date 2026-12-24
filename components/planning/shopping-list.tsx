@@ -11,14 +11,18 @@ import {
   storeBoughtAction,
 } from "@/app/(app)/compras/actions";
 import { savePages } from "@/components/pwa/pwa";
+import { attempt, OFFLINE } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/ui/confirm-button";
+import { control } from "@/components/ui/control";
+import { EmptyState } from "@/components/ui/empty-state";
+import { IconButton } from "@/components/ui/icon-button";
 import { shareText, type ShoppingLine, type ShoppingSection } from "@/lib/engine/compras";
 import { flushChecks, queueChecks, readChecks } from "@/lib/planning/check-queue";
 import { cn } from "@/lib/utils";
 
 type Message = { tone: "error" | "success" | "info"; text: string };
-const OFFLINE: Message = { tone: "error", text: "Não consegui salvar. Confira a internet e tente de novo." };
 const noop = () => () => {};
 
 export function ShoppingList({
@@ -76,15 +80,11 @@ export function ShoppingList({
   function run(action: () => Promise<{ ok: boolean; error?: string; count?: number }>, done?: (n: number) => Message) {
     setMessage(null);
     start(async () => {
-      try {
-        const r = await action();
-        if (!r.ok) setMessage({ tone: "error", text: r.error ?? OFFLINE.text });
-        else {
-          if (done) setMessage(done(r.count ?? 0));
-          void savePages(["/compras"]);
-        }
-      } catch {
-        setMessage(OFFLINE);
+      const r: { ok: boolean; error?: string; count?: number } = await attempt(action);
+      if (!r.ok) setMessage({ tone: "error", text: r.error ?? OFFLINE });
+      else {
+        if (done) setMessage(done(r.count ?? 0));
+        void savePages(["/compras"]);
       }
     });
   }
@@ -131,7 +131,7 @@ export function ShoppingList({
           value={text}
           maxLength={80}
           onChange={(e) => setText(e.target.value)}
-          className="min-h-12 min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface px-4"
+          className={cn(control, "flex-1")}
         />
         <Button type="submit" disabled={busy} aria-label="Adicionar">
           <Plus className="h-5 w-5" aria-hidden />
@@ -218,13 +218,13 @@ export function ShoppingList({
                           ) : null}
                         </span>
                       </label>
-                      <IconButton
+                      <ConfirmButton
                         label={`Tirar ${line.name} da lista`}
+                        ask="Tirar?"
                         disabled={busy}
-                        onClick={() => run(() => removeItemsAction(line.ids))}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden />
-                      </IconButton>
+                        icon={<Trash2 className="h-4 w-4" aria-hidden />}
+                        onConfirm={() => run(() => removeItemsAction(line.ids))}
+                      />
                     </div>
                     {organizing ? (
                       <MoveForm
@@ -250,7 +250,7 @@ export function ShoppingList({
               disabled={busy}
               onClick={() =>
                 run(
-                  async () => ((await flushChecks(userId)) ? storeBoughtAction() : { ok: false, error: OFFLINE.text }),
+                  async () => ((await flushChecks(userId)) ? storeBoughtAction() : { ok: false, error: OFFLINE }),
                   (n) => ({
                     tone: "success",
                     text: n ? `Guardei ${n} ${n > 1 ? "itens" : "item"} na despensa.` : "Comprados fora da lista.",
@@ -263,14 +263,15 @@ export function ShoppingList({
           ) : null}
         </>
       ) : (
-        <div className="cartoon space-y-4 rounded-card bg-surface p-8 text-center">
-          <Check className="mx-auto h-10 w-10 text-success" aria-hidden />
-          <p className="font-display text-xl font-extrabold">Nada para comprar</p>
-          <p className="text-muted">Monte a semana e eu junto tudo que falta, ou adicione pela página da receita.</p>
+        <EmptyState
+          title="Nada para comprar"
+          text="Monte a semana e eu junto tudo que falta, ou adicione pela página da receita."
+          icon={<Check className="h-10 w-10 text-success" aria-hidden />}
+        >
           <ButtonLink href="/plano" variant="outline">
             Planejar a semana
           </ButtonLink>
-        </div>
+        </EmptyState>
       )}
     </div>
   );
@@ -290,7 +291,6 @@ function MoveForm({
   onMove: (section: string) => void;
 }) {
   const [creating, setCreating] = useState(false);
-  const cls = "min-h-11 w-full rounded-xl border-2 border-line bg-bg px-3 text-sm";
   if (creating)
     return (
       <form
@@ -301,7 +301,7 @@ function MoveForm({
           if (name) onMove(name);
         }}
       >
-        <input name="name" aria-label={`Nova seção para ${line.name}`} maxLength={40} required className={cls} />
+        <input name="name" aria-label={`Nova seção para ${line.name}`} maxLength={40} required className={control} />
         <Button type="submit" size="sm">
           Mover
         </Button>
@@ -312,23 +312,12 @@ function MoveForm({
       aria-label={`Seção de ${line.name}`}
       value={current}
       onChange={(e) => (e.target.value === NEW ? setCreating(true) : onMove(e.target.value))}
-      className={cn(cls, "mb-2")}
+      className={cn(control, "mb-2")}
     >
       {options.map((o) => (
         <option key={o}>{o}</option>
       ))}
       <option value={NEW}>Nova seção…</option>
     </select>
-  );
-}
-
-function IconButton({ label, ...props }: React.ComponentProps<"button"> & { label: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-surface-2 disabled:opacity-40"
-      {...props}
-    />
   );
 }

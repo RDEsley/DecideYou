@@ -20,6 +20,7 @@ import { Pwa } from "@/components/pwa/pwa";
 import { isFavorite } from "@/lib/kitchen/history";
 import { swapPlanFor } from "@/lib/kitchen/swaps";
 import { getDensity } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const SLUG = /^[a-z0-9-]{1,80}$/;
 
@@ -36,7 +37,7 @@ export default function RecipePage({ params }: PageProps<"/receita/[slug]">) {
       <Link href="/receitas" className="inline-flex min-h-11 items-center gap-2 font-display font-bold hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden /> Receitas
       </Link>
-      <Suspense fallback={<div className="h-[70vh] animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton className="h-[70vh]" />}>
         <Recipe params={params} />
       </Suspense>
     </main>

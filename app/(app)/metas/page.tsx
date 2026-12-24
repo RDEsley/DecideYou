@@ -11,6 +11,7 @@ import { sumDay } from "@/lib/engine/metas";
 import { getDiary } from "@/lib/planning/diary";
 import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Diário de metas" };
 
@@ -18,7 +19,7 @@ export default function GoalsPage({ searchParams }: PageProps<"/metas">) {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <h1 className="font-display text-3xl font-extrabold">Diário de metas</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <Diary searchParams={searchParams} />
       </Suspense>
     </div>

@@ -4,8 +4,13 @@ import { CheckCircle2, Dices, Plus, ShoppingCart, Soup, Trash2, Wand2, X } from 
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import { fillWeekAction, planAction, shopWeekAction, type PlanCommand } from "@/app/(app)/plano/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button, buttonClasses, ButtonLink } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/ui/confirm-button";
+import { control } from "@/components/ui/control";
+import { Labeled } from "@/components/ui/field";
+import { IconButton } from "@/components/ui/icon-button";
 import { shortDay } from "@/lib/engine/datas";
 import { MAX_SERVINGS, MIN_SERVINGS } from "@/lib/engine/porcoes";
 import type { PlanEntry, RecipeOption } from "@/lib/planning/plan";
@@ -14,7 +19,6 @@ import { cn } from "@/lib/utils";
 
 type Cell = { date: string; meal: MealCode };
 type Message = { tone: "error" | "success" | "info"; text: string; link?: { href: string; label: string } };
-const field = "min-h-12 w-full rounded-2xl border-2 border-line bg-bg px-3";
 
 export function WeekPlan({
   start,
@@ -44,18 +48,14 @@ export function WeekPlan({
   function run(action: () => Promise<Message | null>) {
     setMessage(null);
     startTransition(async () => {
-      try {
-        setMessage(await action());
-      } catch {
-        setMessage({ tone: "error", text: "Não consegui salvar. Confira a internet e tente de novo." });
-      }
+      setMessage(await action());
     });
   }
 
   const send = (command: PlanCommand) => {
     dialog.current?.close();
     run(async () => {
-      const r = await planAction(command);
+      const r = await attempt(() => planAction(command));
       return r.ok ? null : { tone: "error", text: r.error };
     });
   };
@@ -73,7 +73,7 @@ export function WeekPlan({
           disabled={busy || days[6]! < today}
           onClick={() =>
             run(async () => {
-              const r = await fillWeekAction(start);
+              const r = await attempt(() => fillWeekAction(start));
               if (!r.ok) return { tone: "error", text: r.error };
               return r.count
                 ? { tone: "success", text: `${r.count} ${r.count > 1 ? "pratos escolhidos" : "prato escolhido"}.` }
@@ -92,7 +92,7 @@ export function WeekPlan({
           disabled={busy || !planned.length}
           onClick={() =>
             run(async () => {
-              const r = await shopWeekAction(start);
+              const r = await attempt(() => shopWeekAction(start));
               if (!r.ok) return { tone: "error", text: r.error };
               return {
                 tone: "success",
@@ -264,18 +264,16 @@ function CellEditor({
         <h2 id="celula" className="font-display text-xl font-extrabold">
           {mealLabel} · {shortDay(cell.date)}
         </h2>
-        <button
-          type="button"
-          aria-label="Fechar"
-          onClick={close}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-surface-2"
-        >
+        <IconButton label="Fechar" onClick={close}>
           <X className="h-5 w-5" aria-hidden />
-        </button>
+        </IconButton>
       </div>
 
       {entry ? (
-        <Link href={`/receita/${entry.slug}`} className={buttonClasses({ block: true })}>
+        <Link
+          href={`/receita/${entry.slug}${entry.leftoverOf ? "" : `?porcoes=${entry.servings}`}`}
+          className={buttonClasses({ block: true })}
+        >
           Abrir {entry.leftoverOf ? "receita" : "e cozinhar"}
         </Link>
       ) : (
@@ -288,9 +286,8 @@ function CellEditor({
         <p className="text-muted">É a sobra de outro prato: já sai pronta das porções extras dele.</p>
       ) : options.length || entry ? (
         <>
-          <label className="block space-y-1">
-            <span className="font-bold">Prato</span>
-            <select value={recipeId} onChange={(e) => setRecipeId(e.target.value)} className={field}>
+          <Labeled label="Prato">
+            <select value={recipeId} onChange={(e) => setRecipeId(e.target.value)} className={control}>
               {entry && !options.some((o) => o.id === entry.recipeId) ? (
                 <option value={entry.recipeId}>{entry.title}</option>
               ) : null}
@@ -300,15 +297,14 @@ function CellEditor({
                 </option>
               ))}
             </select>
-          </label>
-          <label className="block space-y-1">
-            <span className="font-bold">Porções</span>
-            <select value={servings} onChange={(e) => setServings(Number(e.target.value))} className={field}>
+          </Labeled>
+          <Labeled label="Porções">
+            <select value={servings} onChange={(e) => setServings(Number(e.target.value))} className={control}>
               {Array.from({ length: MAX_SERVINGS - MIN_SERVINGS + 1 }, (_, i) => (
                 <option key={i}>{i + MIN_SERVINGS}</option>
               ))}
             </select>
-          </label>
+          </Labeled>
           {entry ? (
             <Button
               variant="outline"
@@ -339,7 +335,7 @@ function CellEditor({
         <>
           <fieldset className="grid grid-cols-2 gap-2 border-t-2 border-line/10 pt-3">
             <legend className="sr-only">Mover para</legend>
-            <select aria-label="Dia" value={date} onChange={(e) => setDate(e.target.value)} className={field}>
+            <select aria-label="Dia" value={date} onChange={(e) => setDate(e.target.value)} className={control}>
               {days.map((d) => (
                 <option key={d} value={d}>
                   {shortDay(d)}
@@ -350,7 +346,7 @@ function CellEditor({
               aria-label="Refeição"
               value={meal}
               onChange={(e) => setMeal(e.target.value as MealCode)}
-              className={field}
+              className={control}
             >
               {meals.map((m) => (
                 <option key={m.code} value={m.code}>
@@ -384,9 +380,14 @@ function CellEditor({
                 {entry.status === "skipped" ? "Vou fazer, sim" : "Não vou fazer"}
               </Button>
             ) : null}
-            <Button variant="ghost" size="sm" onClick={() => send({ type: "remove", id: entry.id })}>
-              <Trash2 className="h-4 w-4" aria-hidden /> Tirar do plano
-            </Button>
+            <ConfirmButton
+              label={`Tirar ${entry.title} do plano`}
+              ask="Tirar mesmo?"
+              icon={<Trash2 className="h-4 w-4" aria-hidden />}
+              onConfirm={() => send({ type: "remove", id: entry.id })}
+            >
+              Tirar do plano
+            </ConfirmButton>
           </div>
         </>
       ) : (

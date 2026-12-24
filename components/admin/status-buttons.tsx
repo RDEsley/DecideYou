@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { changeRecipeStatus } from "@/app/(app)/admin/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
@@ -42,8 +43,8 @@ export function StatusButtons({ slug, status, tested }: { slug: string; status: 
               onClick={() =>
                 startTransition(async () => {
                   setError(null);
-                  const r = await changeRecipeStatus({ slug, to: a.to });
-                  if (!r.ok) setError({ text: r.error, blockers: r.blockers });
+                  const r = await attempt(() => changeRecipeStatus({ slug, to: a.to }));
+                  if (!r.ok) setError({ text: r.error, blockers: "blockers" in r ? r.blockers : undefined });
                 })
               }
             >

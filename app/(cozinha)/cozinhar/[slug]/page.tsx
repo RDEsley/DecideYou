@@ -11,6 +11,7 @@ import { TIMEZONE } from "@/lib/engine/datas";
 import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { MEALS } from "@/lib/preferences/options";
 import { getDensity, getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Modo cozinha", robots: { index: false } };
 
@@ -19,7 +20,7 @@ const SLUG = /^[a-z0-9-]{1,80}$/;
 export default function CookPage({ params }: PageProps<"/cozinhar/[slug]">) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <Suspense fallback={<div className="flex-1 animate-pulse bg-surface-2" />}>
+      <Suspense fallback={<Skeleton className="flex-1" />}>
         <Cook params={params} />
       </Suspense>
     </div>

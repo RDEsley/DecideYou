@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { savePreferencesAction, setThemeAction } from "@/app/(app)/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -32,9 +33,9 @@ export function ProfileForm({ initial }: { initial: PreferencesInput }) {
       onSubmit={(e) => {
         e.preventDefault();
         startTransition(async () => {
-          const result = await savePreferencesAction({ ...value, theme });
+          const result = await attempt(() => savePreferencesAction({ ...value, theme }));
           if (result.ok) setDirty(false);
-          setErrors(result.ok ? {} : (result.fieldErrors ?? {}));
+          setErrors(result.ok ? {} : ("fieldErrors" in result && result.fieldErrors) || {});
           setStatus(result.ok ? { tone: "success", text: "Tudo salvo!" } : { tone: "error", text: result.error });
         });
       }}

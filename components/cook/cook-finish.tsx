@@ -5,6 +5,8 @@ import { useState } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
+import { control } from "@/components/ui/control";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { sendReport } from "@/lib/kitchen/outbox";
 import type { SwapInfo } from "@/lib/kitchen/swaps";
@@ -179,7 +181,7 @@ export function CookFinish({
               maxLength={500}
               rows={3}
               placeholder="Ex.: pôr menos sal da próxima vez"
-              className="mt-2 w-full rounded-2xl border-2 border-line bg-bg p-3"
+              className={cn(control, "mt-2")}
             />
           </label>
 
@@ -200,21 +202,5 @@ export function CookFinish({
         </div>
       )}
     </div>
-  );
-}
-
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "min-h-11 rounded-full border-2 border-line px-4 font-bold",
-        on ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2",
-      )}
-    >
-      {children}
-    </button>
   );
 }

@@ -7,6 +7,7 @@ import { Badge } from "@/components/recipe/recipe-meta";
 import { requireAdmin } from "@/lib/auth/session";
 import { listAllRecipesForAdmin, loadRecipe } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Curadoria de receitas", robots: { index: false } };
 
@@ -20,7 +21,7 @@ export default function AdminRecipesPage() {
           testada”.
         </p>
       </header>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <RecipeTable />
       </Suspense>
     </div>

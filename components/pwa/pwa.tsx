@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
+import { clearAllSessions } from "@/lib/kitchen/cook-session";
 import { flushOutbox } from "@/lib/kitchen/outbox";
 import { flushChecks } from "@/lib/planning/check-queue";
 
 const OWNER_KEY = "decideyou:owner";
 
-/** Apaga as páginas guardadas neste aparelho (elas têm despensa e alergias da pessoa). */
-export async function forgetSavedPages(): Promise<void> {
+/** Apaga o que este aparelho guardou da pessoa: receitas em andamento e páginas (têm despensa e alergias). */
+export async function forgetDevice(): Promise<void> {
+  clearAllSessions();
   if (!("caches" in window)) return;
   const keys = await caches.keys();
   await Promise.all(keys.filter((k) => k.startsWith("pages-")).map((k) => caches.delete(k)));
@@ -31,7 +33,7 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
     let active = true;
     (async () => {
       if (localStorage.getItem(OWNER_KEY) !== owner) {
-        await forgetSavedPages();
+        await forgetDevice();
         localStorage.setItem(OWNER_KEY, owner);
       }
       // Em desenvolvimento os arquivos mudam a toda hora: cache só atrapalha.

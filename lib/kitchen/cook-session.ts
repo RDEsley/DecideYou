@@ -40,6 +40,11 @@ export function clearSession(slug: string): void {
   localStorage.removeItem(PREFIX + slug);
 }
 
+/** Todas as receitas em andamento, de quem quer que estivesse usando o aparelho. */
+export function clearAllSessions(): void {
+  for (const key of Object.keys(localStorage)) if (key.startsWith(PREFIX)) localStorage.removeItem(key);
+}
+
 /** 65 → "1:05"; 3725 → "1:02:05". */
 export function formatClock(totalSeconds: number): string {
   const s = Math.max(0, Math.ceil(totalSeconds));

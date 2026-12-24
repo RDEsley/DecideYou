@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, gte, lte } from "drizzle-orm";
+import { and, asc, eq, gte, lte, ne } from "drizzle-orm";
 import { db, schema } from "@/lib/db/client";
 import { addDays, weekDays } from "@/lib/engine/datas";
 import { mealTarget } from "@/lib/engine/metas";
@@ -54,13 +54,16 @@ export type RecipeOption = { id: string; title: string; meals: readonly string[]
 const perishableOf = (k: KitchenState) =>
   new Set(k.catalog.filter((i) => PERISHABLE.has(i.marketSection) && !i.isHouseholdBasic).map((i) => i.id));
 
+/** Mais usados primeiro: a dica que rende mais aparece antes. */
 export function reuseNotes(entries: readonly PlanEntry[], k: KitchenState) {
   const recipes = new Map(k.recipes.map((r) => [r.id, r]));
   const cooking = entries.filter((e) => !e.leftoverOf && e.status !== "skipped");
-  return findReuse(cooking, recipes, perishableOf(k)).map((r) => ({
-    name: k.ctx.ingredients.get(r.ingredientId)?.name ?? "",
-    uses: r.uses.map((u) => ({ date: u.date, title: recipes.get(u.recipeId)?.title ?? "" })),
-  }));
+  return findReuse(cooking, recipes, perishableOf(k))
+    .map((r) => ({
+      name: k.ctx.ingredients.get(r.ingredientId)?.name ?? "",
+      uses: r.uses.map((u) => ({ date: u.date, title: recipes.get(u.recipeId)?.title ?? "" })),
+    }))
+    .sort((a, b) => b.uses.length - a.uses.length);
 }
 
 /** Pontuação com a meta dividida pelas refeições do dia (o plano olha dias inteiros, não o que sobrou de hoje). */
@@ -127,20 +130,22 @@ export async function fillWeek(userId: string, start: string, today: string, now
     recipes: new Map(kitchen.recipes.map((r) => [r.id, r])),
     perishable: perishableOf(kitchen),
   });
-  if (added.length)
-    await db()
-      .insert(t)
-      .values(
-        added.map((a) => ({
-          userId,
-          date: a.date,
-          mealType: a.meal,
-          recipeId: a.recipeId,
-          servings: DEFAULT_SERVINGS,
-        })),
-      )
-      .onConflictDoNothing();
-  return added.length;
+  if (!added.length) return 0;
+  // Conta o que entrou de fato: outra aba pode ter ocupado um horário no meio do caminho.
+  const rows = await db()
+    .insert(t)
+    .values(
+      added.map((a) => ({
+        userId,
+        date: a.date,
+        mealType: a.meal,
+        recipeId: a.recipeId,
+        servings: DEFAULT_SERVINGS,
+      })),
+    )
+    .onConflictDoNothing()
+    .returning({ id: t.id });
+  return rows.length;
 }
 
 async function find(userId: string, id: string) {
@@ -158,7 +163,14 @@ export async function updateEntry(
 ): Promise<PlanResult> {
   const rows = await db().transaction(async (tx) => {
     // Trocar o prato desfaz a sobra dele: ela era da receita antiga.
-    if (patch.recipeId) await tx.delete(t).where(and(eq(t.userId, userId), eq(t.leftoverOf, id)));
+    const leftovers = and(eq(t.userId, userId), eq(t.leftoverOf, id));
+    if (patch.recipeId) await tx.delete(t).where(leftovers);
+    // Sem fazer o prato não existe sobra: ela acompanha o "não vou fazer" e a volta atrás.
+    else if (patch.status)
+      await tx
+        .update(t)
+        .set({ status: patch.status })
+        .where(and(leftovers, ne(t.status, "cooked")));
     return tx
       .update(t)
       .set(patch.recipeId ? { ...patch, leftoverOf: null } : patch)

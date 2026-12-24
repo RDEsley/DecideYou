@@ -4,6 +4,7 @@ import { PantryEditor, type PantryEntry } from "@/components/kitchen/pantry-edit
 import { requireUser } from "@/lib/auth/session";
 import { loadEngineCatalog } from "@/lib/catalog/engine-data";
 import { getPantryRows } from "@/lib/kitchen/pantry";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Despensa" };
 
@@ -40,7 +41,7 @@ export default function PantryPage() {
           Marque o que tem em casa. As sugestões usam isso para dizer o que falta e o que dá para trocar.
         </p>
       </header>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <Pantry />
       </Suspense>
     </div>

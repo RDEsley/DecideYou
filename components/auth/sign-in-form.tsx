@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 import { safeNext } from "@/lib/auth/safe-next";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { fieldErrors, signInSchema, type FieldErrors } from "@/lib/validators/auth";
@@ -34,7 +34,7 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     }
     setErrors({});
     setPending(true);
-    const { error } = await authClient.signIn.email({ ...parsed.data, callbackURL: next });
+    const { error } = await authCall(() => authClient.signIn.email({ ...parsed.data, callbackURL: next }));
     if (error) {
       setPending(false);
       setFormError(authErrorMessage(error));

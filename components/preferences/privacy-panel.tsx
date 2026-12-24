@@ -4,10 +4,13 @@ import { Download, ShieldOff, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { revokeHealthConsentAction } from "@/app/(app)/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
+import { forgetDevice } from "@/components/pwa/pwa";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/ui/confirm-button";
 import { Field } from "@/components/ui/field";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 
 export function PrivacyPanel({
   hasHealthConsent,
@@ -40,18 +43,24 @@ export function PrivacyPanel({
         {hasHealthConsent ? (
           <>
             <p>Você autorizou guardar suas alergias. Ao revogar, apagamos essas informações na hora.</p>
-            <Button
+            <ConfirmButton
+              label="Revogar consentimento"
+              ask="Revogar e apagar alergias?"
               variant="outline"
               disabled={pending}
-              onClick={() =>
+              onConfirm={() =>
                 startTransition(async () => {
-                  await revokeHealthConsentAction();
-                  setStatus({ tone: "success", text: "Consentimento revogado e alergias apagadas." });
+                  const r = await attempt(revokeHealthConsentAction);
+                  setStatus(
+                    r.ok
+                      ? { tone: "success", text: "Consentimento revogado e alergias apagadas." }
+                      : { tone: "error", text: r.error },
+                  );
                 })
               }
             >
               Revogar consentimento
-            </Button>
+            </ConfirmButton>
           </>
         ) : (
           <p>Nenhum dado de saúde guardado. Você pode autorizar em Perfil › Alergias, se quiser.</p>
@@ -79,7 +88,9 @@ export function PrivacyPanel({
               disabled={pending}
               onClick={() =>
                 startTransition(async () => {
-                  const { error } = await authClient.deleteUser({ callbackURL: "/?conta=excluida" });
+                  const { error } = await authCall(() =>
+                    authClient.deleteUser({ callbackURL: "/entrar?conta=excluida" }),
+                  );
                   setConfirmDelete(false);
                   setStatus(
                     error
@@ -119,13 +130,14 @@ function DeleteWithPassword({ onCancel }: { onCancel: () => void }) {
       return;
     }
     setPending(true);
-    const { error: failure } = await authClient.deleteUser({ password });
+    const { error: failure } = await authCall(() => authClient.deleteUser({ password }));
     if (failure) {
       setPending(false);
       setError(authErrorMessage(failure));
       return;
     }
-    router.replace("/?conta=excluida");
+    await forgetDevice().catch(() => {});
+    router.replace("/entrar?conta=excluida");
     router.refresh();
   }
 

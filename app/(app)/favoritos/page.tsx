@@ -5,6 +5,7 @@ import { RecipeCard } from "@/components/recipe/recipe-card";
 import { ButtonLink } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth/session";
 import { listFavorites, listHistory } from "@/lib/kitchen/history";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Favoritos e histórico" };
 
@@ -14,7 +15,7 @@ export default function FavoritesPage() {
   return (
     <div className="space-y-8">
       <h1 className="font-display text-3xl font-extrabold">Favoritos e histórico</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <Lists />
       </Suspense>
     </div>

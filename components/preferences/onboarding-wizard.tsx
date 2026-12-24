@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ComponentType } from "react";
 import { savePreferencesAction } from "@/app/(app)/actions";
+import { attempt } from "@/lib/attempt";
 import { LogoMark } from "@/components/brand/logo";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -74,12 +75,12 @@ export function OnboardingWizard({ initial, firstName }: { initial: PreferencesI
   function finish(data: PreferencesInput) {
     setMessage(null);
     startTransition(async () => {
-      const result = await savePreferencesAction(data);
+      const result = await attempt(() => savePreferencesAction(data));
       if (result.ok) {
         router.replace("/hoje");
         return;
       }
-      setErrors(result.fieldErrors ?? {});
+      setErrors(("fieldErrors" in result && result.fieldErrors) || {});
       setMessage(result.error);
     });
   }

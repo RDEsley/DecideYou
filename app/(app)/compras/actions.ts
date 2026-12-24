@@ -25,7 +25,8 @@ export async function addItemAction(raw: unknown): Promise<Result> {
   const user = await requireUser();
   const text = z.string().trim().min(1).max(80).safeParse(raw);
   if (!text.success) return { ok: false, error: "Escreva o nome do item (até 80 letras)." };
-  await addManualItem(user.id, text.data);
+  if (!(await addManualItem(user.id, text.data)))
+    return { ok: false, error: "Sua lista está cheia. Tire o que já comprou para adicionar mais." };
   refresh();
   return { ok: true };
 }

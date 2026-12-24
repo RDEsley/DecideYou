@@ -4,6 +4,7 @@ import { Check, ChevronDown, Search, Undo2 } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState, useTransition } from "react";
 import { savePantryItemAction, savePantryItemsAction } from "@/app/(app)/despensa/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -38,13 +39,15 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
     setError(null);
     setUndo(null);
     start(async () => {
-      const r = await savePantryItemAction({
-        ingredientId: next.id,
-        hasIt: next.hasIt,
-        alwaysHave: next.alwaysHave,
-        expiresOn: next.expiresOn,
-        reset,
-      });
+      const r = await attempt(() =>
+        savePantryItemAction({
+          ingredientId: next.id,
+          hasIt: next.hasIt,
+          alwaysHave: next.alwaysHave,
+          expiresOn: next.expiresOn,
+          reset,
+        }),
+      );
       if (!r.ok) {
         // Desfaz só este item: outros podem ter mudado enquanto salvava.
         if (before) setItems((list) => list.map((i) => (i.id === next.id ? before : i)));
@@ -63,8 +66,10 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
     setError(null);
     setUndo(undoable ? before : null);
     start(async () => {
-      const r = await savePantryItemsAction(
-        next.map((i) => ({ ingredientId: i.id, hasIt: i.hasIt, alwaysHave: i.alwaysHave, expiresOn: i.expiresOn })),
+      const r = await attempt(() =>
+        savePantryItemsAction(
+          next.map((i) => ({ ingredientId: i.id, hasIt: i.hasIt, alwaysHave: i.alwaysHave, expiresOn: i.expiresOn })),
+        ),
       );
       if (r.ok) return;
       put(new Map(before.map((i) => [i.id, i])));

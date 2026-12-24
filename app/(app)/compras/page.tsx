@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ShoppingList } from "@/components/planning/shopping-list";
+import { PageHeader } from "@/components/ui/page-header";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Pwa } from "@/components/pwa/pwa";
 import { requireUser } from "@/lib/auth/session";
 import { getShoppingList } from "@/lib/planning/shopping";
@@ -10,8 +12,8 @@ export const metadata: Metadata = { title: "Compras" };
 export default function ShoppingPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="font-display text-3xl font-extrabold">Lista de compras</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <PageHeader title="Lista de compras" />
+      <Suspense fallback={<Skeleton />}>
         <List />
       </Suspense>
     </div>

@@ -4,12 +4,13 @@ import { Suspense } from "react";
 import { OnboardingWizard } from "@/components/preferences/onboarding-wizard";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Boas-vindas" };
 
 export default function WelcomePage() {
   return (
-    <Suspense fallback={<div className="mx-auto h-96 max-w-2xl animate-pulse rounded-card bg-surface-2" />}>
+    <Suspense fallback={<Skeleton className="mx-auto h-96 max-w-2xl" />}>
       <Onboarding />
     </Suspense>
   );

@@ -9,6 +9,7 @@ import { kitchenFor } from "@/lib/kitchen/suggest";
 import { getWeek, reuseNotes } from "@/lib/planning/plan";
 import { MEALS } from "@/lib/preferences/options";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Plano da semana" };
 
@@ -16,7 +17,7 @@ export default function PlanPage({ searchParams }: PageProps<"/plano">) {
   return (
     <div className="space-y-6">
       <h1 className="font-display text-3xl font-extrabold">Plano da semana</h1>
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <Week searchParams={searchParams} />
       </Suspense>
     </div>

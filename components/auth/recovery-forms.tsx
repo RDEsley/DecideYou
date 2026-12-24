@@ -6,7 +6,7 @@ import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { fieldErrors, forgotSchema, resetSchema, type FieldErrors } from "@/lib/validators/auth";
 import { PasswordMeter } from "./password-meter";
@@ -27,8 +27,15 @@ export function ForgotPasswordForm() {
     setError(undefined);
     setPending(true);
     // A resposta é sempre a mesma, exista ou não a conta (evita descobrir e-mails cadastrados).
-    await authClient.requestPasswordReset({ email: parsed.data.email, redirectTo: "/redefinir-senha" });
+    const { error: failure } = await authCall(() =>
+      authClient.requestPasswordReset({ email: parsed.data.email, redirectTo: "/redefinir-senha" }),
+    );
     setPending(false);
+    // Falha de rede e excesso de pedidos não dizem nada sobre a conta: aí sim avisa.
+    if (failure?.code === "OFFLINE" || failure?.status === 429) {
+      setError(authErrorMessage(failure));
+      return;
+    }
     setDone(true);
   }
 
@@ -95,7 +102,9 @@ export function ResetPasswordForm({ token }: { token: string | null }) {
     }
     setErrors({});
     setPending(true);
-    const { error } = await authClient.resetPassword({ newPassword: parsed.data.password, token: token! });
+    const { error } = await authCall(() =>
+      authClient.resetPassword({ newPassword: parsed.data.password, token: token! }),
+    );
     setPending(false);
     if (error) {
       setFormError(authErrorMessage(error));

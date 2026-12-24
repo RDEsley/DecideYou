@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { addRecipeItemsAction } from "@/app/(app)/compras/actions";
 import { planAction } from "@/app/(app)/plano/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { control } from "@/components/ui/control";
+import { Labeled } from "@/components/ui/field";
 import { addDays, dateIn, shortDay, TIMEZONE } from "@/lib/engine/datas";
 import { MEALS, type MealCode } from "@/lib/preferences/options";
 
 type Message = { tone: "error" | "success"; text: string; href?: string };
-const field = "min-h-12 rounded-2xl border-2 border-line bg-bg px-3";
 
 /** "Adicionar faltantes à lista" e "Planejar", na página da receita. */
 export function RecipePlanning({
@@ -33,11 +35,7 @@ export function RecipePlanning({
   function run(action: () => Promise<Message>) {
     setMessage(null);
     start(async () => {
-      try {
-        setMessage(await action());
-      } catch {
-        setMessage({ tone: "error", text: "Não consegui salvar. Confira a internet e tente de novo." });
-      }
+      setMessage(await action());
     });
   }
 
@@ -51,9 +49,9 @@ export function RecipePlanning({
             disabled={busy}
             onClick={() =>
               run(async () => {
-                const r = await addRecipeItemsAction({ recipeId, servings, lines: toBuy });
+                const r = await attempt(() => addRecipeItemsAction({ recipeId, servings, lines: toBuy }));
                 if (!r.ok) return { tone: "error", text: r.error };
-                const n = r.count ?? 0;
+                const n = ("count" in r && r.count) || 0;
                 if (!n) return { tone: "success", text: "Nada a comprar: suas trocas já estão em casa." };
                 return {
                   tone: "success",
@@ -81,40 +79,38 @@ export function RecipePlanning({
 
       {days ? (
         <form
-          className="cartoon flex flex-wrap items-end gap-3 rounded-card bg-surface p-4"
+          className="cartoon grid items-end gap-3 rounded-card bg-surface p-4 sm:grid-cols-[1fr_1fr_auto]"
           onSubmit={(e) => {
             e.preventDefault();
             const data = new FormData(e.currentTarget);
             const date = String(data.get("date"));
             const meal = String(data.get("meal")) as MealCode;
             run(async () => {
-              const r = await planAction({ type: "add", date, meal, recipeId, servings });
+              const r = await attempt(() => planAction({ type: "add", date, meal, recipeId, servings }));
               if (!r.ok) return { tone: "error", text: r.error };
               setDays(null);
               return { tone: "success", text: "Está no plano.", href: `/plano?semana=${date}` };
             });
           }}
         >
-          <label className="grid gap-1 font-bold">
-            Dia
-            <select name="date" className={field}>
+          <Labeled label="Dia">
+            <select name="date" className={control}>
               {days.map((d) => (
                 <option key={d} value={d}>
                   {shortDay(d)}
                 </option>
               ))}
             </select>
-          </label>
-          <label className="grid gap-1 font-bold">
-            Refeição
-            <select name="meal" className={field}>
+          </Labeled>
+          <Labeled label="Refeição">
+            <select name="meal" className={control}>
               {meals.map((m) => (
                 <option key={m.code} value={m.code}>
                   {m.label}
                 </option>
               ))}
             </select>
-          </label>
+          </Labeled>
           <Button type="submit" disabled={busy}>
             Planejar {servings} {servings > 1 ? "porções" : "porção"}
           </Button>

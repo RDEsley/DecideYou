@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, ArrowLeft, ArrowRight, BellRing, ChevronDown, Timer, X } from "lucide-react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ConflictNotice,
   ConflictReason,
@@ -10,14 +10,17 @@ import {
   MissingHint,
 } from "@/components/recipe/ingredient-line";
 import { Button } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { factorFor } from "@/lib/engine/porcoes";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
 import type { MealCode } from "@/lib/preferences/options";
 import { CookFinish } from "./cook-finish";
 import { useTimers, useWakeLock } from "./use-cook-helpers";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export type CookModeProps = {
   recipe: {
@@ -47,16 +50,9 @@ export type CookModeProps = {
   basicIds: string[];
 };
 
-const noop = () => () => {};
-
 /** A sessão vive no aparelho, então a tela só monta no cliente (sem diferença entre servidor e navegador). */
 export function CookMode(props: CookModeProps) {
-  const ready = useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
-  return ready ? <Cooking {...props} /> : <div className="flex-1 animate-pulse bg-surface-2" />;
+  return useHydrated() ? <Cooking {...props} /> : <Skeleton className="flex-1" />;
 }
 
 function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, basicIds }: CookModeProps) {
@@ -238,18 +234,14 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                               <span className="block text-base text-muted">no lugar de {item.name.toLowerCase()}</span>
                             ) : null}
                           </span>
-                          <button
-                            type="button"
-                            aria-pressed={isMissing}
+                          <Chip
+                            on={isMissing}
                             aria-label={`Não tenho ${item.name}`}
                             onClick={() => toggleMissing(item.id)}
-                            className={cn(
-                              "min-h-11 shrink-0 rounded-full border-2 border-line px-3 text-sm font-bold",
-                              isMissing ? "bg-ink text-bg" : "bg-surface hover:bg-surface-2",
-                            )}
+                            className="shrink-0 text-sm"
                           >
                             Não tenho
-                          </button>
+                          </Chip>
                         </div>
                         {isMissing && outcome ? (
                           <MissingHint

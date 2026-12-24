@@ -20,7 +20,7 @@ export function AppHeader() {
         <div className="flex items-center gap-1">
           <AppNav />
           <ThemeToggle signedIn />
-          <SignOutButton />
+          <SignOutButton className="max-sm:hidden" />
         </div>
       </div>
     </header>

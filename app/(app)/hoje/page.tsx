@@ -17,12 +17,13 @@ import { getPreferences } from "@/lib/preferences/repo";
 import { ButtonLink } from "@/components/ui/button";
 import { TabsNav } from "@/components/ui/tabs-nav";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Hoje" };
 
 export default function TodayPage({ searchParams }: PageProps<"/hoje">) {
   return (
-    <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+    <Suspense fallback={<Skeleton />}>
       <Today searchParams={searchParams} />
     </Suspense>
   );

@@ -2,8 +2,9 @@
 
 import { Dices } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { decideAction } from "@/app/(app)/hoje/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
@@ -25,6 +26,9 @@ export function DecideButton({
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  // Sair da tela no meio da roleta não pode deixar o relógio girando.
+  useEffect(() => () => clearInterval(timer.current ?? undefined), []);
+
   async function run() {
     setError(null);
     setSpinning(true);
@@ -34,7 +38,7 @@ export function DecideButton({
       timer.current = setInterval(() => setShown(titles[i++ % titles.length] ?? null), 90);
     }
     const [result] = await Promise.all([
-      decideAction({ meal, shortcut }),
+      attempt(() => decideAction({ meal, shortcut })),
       new Promise((r) => setTimeout(r, reduce ? 0 : ROULETTE_MS)),
     ]);
     if (timer.current) clearInterval(timer.current);
@@ -54,7 +58,11 @@ export function DecideButton({
         <Dices className={spinning ? "h-6 w-6 motion-safe:animate-spin" : "h-6 w-6"} aria-hidden />
         {spinning ? "Decidindo…" : "Decide pra mim"}
       </Button>
-      <p id="decide-status" aria-live="polite" className="min-h-6 text-center font-display text-lg font-bold">
+      <p
+        id="decide-status"
+        aria-live="polite"
+        className={shown ? "truncate text-center font-display text-lg font-bold" : "sr-only"}
+      >
         {shown ?? ""}
       </p>
       {error ? <Alert tone="info">{error}</Alert> : null}

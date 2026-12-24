@@ -9,6 +9,7 @@ import { TabsNav } from "@/components/ui/tabs-nav";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { listPublishedRecipes, type ListedRecipe } from "@/lib/catalog/queries";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
   title: "Receitas",
@@ -41,7 +42,7 @@ export default function RecipesPage({ searchParams }: PageProps<"/receitas">) {
           Cada uma escrita do zero, com técnica explicada, temperos com o porquê e porções que se ajustam.
         </p>
       </header>
-      <Suspense fallback={<div className="h-dvh animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton className="h-dvh" />}>
         <RecipeGrid searchParams={searchParams} />
       </Suspense>
     </main>

@@ -6,6 +6,7 @@ import { PrivacyPanel } from "@/components/preferences/privacy-panel";
 import { isEmailReady } from "@/lib/env";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Privacidade" };
 
@@ -25,7 +26,7 @@ export default function PrivacySettingsPage() {
           .
         </p>
       </header>
-      <Suspense fallback={<div className="h-80 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton className="h-80" />}>
         <Panel />
       </Suspense>
     </div>

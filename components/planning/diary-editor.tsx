@@ -3,12 +3,15 @@
 import { Trash2 } from "lucide-react";
 import { useState, useTransition } from "react";
 import { addMealAction, removeMealAction } from "@/app/(app)/metas/actions";
+import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/ui/confirm-button";
+import { control } from "@/components/ui/control";
+import { Labeled } from "@/components/ui/field";
 import { labelOf, MEALS, type MealCode } from "@/lib/preferences/options";
 
 type Entry = { id: string; meal: string; title: string; portions: number; kcal: number | null; protein: number | null };
-const field = "min-h-12 w-full min-w-0 rounded-2xl border-2 border-line bg-bg px-3";
 const FREE = "";
 
 export function DiaryEditor({
@@ -29,13 +32,9 @@ export function DiaryEditor({
   function run(action: () => Promise<{ ok: true } | { ok: false; error: string }>, done?: () => void) {
     setError(null);
     start(async () => {
-      try {
-        const r = await action();
-        if (r.ok) done?.();
-        else setError(r.error);
-      } catch {
-        setError("Não consegui salvar. Confira a internet e tente de novo.");
-      }
+      const r = await attempt(action);
+      if (r.ok) done?.();
+      else setError(r.error);
     });
   }
 
@@ -75,15 +74,13 @@ export function DiaryEditor({
                   {e.protein != null ? ` · ${Math.round(e.protein)} g de proteína` : ""}
                 </p>
               </div>
-              <button
-                type="button"
-                aria-label={`Apagar ${e.title}`}
+              <ConfirmButton
+                label={`Apagar ${e.title}`}
+                ask="Apagar?"
                 disabled={busy}
-                onClick={() => run(() => removeMealAction(e.id))}
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-surface-2"
-              >
-                <Trash2 className="h-4 w-4" aria-hidden />
-              </button>
+                icon={<Trash2 className="h-4 w-4" aria-hidden />}
+                onConfirm={() => run(() => removeMealAction(e.id))}
+              />
             </li>
           ))}
         </ul>
@@ -94,19 +91,17 @@ export function DiaryEditor({
       <form onSubmit={submit} className="cartoon space-y-4 rounded-card bg-surface p-5">
         <h2 className="font-display text-xl font-extrabold">Anotar refeição</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="grid gap-1 font-bold">
-            Refeição
-            <select name="meal" defaultValue={defaultMeal} className={field}>
+          <Labeled label="Refeição">
+            <select name="meal" defaultValue={defaultMeal} className={control}>
               {MEALS.map((m) => (
                 <option key={m.code} value={m.code}>
                   {m.label}
                 </option>
               ))}
             </select>
-          </label>
-          <label className="grid gap-1 font-bold">
-            O que comeu
-            <select value={recipeId} onChange={(e) => setRecipeId(e.target.value)} className={field}>
+          </Labeled>
+          <Labeled label="O que comeu">
+            <select value={recipeId} onChange={(e) => setRecipeId(e.target.value)} className={control}>
               <option value={FREE}>Outra coisa (escrever)</option>
               {recipes.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -114,10 +109,9 @@ export function DiaryEditor({
                 </option>
               ))}
             </select>
-          </label>
+          </Labeled>
           {recipeId ? (
-            <label className="grid gap-1 font-bold">
-              Porções
+            <Labeled label="Porções">
               <input
                 name="portions"
                 type="number"
@@ -127,23 +121,20 @@ export function DiaryEditor({
                 max={10}
                 step={0.25}
                 required
-                className={field}
+                className={control}
               />
-            </label>
+            </Labeled>
           ) : (
             <>
-              <label className="grid gap-1 font-bold sm:col-span-2">
-                Nome
-                <input name="title" maxLength={80} required placeholder="Ex.: pão na chapa" className={field} />
-              </label>
-              <label className="grid gap-1 font-bold">
-                Calorias (opcional)
-                <input name="kcal" type="number" inputMode="numeric" min={0} max={5000} className={field} />
-              </label>
-              <label className="grid gap-1 font-bold">
-                Proteína em g (opcional)
-                <input name="protein" type="number" inputMode="numeric" min={0} max={400} className={field} />
-              </label>
+              <Labeled label="Nome" className="sm:col-span-2">
+                <input name="title" maxLength={80} required placeholder="Ex.: pão na chapa" className={control} />
+              </Labeled>
+              <Labeled label="Calorias (opcional)">
+                <input name="kcal" type="number" inputMode="numeric" min={0} max={5000} className={control} />
+              </Labeled>
+              <Labeled label="Proteína em g (opcional)">
+                <input name="protein" type="number" inputMode="numeric" min={0} max={400} className={control} />
+              </Labeled>
             </>
           )}
         </div>

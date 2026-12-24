@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ProfileForm } from "@/components/preferences/profile-form";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Perfil" };
 
@@ -18,7 +19,7 @@ const LINKS = [
 export default function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-card bg-surface-2" />}>
+      <Suspense fallback={<Skeleton />}>
         <Profile />
       </Suspense>
     </div>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 
 export function GoogleButton({
   callbackURL = "/hoje",
@@ -19,7 +19,7 @@ export function GoogleButton({
       disabled={pending}
       onClick={async () => {
         setPending(true);
-        const { error } = await authClient.signIn.social({ provider: "google", callbackURL });
+        const { error } = await authCall(() => authClient.signIn.social({ provider: "google", callbackURL }));
         if (error) {
           setPending(false);
           onError?.(authErrorMessage(error));

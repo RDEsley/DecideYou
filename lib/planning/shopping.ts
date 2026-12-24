@@ -143,8 +143,12 @@ export async function generateFromPlan(userId: string, start: string, today: str
   });
 }
 
+/** Nenhuma lista de mercado chega perto disso: é um teto contra abuso. */
+const MAX_ITEMS = 300;
+
 /** Item escrito à mão; se for um ingrediente do catálogo, entra como ele (seção e despensa certas). */
-export async function addManualItem(userId: string, text: string): Promise<void> {
+export async function addManualItem(userId: string, text: string): Promise<boolean> {
+  if ((await db().$count(s.shoppingItem, eq(s.shoppingItem.userId, userId))) >= MAX_ITEMS) return false;
   const fold = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
   const { ingredients } = await loadEngineCatalog();
   const wanted = fold(text);
@@ -152,6 +156,7 @@ export async function addManualItem(userId: string, text: string): Promise<void>
   await db()
     .insert(s.shoppingItem)
     .values({ userId, origin: "manual", ingredientId: hit?.id ?? null, customName: hit ? null : text });
+  return true;
 }
 
 const own = (userId: string, ids: string[]) => and(eq(s.shoppingItem.userId, userId), inArray(s.shoppingItem.id, ids));

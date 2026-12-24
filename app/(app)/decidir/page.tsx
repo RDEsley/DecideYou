@@ -9,6 +9,7 @@ import { kitchenFor, SHORTCUTS, suggest } from "@/lib/kitchen/suggest";
 import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { labelOf, MEALS } from "@/lib/preferences/options";
 import { getPreferences } from "@/lib/preferences/repo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Decidir" };
 
@@ -17,7 +18,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 
 export default function DecidePage({ searchParams }: PageProps<"/decidir">) {
   return (
-    <Suspense fallback={<div className="mx-auto h-[30rem] max-w-sm animate-pulse rounded-card bg-surface-2" />}>
+    <Suspense fallback={<Skeleton className="mx-auto h-[30rem] max-w-sm" />}>
       <Deck searchParams={searchParams} />
     </Suspense>
   );

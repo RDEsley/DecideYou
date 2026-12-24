@@ -3,12 +3,7 @@
 import { Eye, EyeOff } from "lucide-react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-
-const inputBase =
-  "w-full rounded-2xl border-2 border-line bg-surface px-4 py-3 text-base text-ink " +
-  "placeholder:text-muted/80 shadow-cartoon-sm transition-shadow " +
-  "focus:outline-none focus-visible:outline-none focus:shadow-[3px_3px_0_0_var(--primary)] " +
-  "aria-[invalid=true]:border-danger aria-[invalid=true]:shadow-[2px_2px_0_0_var(--danger)]";
+import { control } from "./control";
 
 type FieldProps = ComponentProps<"input"> & {
   label: string;
@@ -16,6 +11,16 @@ type FieldProps = ComponentProps<"input"> & {
   error?: string;
   trailing?: ReactNode;
 };
+
+/** Rótulo em cima de um select, data ou número, com a mesma medida do Field. */
+export function Labeled({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+  return (
+    <label className={cn("grid gap-1.5 font-display text-sm font-bold text-ink", className)}>
+      {label}
+      {children}
+    </label>
+  );
+}
 
 export function Field({ label, hint, error, trailing, className, id: idProp, ...props }: FieldProps) {
   const autoId = useId();
@@ -54,11 +59,11 @@ export function Field({ label, hint, error, trailing, className, id: idProp, ...
 function InputWithAddon({ type, className, ...props }: ComponentProps<"input">) {
   const [visible, setVisible] = useState(false);
   if (type !== "password") {
-    return <input type={type} className={cn(inputBase, className)} {...props} />;
+    return <input type={type} className={cn(control, className)} {...props} />;
   }
   return (
     <div className="relative">
-      <input type={visible ? "text" : "password"} className={cn(inputBase, "pr-12", className)} {...props} />
+      <input type={visible ? "text" : "password"} className={cn(control, "pr-12", className)} {...props} />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
