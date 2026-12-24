@@ -2,7 +2,13 @@
 
 import { AlertTriangle, ArrowLeft, ArrowRight, BellRing, ChevronDown, Timer, X } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { describeLine, LineText, MissingHint } from "@/components/recipe/ingredient-line";
+import {
+  ConflictNotice,
+  ConflictReason,
+  describeLine,
+  LineText,
+  MissingHint,
+} from "@/components/recipe/ingredient-line";
 import { Button } from "@/components/ui/button";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { factorFor } from "@/lib/engine/porcoes";
@@ -178,6 +184,13 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             <h1 ref={heading} tabIndex={-1} className="font-display text-lg font-extrabold text-muted outline-none">
               Passo {index + 1} de {total}
             </h1>
+            {index === 0 ? (
+              <ConflictNotice
+                items={recipe.items}
+                conflicts={swapPlan.conflicts}
+                swapped={(id) => Boolean(swaps[id])}
+              />
+            ) : null}
             <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">
               {density === "expert" ? step.textShort : step.textBeginner}
             </p>
@@ -214,8 +227,13 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                     return (
                       <li key={item.id} className="py-2 text-lg">
                         <div className="flex items-center justify-between gap-3">
-                          <span className={cn(isMissing && !swap && "text-muted line-through")}>
-                            <LineText line={describeLine(item, factor, swap)} />
+                          <span>
+                            <span className={cn(isMissing && !swap && "text-muted line-through")}>
+                              <LineText line={describeLine(item, factor, swap)} />
+                            </span>
+                            {swapPlan.conflicts[item.id] && !swap ? (
+                              <ConflictReason reason={swapPlan.conflicts[item.id]!} />
+                            ) : null}
                             {swap ? (
                               <span className="block text-base text-muted">no lugar de {item.name.toLowerCase()}</span>
                             ) : null}
@@ -286,7 +304,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                     aria-label={over ? `${t.label}: pronto! Dispensar` : `${t.label}: cancelar timer`}
                     className={cn(
                       "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line px-4 font-display font-bold tabular-nums",
-                      over ? "bg-accent text-[#2B2118] motion-safe:animate-bounce" : "bg-surface",
+                      over ? "bg-accent text-accent-ink motion-safe:animate-bounce" : "bg-surface",
                     )}
                   >
                     {over ? <BellRing className="h-5 w-5" aria-hidden /> : <Timer className="h-5 w-5" aria-hidden />}

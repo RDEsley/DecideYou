@@ -7,7 +7,7 @@ import { useState, type FormEvent } from "react";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
-import { authClient, authErrorMessage } from "@/lib/auth/client";
+import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { MIN_PASSWORD_LENGTH } from "@/lib/auth/password-policy";
 import { fieldErrors, signUpSchema, type FieldErrors } from "@/lib/validators/auth";
@@ -43,7 +43,9 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
     setErrors({});
     setPending(true);
     const { name, email, password: pw } = parsed.data;
-    const { error } = await authClient.signUp.email({ name, email, password: pw, callbackURL: "/boas-vindas" });
+    const { error } = await authCall(() =>
+      authClient.signUp.email({ name, email, password: pw, callbackURL: "/boas-vindas" }),
+    );
     if (error) {
       setPending(false);
       setFormError(authErrorMessage(error));
@@ -62,7 +64,7 @@ export function SignUpForm({ googleEnabled, emailReady }: { googleEnabled: boole
   if (sentTo) {
     return (
       <div className="text-center">
-        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-line bg-accent text-[#2B2118] shadow-cartoon-sm">
+        <div className="mx-auto grid h-16 w-16 place-items-center rounded-full border-2 border-line bg-accent text-accent-ink shadow-cartoon-sm">
           <MailCheck className="h-8 w-8" aria-hidden />
         </div>
         <h2 className="mt-4 font-display text-2xl font-extrabold">Confira seu e-mail</h2>
@@ -172,7 +174,9 @@ export function ResendVerification({ email }: { email: string }) {
           disabled={state === "pending"}
           onClick={async () => {
             setState("pending");
-            const { error } = await authClient.sendVerificationEmail({ email, callbackURL: "/boas-vindas" });
+            const { error } = await authCall(() =>
+              authClient.sendVerificationEmail({ email, callbackURL: "/boas-vindas" }),
+            );
             setState(error ? "error" : "sent");
           }}
         >

@@ -1,4 +1,4 @@
-import { AlarmClock, Check } from "lucide-react";
+import { AlarmClock, CalendarX2, Check } from "lucide-react";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import Link from "next/link";
@@ -29,6 +29,9 @@ export default function TodayPage({ searchParams }: PageProps<"/hoje">) {
 }
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
+/** "Leite, Ovo, Pão e mais 4": o aviso não pode empurrar as sugestões para fora da tela. */
+const someOf = (names: string[], max = 4) =>
+  names.length > max ? `${names.slice(0, max).join(", ")} e mais ${names.length - max}` : names.join(", ");
 const TONE = { all: "ok", swaps: "swap", missing: "missing" } as const;
 const chip =
   "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-line px-4 font-bold whitespace-nowrap";
@@ -86,10 +89,21 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
       />
 
       {kitchen.expiringNames.length ? (
-        <p className="flex items-start gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-semibold text-[#2B2118]">
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-semibold text-accent-ink">
           <AlarmClock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <span>
-            Use logo: <strong>{kitchen.expiringNames.join(", ")}</strong>. As sugestões já dão preferência a eles.
+            Use logo: <strong>{someOf(kitchen.expiringNames)}</strong>. As sugestões já dão preferência.
+          </span>
+        </p>
+      ) : null}
+      {kitchen.expiredNames.length ? (
+        <p className="flex items-start gap-2 rounded-2xl border-2 border-line bg-surface px-4 py-3 font-semibold">
+          <CalendarX2 className="mt-0.5 h-5 w-5 shrink-0 text-danger" aria-hidden />
+          <span>
+            Passou da validade: <strong>{someOf(kitchen.expiredNames)}</strong>.{" "}
+            <Link href="/despensa" className="font-bold underline underline-offset-4">
+              Conferir na despensa
+            </Link>
           </span>
         </p>
       ) : null}
@@ -143,7 +157,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                       className={cn(
                         chip,
                         "w-full justify-center px-2 text-center text-sm",
-                        on ? "bg-accent text-[#2B2118]" : "bg-surface hover:bg-surface-2",
+                        on ? "bg-accent text-accent-ink" : "bg-surface hover:bg-surface-2",
                       )}
                     >
                       {on ? <Check className="h-4 w-4" aria-hidden /> : null}

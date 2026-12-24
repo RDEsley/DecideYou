@@ -15,7 +15,7 @@ const variants: Record<Variant, string> = {
     "bg-primary text-primary-ink border-2 border-line shadow-cartoon hover:bg-primary-hover " +
     "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
   secondary:
-    "bg-accent text-[#2B2118] border-2 border-line shadow-cartoon " +
+    "bg-accent text-accent-ink border-2 border-line shadow-cartoon " +
     "active:translate-x-[3px] active:translate-y-[3px] active:shadow-none",
   outline:
     "bg-surface text-ink border-2 border-line shadow-cartoon-sm hover:bg-surface-2 " +

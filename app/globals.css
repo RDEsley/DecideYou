@@ -30,6 +30,7 @@
   --brand: #a8402a;
   --secondary: #336e3a;
   --accent: #f8dc9c;
+  --accent-ink: #2b2118;
   --info: #2a6096;
   --danger: #b3352b;
   --success: #336e3a;
@@ -52,6 +53,7 @@
     --brand: #ff7a55;
     --secondary: #6fcf75;
     --accent: #ffc145;
+    --accent-ink: #2b2118;
     --info: #7fb5e6;
     --danger: #ff8a80;
     --success: #6fcf75;
@@ -74,6 +76,7 @@
   --brand: #ff7a55;
   --secondary: #6fcf75;
   --accent: #ffc145;
+  --accent-ink: #2b2118;
   --info: #7fb5e6;
   --danger: #ff8a80;
   --success: #6fcf75;
@@ -94,6 +97,7 @@
   --color-primary-ink: var(--primary-ink);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-info: var(--info);
   --color-danger: var(--danger);
   --color-success: var(--success);

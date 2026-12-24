@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowRightLeft } from "lucide-react";
+import { ArrowRightLeft, TriangleAlert } from "lucide-react";
+import { Alert } from "@/components/ui/alert";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { scaleItem } from "@/lib/engine/porcoes";
 import type { LineOutcome, SwapInfo } from "@/lib/kitchen/swaps";
@@ -28,6 +29,45 @@ export function LineText({ line }: { line: DescribedLine }) {
       {line.metric ? <span className="text-muted"> ({line.metric})</span> : null} {line.name}
       {line.prep ? <span className="text-muted">{line.prep}</span> : null}
     </>
+  );
+}
+
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Aviso no alto da receita: ingredientes que a pessoa não pode ou não quer comer e ainda não trocou. */
+export function ConflictNotice({
+  items,
+  conflicts,
+  swapped,
+}: {
+  items: readonly { id: string; name: string }[];
+  conflicts: Record<string, string>;
+  swapped: (lineId: string) => boolean;
+}) {
+  const open = items.filter((i) => conflicts[i.id] && !swapped(i.id));
+  if (!open.length) return null;
+  return (
+    <Alert tone="error">
+      <p className="font-display text-base font-extrabold">Esta receita precisa de ajuste para você</p>
+      <ul>
+        {open.map((i) => (
+          <li key={i.id}>
+            <strong>{i.name}</strong>: {conflicts[i.id]}.
+          </li>
+        ))}
+      </ul>
+      <p>Escolha uma troca ou deixe de fora na lista de ingredientes.</p>
+    </Alert>
+  );
+}
+
+/** Motivo ao lado da linha, enquanto ela não for trocada. */
+export function ConflictReason({ reason }: { reason: string }) {
+  return (
+    <span className="mt-0.5 flex items-start gap-1 text-sm font-bold text-danger">
+      <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+      {capital(reason)}
+    </span>
   );
 }
 

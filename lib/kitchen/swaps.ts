@@ -1,7 +1,7 @@
 import "server-only";
 import { loadEngineCatalog } from "@/lib/catalog/engine-data";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
-import { resolveMissing, type EngineContext, type RecipeLine } from "@/lib/engine/faltas";
+import { conflictsIn, resolveMissing, type EngineContext, type RecipeLine } from "@/lib/engine/faltas";
 import { kitchenFor } from "@/lib/kitchen/suggest";
 
 export type SwapInfo = {
@@ -24,7 +24,12 @@ export type LineOutcome =
       blocked: { name: string; reason: string }[];
     };
 
-export type SwapPlan = { initialMissing: string[]; outcomes: Record<string, LineOutcome> };
+export type SwapPlan = {
+  initialMissing: string[];
+  outcomes: Record<string, LineOutcome>;
+  /** Linhas que não servem para a pessoa (alergia ou dieta) e o motivo. */
+  conflicts: Record<string, string>;
+};
 
 const info = (c: SwapInfo): SwapInfo => ({
   toId: c.toId,
@@ -38,7 +43,7 @@ const info = (c: SwapInfo): SwapInfo => ({
 
 /**
  * Pré-calcula, linha a linha, a saída do motor de faltas. Logado: usa despensa, alergias e
- * dieta e já desmarca o que não tem. Visitante: trocas genéricas, nada desmarcado.
+ * dieta e já desmarca o que não tem ou não pode comer. Visitante: trocas genéricas, nada desmarcado.
  */
 export async function swapPlanFor(
   userId: string | null,
@@ -77,8 +82,12 @@ export async function swapPlanFor(
           }
         : { kind: outcome.kind, blocked: blockedSwaps };
   }
+  const conflicts = conflictsIn(lines, ctx);
   return {
     outcomes,
-    initialMissing: userId ? lines.filter((l) => !ctx.has(l.ingredientId)).map((l) => l.lineId) : [],
+    conflicts,
+    initialMissing: userId
+      ? lines.filter((l) => conflicts[l.lineId] || !ctx.has(l.ingredientId)).map((l) => l.lineId)
+      : [],
   };
 }

@@ -3,6 +3,7 @@ import {
   badgeLabel,
   candidatesFor,
   conflictFor,
+  conflictsIn,
   isSafeFor,
   pantryCoverage,
   resolveMissing,
@@ -193,6 +194,35 @@ describe("pantryCoverage (Só com o que tenho)", () => {
     const comVencendo = pantryCoverage(omelete, ctxWith(["ovo", "cebolinha"]), new Set(["ovo"]));
     expect(comVencendo.score).toBeGreaterThan(base.score);
     expect(comVencendo.usesExpiring).toBe(true);
+  });
+});
+
+describe("ingrediente que não serve para a pessoa", () => {
+  const alergica = { userAllergens: ["milk"] };
+
+  it("ter em casa não conta: vira troca, nunca 'Você tem tudo'", () => {
+    const comTroca = pantryCoverage(strogonoff, ctxWith(["frango", "creme", "leite-coco"], alergica));
+    expect(comTroca.badge).toEqual({ kind: "swaps", count: 1 });
+    const semTroca = pantryCoverage(strogonoff, ctxWith(["frango", "creme"], alergica));
+    expect(semTroca.badge).toEqual({ kind: "missing", count: 1 });
+  });
+
+  it("vale para dieta e não ganha bônus por estar vencendo", () => {
+    const c = pantryCoverage(
+      strogonoff,
+      ctxWith(["frango", "creme"], { userDiets: ["lactose_free"] }),
+      new Set(["creme"]),
+    );
+    expect(c.badge.kind).toBe("missing");
+    expect(c.usesExpiring).toBe(false);
+  });
+
+  it("aponta cada linha em conflito com o motivo, inclusive opcional", () => {
+    const linhas = [...strogonoff, line("amendoim", "optional")];
+    const r = conflictsIn(linhas, ctxWith([], { userAllergens: ["milk", "peanut"] }));
+    expect(Object.keys(r)).toEqual(["l-creme", "l-amendoim"]);
+    expect(r["l-creme"]).toContain("leite");
+    expect(conflictsIn(linhas, ctxWith([]))).toEqual({});
   });
 });
 

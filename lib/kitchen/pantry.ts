@@ -31,14 +31,6 @@ export function pantryHas(rows: readonly PantryRow[], basics: ReadonlySet<string
   };
 }
 
-/** Itens que vencem em até 3 dias (contando hoje). */
-export function expiringSoon(rows: readonly PantryRow[], today: Date): Set<string> {
-  const limit = new Date(today);
-  limit.setDate(limit.getDate() + 3);
-  const iso = limit.toISOString().slice(0, 10);
-  return new Set(rows.filter((r) => r.hasIt && r.expiresOn && r.expiresOn <= iso).map((r) => r.ingredientId));
-}
-
 export async function upsertPantryItems(userId: string, rows: readonly PantryRow[]): Promise<void> {
   await db()
     .insert(s.pantryItem)

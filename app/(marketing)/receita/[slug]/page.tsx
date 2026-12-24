@@ -66,7 +66,7 @@ async function Recipe({ params }: { params: PageProps<"/receita/[slug]">["params
   return (
     <article className="space-y-6">
       {isPreview ? (
-        <p className="flex items-center gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-display font-bold text-[#2B2118]">
+        <p className="flex items-center gap-2 rounded-2xl border-2 border-line bg-accent px-4 py-3 font-display font-bold text-accent-ink">
           <Eye className="h-5 w-5" aria-hidden /> Pré-visualização ({STATUS_LABEL[recipe.status]}): só admins veem esta
           página.
         </p>

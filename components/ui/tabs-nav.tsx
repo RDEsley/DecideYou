@@ -24,7 +24,7 @@ export function TabsNav({ label, tabs, cols }: { label: string; tabs: TabLink[];
               aria-current={t.on ? "page" : undefined}
               className={cn(
                 "flex min-h-11 items-center justify-center rounded-2xl border-2 border-line px-1 text-center font-display text-sm font-bold sm:text-base",
-                t.on ? "bg-accent text-[#2B2118]" : "bg-surface hover:bg-surface-2",
+                t.on ? "bg-accent text-accent-ink" : "bg-surface hover:bg-surface-2",
               )}
             >
               {t.label}

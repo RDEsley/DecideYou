@@ -49,7 +49,7 @@ function ChoiceGroup<T extends string>({
               className={cn(
                 chip,
                 o.hint && "flex-col items-start py-3",
-                on ? "bg-accent text-[#2B2118]" : "bg-surface text-ink hover:bg-surface-2",
+                on ? "bg-accent text-accent-ink" : "bg-surface text-ink hover:bg-surface-2",
               )}
             >
               <input type={type} name={name} className="sr-only" checked={on} onChange={() => onToggle(o.code)} />

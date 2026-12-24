@@ -4,9 +4,10 @@ import type { EngineContext } from "@/lib/engine/faltas";
 import { decide, pickThree, rank, type Mood, type Ranked, type RecommendInput } from "@/lib/engine/recomendacao";
 import { recentlyCookedFor, skippedLately, tasteFor } from "@/lib/engine/gosto";
 import { getTasteSignals } from "@/lib/kitchen/history";
-import { expiringSoon, getPantryRows, pantryHas } from "@/lib/kitchen/pantry";
+import { getPantryRows, pantryHas } from "@/lib/kitchen/pantry";
 import { dateIn, TIMEZONE } from "@/lib/engine/datas";
-import { mealTarget, sumDay } from "@/lib/engine/metas";
+import { mealTarget, sumDay, type Goals } from "@/lib/engine/metas";
+import { idsByExpiry } from "@/lib/engine/validade";
 import { getDiary } from "@/lib/planning/diary";
 import { clockIn, mealsLeft } from "@/lib/preferences/next-meal";
 import { getPreferences } from "@/lib/preferences/repo";
@@ -28,12 +29,20 @@ export function filtersFor(shortcut: string | null): RecommendInput["filters"] {
   return {};
 }
 
+type Eaten = ReturnType<typeof sumDay>;
+
 export type KitchenState = {
   ctx: EngineContext;
   input: Omit<RecommendInput, "meal" | "filters" | "rng">;
   recipes: EngineRecipe[];
   catalog: CatalogIngredient[];
+  /** Vencem em até 3 dias. */
   expiringNames: string[];
+  /** Já passaram da validade: ficam fora da preferência das sugestões. */
+  expiredNames: string[];
+  goals: Goals;
+  /** Soma do diário de hoje (zerada para quem não usa metas). */
+  eaten: Eaten;
   /** "Hoje não" das últimas 12 horas. */
   skipped: ReadonlySet<string>;
   favorites: ReadonlySet<string>;
@@ -47,18 +56,23 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
     getPantryRows(userId),
     getTasteSignals(userId, today),
   ]);
+  const day = dateIn(TIMEZONE, today);
   const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));
-  const expiring = expiringSoon(rows, today);
+  const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  const { soon: expiring, expired } = idsByExpiry(rows, day);
+  const namesOf = (ids: ReadonlySet<string>) => [...ids].map((id) => byId.get(id)?.name ?? "").filter(Boolean);
   const goals = { kcal: prefs.kcalTarget, protein: prefs.proteinTargetG };
   const usesGoals = goals.kcal != null || goals.protein != null;
-  const eaten = sumDay(usesGoals ? await getDiary(userId, dateIn(TIMEZONE, today)) : []);
-  const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  const eaten = sumDay(usesGoals ? await getDiary(userId, day) : []);
   return {
     recipes: catalog.recipes,
     catalog: catalog.ingredients,
     skipped: skippedLately(signals, today),
     favorites: signals.favorites,
-    expiringNames: [...expiring].map((id) => byId.get(id)?.name ?? "").filter(Boolean),
+    expiringNames: namesOf(expiring),
+    expiredNames: namesOf(expired),
+    goals,
+    eaten,
     ctx: {
       ingredients: byId,
       substitutions: catalog.substitutions,

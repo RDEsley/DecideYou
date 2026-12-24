@@ -242,4 +242,4 @@ function Card({
 }
 
 const stamp =
-  "absolute top-4 rounded-xl border-2 border-line px-3 py-1 font-display text-xl font-extrabold text-[#2B2118]";
+  "absolute top-4 rounded-xl border-2 border-line px-3 py-1 font-display text-xl font-extrabold text-accent-ink";

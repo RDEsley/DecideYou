@@ -25,7 +25,7 @@ import { RecipePlanning } from "@/components/planning/recipe-planning";
 import { buttonClasses } from "@/components/ui/button";
 import { FavoriteButton } from "./favorite-button";
 import { ShareButton } from "./share-button";
-import { describeLine, LineText, MissingHint } from "./ingredient-line";
+import { ConflictNotice, ConflictReason, describeLine, LineText, MissingHint } from "./ingredient-line";
 
 type Density = "beginner" | "expert";
 
@@ -143,6 +143,7 @@ export function RecipeBody(p: RecipeBodyProps) {
 
   return (
     <div className="space-y-6">
+      <ConflictNotice items={allItems} conflicts={p.swapPlan.conflicts} swapped={(id) => accepted.has(id)} />
       <div className="flex gap-3">
         {/* <a> de propósito: o carregamento completo passa pelo service worker e funciona sem internet. */}
         <a
@@ -265,7 +266,9 @@ export function RecipeBody(p: RecipeBodyProps) {
               </p>
             ) : null}
             <p className="-mt-2 mb-3 text-sm text-muted">
-              {p.loggedIn ? "Já desmarquei o que não está na sua despensa." : "Desmarque o que não tiver em casa."}
+              {p.loggedIn
+                ? "Já desmarquei o que falta na sua despensa ou não serve para você."
+                : "Desmarque o que não tiver em casa."}
             </p>
             {p.groups.map((g) => (
               <div key={g.title} className="mb-4 last:mb-0">
@@ -278,6 +281,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                     const line = describeLine(item, factor, swap);
                     const have = !missing.has(item.id);
                     const outcome = p.swapPlan.outcomes[item.id];
+                    const conflict = p.swapPlan.conflicts[item.id];
                     return (
                       <li key={item.id}>
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-1 py-1.5 hover:bg-surface-2">
@@ -296,14 +300,17 @@ export function RecipeBody(p: RecipeBodyProps) {
                               })
                             }
                           />
-                          <span className={cn("leading-snug", !have && !swap && "text-muted line-through")}>
-                            <LineText line={line} />
+                          <span className="leading-snug">
+                            <span className={cn(!have && !swap && "text-muted line-through")}>
+                              <LineText line={line} />
+                            </span>
                             {item.importance === "optional" ? (
                               <span className="ml-1.5 rounded-full border border-line/40 px-1.5 text-xs font-bold text-muted">
                                 opcional
                               </span>
                             ) : null}
                             {line.note ? <span className="block text-sm text-muted">{line.note}</span> : null}
+                            {conflict && !swap ? <ConflictReason reason={conflict} /> : null}
                           </span>
                         </label>
                         {!have && outcome ? (
@@ -361,7 +368,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                 <li key={step.id} className="flex gap-3">
                   <span
                     aria-hidden
-                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-line bg-accent font-display font-extrabold text-[#2B2118]"
+                    className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-line bg-accent font-display font-extrabold text-accent-ink"
                   >
                     {step.position}
                   </span>

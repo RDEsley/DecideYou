@@ -51,7 +51,7 @@ export default function HomePage() {
         <FoodPattern className="[mask-image:linear-gradient(to_right,transparent_0%,transparent_45%,black_75%)] text-ink opacity-[var(--pattern-opacity)] max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,transparent_55%,black_80%)]" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-10 md:grid-cols-[1.2fr_1fr] md:py-24">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-accent px-3 py-1 font-display text-sm font-bold text-[#2B2118] shadow-cartoon-sm">
+            <p className="inline-flex items-center gap-2 rounded-full border-2 border-line bg-accent px-3 py-1 font-display text-sm font-bold text-accent-ink shadow-cartoon-sm">
               {BRAND.promise}
             </p>
             <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl">

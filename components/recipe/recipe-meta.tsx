@@ -60,7 +60,7 @@ export function Badge({ children, tone = "neutral" }: { children: React.ReactNod
     <span
       className={cn(
         "inline-flex items-center rounded-full border-2 border-line px-2.5 py-0.5 font-display text-xs font-bold",
-        tone === "accent" ? "bg-accent text-[#2B2118]" : "bg-surface text-ink",
+        tone === "accent" ? "bg-accent text-accent-ink" : "bg-surface text-ink",
       )}
     >
       {children}

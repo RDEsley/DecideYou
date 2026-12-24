@@ -72,6 +72,20 @@ export function conflictFor(
   return null;
 }
 
+/** Linhas com ingrediente que não serve para a pessoa, com o motivo. Inclui os opcionais. */
+export function conflictsIn(
+  lines: readonly RecipeLine[],
+  ctx: Pick<EngineContext, "ingredients" | "userAllergens" | "userDiets">,
+): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const line of lines) {
+    const meta = ctx.ingredients.get(line.ingredientId);
+    const reason = meta && conflictFor(meta, ctx);
+    if (reason) out[line.lineId] = reason;
+  }
+  return out;
+}
+
 /** Substitutos de uma linha: válidos primeiro (despensa > qualidade), bloqueados à parte com o motivo. */
 export function candidatesFor(line: RecipeLine, ctx: EngineContext): { valid: Candidate[]; blocked: BlockedSwap[] } {
   const valid: Candidate[] = [];
@@ -119,7 +133,9 @@ export function pantryCoverage(
   expiring: ReadonlySet<string> = new Set(),
 ) {
   const availability = (line: RecipeLine): "direct" | "swap" | "none" => {
-    if (ctx.has(line.ingredientId)) return "direct";
+    // Ter em casa não basta: o que a pessoa não pode comer conta como falta e pede troca.
+    const meta = ctx.ingredients.get(line.ingredientId);
+    if (ctx.has(line.ingredientId) && !(meta && conflictFor(meta, ctx))) return "direct";
     const good = candidatesFor(line, ctx).valid.find((c) => c.inPantry && c.quality >= 2);
     return good ? "swap" : "none";
   };
@@ -150,7 +166,7 @@ export function pantryCoverage(
   }
   const essentialCoverage = essTotal ? essOk / essTotal : 1;
   const importantCoverage = impTotal ? impScore / impTotal : 1;
-  const usesExpiring = lines.some((l) => expiring.has(l.ingredientId) && ctx.has(l.ingredientId));
+  const usesExpiring = lines.some((l) => expiring.has(l.ingredientId) && availability(l) === "direct");
   const optionalBonus = optTotal ? optOk / optTotal : 0;
   const badge: PantryBadge =
     missing > 0 ? { kind: "missing", count: missing } : swaps > 0 ? { kind: "swaps", count: swaps } : { kind: "all" };
