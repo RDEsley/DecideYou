@@ -135,15 +135,10 @@
   }
 }
 
-@layer components {
-  .cartoon {
-    border: 2px solid var(--line);
-    box-shadow: var(--shadow-cartoon);
-  }
-  .cartoon-sm {
-    border: 2px solid var(--line);
-    box-shadow: var(--shadow-cartoon-sm);
-  }
+/* Contorno e sombra dura dos cards. É utilitário para aceitar variantes (xl:cartoon). */
+@utility cartoon {
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-cartoon);
 }
 
 @media (prefers-reduced-motion: reduce) {

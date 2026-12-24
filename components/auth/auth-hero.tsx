@@ -26,7 +26,8 @@ export function AuthHero() {
         <div className="mt-8 max-w-lg">
           <p className="font-display text-lg font-bold text-[#8F3520]">{BRAND.promise}</p>
           <p className="mt-2 font-display text-5xl leading-[1.05] font-extrabold tracking-tight xl:text-6xl">
-            {BRAND.tagline}
+            {BRAND.tagline.split(",")[0]},{" "}
+            <span className="whitespace-nowrap">{BRAND.tagline.split(",")[1]?.trim()}</span>
           </p>
         </div>
       </div>

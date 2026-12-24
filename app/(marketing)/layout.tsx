@@ -19,11 +19,17 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
               <strong className="text-ink">{BRAND.name}</strong> — {BRAND.tagline}
             </span>
           </div>
-          <nav aria-label="Rodapé" className="flex gap-4">
-            <Link href="/termos" className="hover:text-ink hover:underline">
+          <nav aria-label="Rodapé" className="flex gap-2">
+            <Link
+              href="/termos"
+              className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:text-ink hover:underline"
+            >
               Termos
             </Link>
-            <Link href="/privacidade" className="hover:text-ink hover:underline">
+            <Link
+              href="/privacidade"
+              className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:text-ink hover:underline"
+            >
               Privacidade
             </Link>
           </nav>

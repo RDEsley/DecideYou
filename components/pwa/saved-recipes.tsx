@@ -34,7 +34,7 @@ export function SavedRecipes() {
           {/* <a> de propósito: sem internet, a navegação precisa passar pelo service worker. */}
           <a
             href={r.path}
-            className="cartoon flex min-h-12 items-center justify-center rounded-2xl bg-surface px-4 font-display font-bold hover:bg-surface-2"
+            className="flex min-h-12 items-center justify-center rounded-2xl bg-surface px-4 font-display font-bold cartoon hover:bg-surface-2"
           >
             {r.title}
           </a>

@@ -184,7 +184,7 @@ export function WeekPlan({
                           <span className="flex flex-wrap items-center gap-1 text-xs text-muted">
                             {entry.status === "cooked" ? (
                               <>
-                                <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden /> feito ·
+                                <CheckCircle2 className="h-3.5 w-3.5 text-success" aria-hidden /> feito ·{" "}
                               </>
                             ) : null}
                             {entry.leftoverOf ? "sobra · " : ""}
@@ -213,7 +213,7 @@ export function WeekPlan({
         aria-labelledby="celula"
         onClose={() => setCell(null)}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        className="cartoon m-auto w-[min(26rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-ink backdrop:bg-black/50"
+        className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-card bg-surface p-0 text-ink cartoon backdrop:bg-black/50"
       >
         {cell ? (
           <CellEditor

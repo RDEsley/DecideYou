@@ -55,7 +55,8 @@ export default function HomePage() {
               {BRAND.promise}
             </p>
             <h1 className="mt-5 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl">
-              {BRAND.tagline.split(",")[0]}, <span className="text-brand">{BRAND.tagline.split(",")[1]?.trim()}</span>
+              {BRAND.tagline.split(",")[0]},{" "}
+              <span className="whitespace-nowrap text-brand">{BRAND.tagline.split(",")[1]?.trim()}</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{BRAND.description}</p>
             <div className="mt-8 grid gap-3 sm:flex">
@@ -67,7 +68,7 @@ export default function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <figure className="cartoon mx-auto w-full max-w-md overflow-hidden rounded-[28px] bg-surface">
+          <figure className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] bg-surface cartoon">
             <Image
               src="/images/marca/landing-hero.webp"
               alt="Tigela de risoto de cogumelos com lascas de parmesão sobre mesa de madeira"
@@ -95,7 +96,7 @@ export default function HomePage() {
         </h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-3">
           {STEPS.map((s, i) => (
-            <li key={s.verb} className="cartoon rounded-card bg-surface p-6">
+            <li key={s.verb} className="rounded-card bg-surface p-6 cartoon">
               <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-line bg-primary font-display text-lg font-extrabold text-primary-ink">
                 {i + 1}
               </span>
@@ -114,7 +115,7 @@ export default function HomePage() {
           </h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {FEATURES.map(({ Icon, title, text }) => (
-              <article key={title} className="cartoon rounded-card bg-surface p-6">
+              <article key={title} className="rounded-card bg-surface p-6 cartoon">
                 <Icon className="h-8 w-8 text-secondary" aria-hidden />
                 <h3 className="mt-3 font-display text-xl font-extrabold">{title}</h3>
                 <p className="mt-2 text-muted">{text}</p>

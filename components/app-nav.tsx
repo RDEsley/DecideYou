@@ -19,6 +19,8 @@ const ITEMS = [
 /** Barra de abas embaixo no celular; links no cabeçalho a partir de 640 px. */
 export function AppNav() {
   const pathname = usePathname();
+  // Nas boas-vindas todo link voltaria para cá mesmo: só o passo a passo importa.
+  if (pathname === "/boas-vindas") return null;
   return (
     <nav
       aria-label="Principal"

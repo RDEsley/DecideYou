@@ -2,6 +2,7 @@
 
 import { Check, ShieldAlert } from "lucide-react";
 import { useId, type ReactNode } from "react";
+import { control } from "@/components/ui/control";
 import { cn } from "@/lib/utils";
 import { ALLERGENS, COOKING_LEVELS, DIETS, EQUIPMENT, MEALS, THEMES } from "@/lib/preferences/options";
 import type { PreferencesInput } from "@/lib/validators/preferences";
@@ -127,7 +128,7 @@ export function MealsSection({ value, onChange, errors }: SectionProps) {
                   <span className="max-sm:sr-only">por volta de</span>
                   <input
                     type="time"
-                    className="rounded-xl border-2 border-line bg-surface px-2 py-1.5 font-semibold text-ink"
+                    className={cn(control, "min-h-11! w-auto! px-3! shadow-none!")}
                     value={current?.time ?? ""}
                     aria-label={`Horário do ${meal.label.toLowerCase()}`}
                     onChange={(e) =>
@@ -177,7 +178,7 @@ function NumberInput({
           id={id}
           type="number"
           inputMode="numeric"
-          className="w-36 rounded-2xl border-2 border-line bg-surface px-4 py-2.5 shadow-cartoon-sm aria-[invalid=true]:border-danger"
+          className={cn(control, "w-36!")}
           value={value ?? ""}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-err` : undefined}

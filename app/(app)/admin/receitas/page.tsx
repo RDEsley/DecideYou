@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { StatusButtons } from "@/components/admin/status-buttons";
 import { Badge } from "@/components/recipe/recipe-meta";
+import { PageHeader } from "@/components/ui/page-header";
 import { requireAdmin } from "@/lib/auth/session";
 import { listAllRecipesForAdmin, loadRecipe } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
@@ -14,13 +15,10 @@ export const metadata: Metadata = { title: "Curadoria de receitas", robots: { in
 export default function AdminRecipesPage() {
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-3xl font-extrabold">Curadoria de receitas</h1>
-        <p className="text-muted">
-          Só publica com a checagem completa. Enquanto ninguém cozinhou, a receita aparece com o selo “Ainda não
-          testada”.
-        </p>
-      </header>
+      <PageHeader
+        title="Curadoria de receitas"
+        text="Só publica com a checagem completa. Enquanto ninguém cozinhou, a receita aparece com o selo “Ainda não testada”."
+      />
       <Suspense fallback={<Skeleton />}>
         <RecipeTable />
       </Suspense>
@@ -37,7 +35,7 @@ async function RecipeTable() {
       {rows.map((r, i) => {
         const blockers = details[i]?.blockers ?? [];
         return (
-          <li key={r.id} className="cartoon space-y-3 rounded-card bg-surface p-5">
+          <li key={r.id} className="space-y-3 rounded-card bg-surface p-5 cartoon">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-xl font-extrabold">

@@ -62,7 +62,7 @@ export function DiaryEditor({
     <>
       {error ? <Alert tone="error">{error}</Alert> : null}
       {entries.length ? (
-        <ul className="cartoon divide-y-2 divide-ink/10 rounded-card bg-surface px-4">
+        <ul className="divide-y-2 divide-ink/10 rounded-card bg-surface px-4 cartoon">
           {entries.map((e) => (
             <li key={e.id} className="flex items-center justify-between gap-3 py-3">
               <div className="min-w-0">
@@ -88,7 +88,7 @@ export function DiaryEditor({
         <p className="text-center text-muted">Nada anotado neste dia.</p>
       )}
 
-      <form onSubmit={submit} className="cartoon space-y-4 rounded-card bg-surface p-5">
+      <form onSubmit={submit} className="space-y-4 rounded-card bg-surface p-5 cartoon">
         <h2 className="font-display text-xl font-extrabold">Anotar refeição</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Labeled label="Refeição">

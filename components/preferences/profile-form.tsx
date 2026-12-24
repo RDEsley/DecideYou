@@ -126,7 +126,7 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <details open={Boolean(error)} className="group cartoon rounded-card bg-surface">
+    <details open={Boolean(error)} className="group rounded-card bg-surface cartoon">
       <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-card px-4 [&::-webkit-details-marker]:hidden">
         <span className="min-w-0 flex-1">
           <span className="block font-display text-lg leading-tight font-extrabold">{title}</span>

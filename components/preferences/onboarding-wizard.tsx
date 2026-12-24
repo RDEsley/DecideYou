@@ -120,7 +120,7 @@ export function OnboardingWizard({ initial, firstName }: { initial: PreferencesI
         </div>
       </div>
 
-      <section className="cartoon space-y-6 rounded-card bg-surface p-6 sm:p-8" aria-labelledby="onb-title">
+      <section className="space-y-6 rounded-card bg-surface p-6 cartoon sm:p-8" aria-labelledby="onb-title">
         <h1 id="onb-title" ref={headingRef} tabIndex={-1} className="sr-only">
           {current.title}
         </h1>
@@ -128,10 +128,10 @@ export function OnboardingWizard({ initial, firstName }: { initial: PreferencesI
         {message ? <Alert tone="error">{message}</Alert> : null}
       </section>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-6 flex items-center justify-between gap-3">
         {step > 0 ? (
           <Button variant="ghost" onClick={() => setStep((s) => s - 1)} disabled={pending}>
-            <ArrowLeft className="h-4 w-4" aria-hidden /> Voltar
+            <ArrowLeft className="h-4 w-4" aria-hidden /> <span className="max-sm:sr-only">Voltar</span>
           </Button>
         ) : (
           <span />

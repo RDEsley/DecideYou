@@ -19,11 +19,14 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           <div className="w-full max-w-md">{children}</div>
         </div>
         <footer className="relative z-10 px-6 pb-6 text-center text-xs text-muted">
-          <Link href="/termos" className="underline-offset-4 hover:underline">
+          <Link href="/termos" className="inline-flex min-h-9 items-center px-1 underline-offset-4 hover:underline">
             Termos de uso
           </Link>
           <span aria-hidden> · </span>
-          <Link href="/privacidade" className="underline-offset-4 hover:underline">
+          <Link
+            href="/privacidade"
+            className="inline-flex min-h-9 items-center px-1 underline-offset-4 hover:underline"
+          >
             Privacidade
           </Link>
         </footer>

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PantryEditor, type PantryEntry } from "@/components/kitchen/pantry-editor";
+import { PageHeader } from "@/components/ui/page-header";
+import { dateIn, TIMEZONE } from "@/lib/engine/datas";
 import { requireUser } from "@/lib/auth/session";
 import { loadEngineCatalog } from "@/lib/catalog/engine-data";
 import { getPantryRows } from "@/lib/kitchen/pantry";
@@ -35,12 +37,10 @@ const SECTION: Record<string, string> = {
 export default function PantryPage() {
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-3xl font-extrabold">Minha despensa</h1>
-        <p className="mt-1 text-lg text-muted">
-          Marque o que tem em casa. As sugestões usam isso para dizer o que falta e o que dá para trocar.
-        </p>
-      </header>
+      <PageHeader
+        title="Minha despensa"
+        text="Marque o que tem em casa. As sugestões usam isso para dizer o que falta e o que dá para trocar."
+      />
       <Suspense fallback={<Skeleton />}>
         <Pantry />
       </Suspense>
@@ -65,5 +65,5 @@ async function Pantry() {
       custom: Boolean(row),
     };
   });
-  return <PantryEditor entries={entries} />;
+  return <PantryEditor entries={entries} today={dateIn(TIMEZONE, new Date())} />;
 }

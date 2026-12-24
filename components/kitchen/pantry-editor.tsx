@@ -1,12 +1,15 @@
 "use client";
 
-import { Check, ChevronDown, Search, Undo2 } from "lucide-react";
+import { ChevronDown, Search, Undo2 } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useState, useTransition } from "react";
 import { savePantryItemAction, savePantryItemsAction } from "@/app/(app)/despensa/actions";
 import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Chip } from "@/components/ui/chip";
+import { control } from "@/components/ui/control";
+import { expiryOf } from "@/lib/engine/validade";
 import { cn } from "@/lib/utils";
 
 export type PantryEntry = {
@@ -24,7 +27,13 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 const inHouse = (i: PantryEntry) => i.hasIt || i.alwaysHave;
 
 /** Gavetas em grade, só uma aberta por vez (ocupa a linha toda): cabe no celular sem rolagem longa. A busca abre todas. */
-export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
+export function PantryEditor({
+  entries,
+  today,
+}: {
+  entries: PantryEntry[];
+  /** AAAA-MM-DD no Brasil. */ today: string;
+}) {
   const [items, setItems] = useState(entries);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<string | null>(null);
@@ -107,6 +116,7 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
   const visible = groups.flatMap(([, list]) => list);
   const count = items.filter(inHouse).length;
   const perishable = items.filter((i) => i.hasIt && !i.basic);
+  const expired = perishable.filter((i) => expiryOf(i.expiresOn, today) === "expired").length;
 
   return (
     <div className="space-y-4">
@@ -120,10 +130,10 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar ingrediente"
-            className="min-h-12 w-full rounded-2xl border-2 border-line bg-surface pr-3 pl-10"
+            className={cn(control, "pl-11!")}
           />
         </label>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-h-11 flex-wrap items-center gap-x-1 gap-y-2">
           <p className="mr-auto text-sm font-bold" aria-live="polite">
             {count} de {items.length} em casa
           </p>
@@ -132,14 +142,26 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
               <Undo2 className="h-4 w-4" aria-hidden /> Desfazer
             </Button>
           ) : null}
-        </div>
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="outline" size="sm" disabled={busy || !visible.length} onClick={() => mark(visible, true)}>
-            Selecionar tudo
-          </Button>
-          <Button variant="outline" size="sm" disabled={busy || !visible.length} onClick={() => mark(visible, false)}>
-            Desmarcar tudo
-          </Button>
+          <div className="flex">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="px-2!"
+              disabled={busy || !visible.length}
+              onClick={() => mark(visible, true)}
+            >
+              Marcar tudo
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="px-2!"
+              disabled={busy || !visible.length}
+              onClick={() => mark(visible, false)}
+            >
+              Desmarcar tudo
+            </Button>
+          </div>
         </div>
       </div>
       {error ? <Alert tone="error">{error}</Alert> : null}
@@ -162,12 +184,14 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
               onClick={() => mark(list, !list.every(inHouse))}
               className="mb-2 min-h-11 font-display text-sm font-bold text-brand underline underline-offset-4"
             >
-              {list.every(inHouse) ? "Desmarcar" : "Selecionar"} {list.length === 1 ? "este" : `estes ${list.length}`}
+              {list.every(inHouse) ? "Desmarcar" : "Marcar"} {list.length === 1 ? "este" : `estes ${list.length}`}
             </button>
             <ul className="flex flex-wrap gap-2">
               {list.map((i) => (
                 <li key={i.id}>
-                  <Toggle on={inHouse(i)} label={i.name} onClick={() => toggle(i)} />
+                  <Chip on={inHouse(i)} onClick={() => toggle(i)} className="px-3 text-sm">
+                    {i.name}
+                  </Chip>
                 </li>
               ))}
             </ul>
@@ -177,7 +201,7 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
         {perishable.length && !q ? (
           <Drawer
             title="Validade"
-            note="opcional"
+            note={expired ? `${expired} ${expired > 1 ? "vencidos" : "vencido"}` : "opcional"}
             open={open === EXPIRY}
             onToggle={() => setOpen(open === EXPIRY ? null : EXPIRY)}
           >
@@ -186,13 +210,20 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
               {perishable.map((i) => (
                 <li key={i.id}>
                   <label className="flex items-center justify-between gap-3 font-semibold">
-                    <span className="min-w-0 truncate">{i.name}</span>
-                    <input
-                      type="date"
-                      value={i.expiresOn ?? ""}
-                      onChange={(e) => save({ ...i, expiresOn: e.target.value || null })}
-                      className="min-h-11 shrink-0 rounded-xl border-2 border-line bg-surface px-2 text-sm"
-                    />
+                    <span className="min-w-0">
+                      <span className="block truncate">{i.name}</span>
+                      {expiryOf(i.expiresOn, today) ? (
+                        <span
+                          className={cn(
+                            "block text-sm font-bold",
+                            expiryOf(i.expiresOn, today) === "expired" ? "text-danger" : "text-muted",
+                          )}
+                        >
+                          {expiryOf(i.expiresOn, today) === "expired" ? "Passou da validade" : "Vence logo"}
+                        </span>
+                      ) : null}
+                    </span>
+                    <ExpiryInput value={i.expiresOn} onSave={(expiresOn) => save({ ...i, expiresOn })} />
                   </label>
                 </li>
               ))}
@@ -209,7 +240,7 @@ export function PantryEditor({ entries }: { entries: PantryEntry[] }) {
 /** Despensa ainda sem nada marcado além dos básicos. */
 function Welcome() {
   return (
-    <div className="cartoon flex items-center gap-4 overflow-hidden rounded-card bg-surface">
+    <div className="flex items-center gap-4 overflow-hidden rounded-card bg-surface cartoon">
       <Image
         src="/images/marca/empty-pantry.webp"
         alt=""
@@ -242,7 +273,7 @@ function Drawer({
   children: React.ReactNode;
 }) {
   return (
-    <section className={cn("cartoon rounded-card bg-surface", open && "col-span-full")}>
+    <section className={cn("rounded-card bg-surface cartoon", open && "col-span-full")}>
       <h2>
         <button
           type="button"
@@ -262,19 +293,26 @@ function Drawer({
   );
 }
 
-function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+/** Ano com dedo a mais ou a menos não é validade de comida. */
+const plausible = (date: string) => date >= "2000" && date < "2100";
+
+/** O navegador avisa a cada número digitado ("0002-12-23"): só grava data completa, e só apaga ao sair do campo. */
+function ExpiryInput({ value, onSave }: { value: string | null; onSave: (date: string | null) => void }) {
+  const [draft, setDraft] = useState(value ?? "");
   return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-line px-3 text-sm font-bold",
-        on ? "bg-secondary text-bg" : "bg-surface hover:bg-surface-2",
-      )}
-    >
-      {on ? <Check className="h-4 w-4" aria-hidden /> : null}
-      {label}
-    </button>
+    <input
+      type="date"
+      value={draft}
+      onChange={(e) => {
+        const next = e.target.value;
+        setDraft(next);
+        if (plausible(next) && next !== value) onSave(next);
+      }}
+      onBlur={(e) => {
+        if (!e.target.value && !e.target.validity.badInput && value) onSave(null);
+        else if (e.target.value && !plausible(e.target.value)) setDraft(value ?? "");
+      }}
+      className={cn(control, "w-auto! shrink-0 px-3")}
+    />
   );
 }

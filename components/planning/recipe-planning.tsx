@@ -79,7 +79,7 @@ export function RecipePlanning({
 
       {days ? (
         <form
-          className="cartoon grid items-end gap-3 rounded-card bg-surface p-4 sm:grid-cols-[1fr_1fr_auto]"
+          className="grid items-end gap-3 rounded-card bg-surface p-4 cartoon sm:grid-cols-[1fr_1fr_auto]"
           onSubmit={(e) => {
             e.preventDefault();
             const data = new FormData(e.currentTarget);

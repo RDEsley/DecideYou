@@ -157,7 +157,7 @@ export function ShoppingList({
           </div>
 
           {sections.map((section, index) => (
-            <section key={section.name} aria-label={section.name} className="cartoon rounded-card bg-surface p-4">
+            <section key={section.name} aria-label={section.name} className="rounded-card bg-surface p-4 cartoon">
               {organizing ? (
                 <div className="mb-2 flex items-center gap-2">
                   <input
@@ -209,12 +209,7 @@ export function ShoppingList({
                             ) : null}
                           </span>
                           {line.recipeIds.some((id) => titles[id]) ? (
-                            <span className="block text-sm text-muted">
-                              {line.recipeIds
-                                .map((id) => titles[id])
-                                .filter(Boolean)
-                                .join(", ")}
-                            </span>
+                            <span className="block text-sm text-muted">{recipesOf(line.recipeIds, titles)}</span>
                           ) : null}
                         </span>
                       </label>
@@ -275,6 +270,12 @@ export function ShoppingList({
       )}
     </div>
   );
+}
+
+/** "Risoto, Omelete e mais 3": a lista de mercado precisa caber na tela. */
+function recipesOf(ids: readonly string[], titles: Record<string, string>) {
+  const names = ids.map((id) => titles[id]).filter(Boolean);
+  return names.slice(0, 2).join(", ") + (names.length > 2 ? ` e mais\u00a0${names.length - 2}` : "");
 }
 
 const NEW = "__nova";
