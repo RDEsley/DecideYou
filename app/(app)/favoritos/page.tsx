@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 import { ButtonLink } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { PageHeader } from "@/components/ui/page-header";
+import { RemoveCook } from "@/components/kitchen/remove-cook";
 import { requireUser } from "@/lib/auth/session";
 import { listFavorites, listHistory } from "@/lib/kitchen/history";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,7 +17,7 @@ const day = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "Ame
 export default function FavoritesPage() {
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-3xl font-extrabold">Favoritos e histórico</h1>
+      <PageHeader title="Favoritos e histórico" />
       <Suspense fallback={<Skeleton />}>
         <Lists />
       </Suspense>
@@ -41,7 +44,11 @@ async function Lists() {
             ))}
           </ul>
         ) : (
-          <Empty text="Toque no coração de uma receita para guardar aqui." href="/decidir" action="Ver sugestões" />
+          <EmptyState title="Nenhuma favorita ainda" text="Toque no coração de uma receita para guardar aqui.">
+            <ButtonLink href="/decidir" variant="outline">
+              Ver sugestões
+            </ButtonLink>
+          </EmptyState>
         )}
       </section>
 
@@ -54,7 +61,7 @@ async function Lists() {
             {history.map((h) => (
               <li
                 key={h.id}
-                className="cartoon flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4 cartoon"
               >
                 <div className="min-w-0 space-y-1">
                   <p className="font-display text-xl font-extrabold">{h.title}</p>
@@ -73,33 +80,28 @@ async function Lists() {
                   ) : null}
                   {h.notes ? <p className="text-sm break-words">“{h.notes}”</p> : null}
                 </div>
-                {h.status === "published" ? (
-                  <ButtonLink href={`/receita/${h.slug}`} variant="outline" size="sm">
-                    Fazer de novo
-                  </ButtonLink>
-                ) : null}
+                <div className="flex flex-wrap items-center gap-1">
+                  {h.status === "published" ? (
+                    <ButtonLink href={`/receita/${h.slug}?porcoes=${h.servings}`} variant="outline" size="sm">
+                      Fazer de novo
+                    </ButtonLink>
+                  ) : null}
+                  <RemoveCook id={h.id} title={h.title} />
+                </div>
               </li>
             ))}
           </ol>
         ) : (
-          <Empty
+          <EmptyState
+            title="Seu histórico começa no próximo prato"
             text="Termine uma receita no modo cozinha e ela aparece aqui."
-            href="/hoje"
-            action="Escolher um prato"
-          />
+          >
+            <ButtonLink href="/hoje" variant="outline">
+              Escolher um prato
+            </ButtonLink>
+          </EmptyState>
         )}
       </section>
     </>
-  );
-}
-
-function Empty({ text, href, action }: { text: string; href: string; action: string }) {
-  return (
-    <div className="cartoon space-y-4 rounded-card bg-surface p-6 text-center">
-      <p className="text-lg text-muted">{text}</p>
-      <ButtonLink href={href} variant="outline">
-        {action}
-      </ButtonLink>
-    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { AlarmClock, CalendarX2, Check } from "lucide-react";
+import { AlarmClock, CalendarX2, Check, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import Link from "next/link";
@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { LogoMark } from "@/components/brand/logo";
 import { DecideButton } from "@/components/kitchen/decide-button";
-import { RecipeCard } from "@/components/recipe/recipe-card";
+import { BADGE_TONE, RecipeCard } from "@/components/recipe/recipe-card";
 import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { requireUser } from "@/lib/auth/session";
 import { badgeLabel } from "@/lib/engine/faltas";
@@ -15,8 +15,10 @@ import { clockIn, nextMeal } from "@/lib/preferences/next-meal";
 import { labelOf, MEALS } from "@/lib/preferences/options";
 import { getPreferences } from "@/lib/preferences/repo";
 import { ButtonLink } from "@/components/ui/button";
+import { chipClasses } from "@/components/ui/chip";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Meter } from "@/components/planning/meter";
 import { TabsNav } from "@/components/ui/tabs-nav";
-import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = { title: "Hoje" };
@@ -33,9 +35,6 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 /** "Leite, Ovo, Pão e mais 4": o aviso não pode empurrar as sugestões para fora da tela. */
 const someOf = (names: string[], max = 4) =>
   names.length > max ? `${names.slice(0, max).join(", ")} e mais ${names.length - max}` : names.join(", ");
-const TONE = { all: "ok", swaps: "swap", missing: "missing" } as const;
-const chip =
-  "inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-line px-4 font-bold whitespace-nowrap";
 
 async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searchParams"] }) {
   const user = await requireUser();
@@ -53,6 +52,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
 
   const kitchen = await kitchenFor(user.id, now);
   const { three } = suggest(kitchen, meal, shortcut);
+  const { goals, eaten } = kitchen;
   const name = prefs.displayName || user.name.split(" ")[0];
   const href = (r: string | null, a: string | null, path = "/hoje") => {
     const q = new URLSearchParams();
@@ -109,43 +109,70 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
         </p>
       ) : null}
 
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        <section aria-labelledby="sugestoes">
+      {/* No celular a decisão em um toque vem antes das cartas; no desktop vai para a coluna ao lado. */}
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
+        <div className="xl:col-start-2 xl:rounded-card xl:bg-surface xl:p-5 xl:cartoon">
+          <DecideButton meal={meal} shortcut={shortcut} titles={three.map((r) => r.title)}>
+            <ButtonLink href={href(meal, shortcut, "/decidir")} variant="outline" block className="max-sm:px-2">
+              Ver nas cartas
+            </ButtonLink>
+          </DecideButton>
+        </div>
+
+        <section aria-labelledby="sugestoes" className="xl:col-start-1 xl:row-span-2 xl:row-start-1">
           <h2 id="sugestoes" className="sr-only">
             Sugestões
           </h2>
           {three.length ? (
-            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5">
               {three.map((r) => (
                 <li key={r.id}>
                   <RecipeCard
                     recipe={r}
                     challenge={r.challenge}
-                    badge={{ label: badgeLabel(r.badge), tone: TONE[r.badge.kind] }}
+                    badge={{ label: badgeLabel(r.badge), tone: BADGE_TONE[r.badge.kind] }}
                   />
                 </li>
               ))}
             </ul>
           ) : (
-            <div className="cartoon rounded-card bg-surface p-8 text-center">
-              <p className="font-display text-xl font-extrabold">Nada combina com esse filtro agora</p>
-              <p className="mt-1 text-muted">
-                {kitchen.recipes.length
+            <EmptyState
+              title="Nada combina com esse filtro agora"
+              text={
+                kitchen.recipes.length
                   ? "Tente outra refeição ou outro atalho, ou atualize sua despensa."
-                  : "As receitas estão em revisão e aparecem aqui assim que forem publicadas."}
-              </p>
-            </div>
+                  : "As receitas estão em revisão e aparecem aqui assim que forem publicadas."
+              }
+            >
+              {shortcut ? (
+                <ButtonLink href={href(meal, null)} variant="outline">
+                  Tirar o atalho
+                </ButtonLink>
+              ) : (
+                <ButtonLink href="/despensa" variant="outline">
+                  Abrir a despensa
+                </ButtonLink>
+              )}
+            </EmptyState>
           )}
         </section>
 
-        <aside className="grid gap-4 md:grid-cols-2 xl:block xl:space-y-4">
-          <div className="cartoon rounded-card bg-surface p-5">
-            <DecideButton meal={meal} shortcut={shortcut} titles={three.map((r) => r.title)} />
-            <ButtonLink href={href(meal, shortcut, "/decidir")} variant="outline" block>
-              Escolher nas cartas
-            </ButtonLink>
-          </div>
-          <nav aria-label="Atalhos" className="cartoon rounded-card bg-surface p-5">
+        <aside className="grid gap-4 self-start md:auto-cols-fr md:grid-flow-col xl:col-start-2 xl:block xl:space-y-4">
+          {goals.kcal != null || goals.protein != null ? (
+            <section className="relative space-y-3 rounded-card bg-surface p-5 cartoon hover:bg-surface-2">
+              <h2 className="flex items-center justify-between font-display text-lg font-extrabold">
+                <Link href="/metas" className="after:absolute after:inset-0">
+                  Seu dia
+                </Link>
+                <ChevronRight className="h-5 w-5" aria-hidden />
+              </h2>
+              {goals.kcal != null ? <Meter label="Calorias" unit="kcal" value={eaten.kcal} goal={goals.kcal} /> : null}
+              {goals.protein != null ? (
+                <Meter label="Proteína" unit="g" value={eaten.protein} goal={goals.protein} />
+              ) : null}
+            </section>
+          ) : null}
+          <nav aria-label="Atalhos" className="rounded-card bg-surface p-5 cartoon">
             <h2 className="mb-3 font-display text-lg font-extrabold">Atalhos</h2>
             <ul className="grid grid-cols-2 gap-2">
               {SHORTCUTS.map((s) => {
@@ -155,11 +182,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                     <Link
                       href={href(meal, on ? null : s.code)}
                       aria-current={on ? "page" : undefined}
-                      className={cn(
-                        chip,
-                        "w-full justify-center px-2 text-center text-sm",
-                        on ? "bg-accent text-accent-ink" : "bg-surface hover:bg-surface-2",
-                      )}
+                      className={chipClasses(on, "w-full px-2 text-center text-sm")}
                     >
                       {on ? <Check className="h-4 w-4" aria-hidden /> : null}
                       {s.label}
@@ -168,7 +191,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                 );
               })}
             </ul>
-            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-sm">
+            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-sm lg:hidden">
               <Link
                 href="/receitas"
                 className="flex min-h-11 items-center justify-center font-bold underline underline-offset-4"

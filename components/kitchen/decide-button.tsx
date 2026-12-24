@@ -15,10 +15,13 @@ export function DecideButton({
   meal,
   shortcut,
   titles,
+  children,
 }: {
   meal: string | null;
   shortcut: string | null;
   titles: string[];
+  /** Ação ao lado do sorteio (ver nas cartas). */
+  children?: React.ReactNode;
 }) {
   const router = useRouter();
   const [spinning, setSpinning] = useState(false);
@@ -53,11 +56,14 @@ export function DecideButton({
   }
 
   return (
-    <div className="space-y-3">
-      <Button size="lg" block onClick={run} disabled={spinning} aria-describedby="decide-status">
-        <Dices className={spinning ? "h-6 w-6 motion-safe:animate-spin" : "h-6 w-6"} aria-hidden />
-        {spinning ? "Decidindo…" : "Decide pra mim"}
-      </Button>
+    <div className="relative flex flex-col gap-3">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-1">
+        <Button block onClick={run} disabled={spinning} aria-describedby="decide-status" className="max-sm:px-2">
+          <Dices className={spinning ? "h-5 w-5 shrink-0 motion-safe:animate-spin" : "h-5 w-5 shrink-0"} aria-hidden />
+          {spinning ? "Decidindo…" : "Decide pra mim"}
+        </Button>
+        {children}
+      </div>
       <p
         id="decide-status"
         aria-live="polite"

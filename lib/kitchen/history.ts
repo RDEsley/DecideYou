@@ -145,3 +145,10 @@ export async function listHistory(userId: string) {
     .orderBy(desc(s.cookLog.cookedAt))
     .limit(50);
 }
+
+/** Tira um registro do histórico (toque errado, teste). O diário e o plano não mudam. */
+export async function removeCook(userId: string, id: string): Promise<void> {
+  await db()
+    .delete(s.cookLog)
+    .where(and(eq(s.cookLog.userId, userId), eq(s.cookLog.id, id)));
+}
