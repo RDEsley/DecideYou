@@ -36,7 +36,7 @@ export async function loadEngineCatalog(): Promise<{
   substitutions: Substitution[];
   recipes: EngineRecipe[];
 }> {
-  "use cache";
+  "use cache: remote";
   cacheTag("recipes", "catalog");
   cacheLife("hours");
   const d = db();
@@ -56,6 +56,12 @@ export async function loadEngineCatalog(): Promise<{
           ),
         )
     : [];
+  const linesOf = new Map<string, typeof lines>();
+  for (const l of lines) {
+    const own = linesOf.get(l.recipeId);
+    if (own) own.push(l);
+    else linesOf.set(l.recipeId, [l]);
+  }
   const ingById = new Map(ings.map((i) => [i.id, i]));
 
   return {
@@ -84,7 +90,7 @@ export async function loadEngineCatalog(): Promise<{
       quality: x.quality,
     })),
     recipes: recipes.map((r) => {
-      const own = lines.filter((l) => l.recipeId === r.id);
+      const own = linesOf.get(r.id) ?? [];
       const nutrition = nutritionPerServing(
         own.map((l) => {
           const ing = ingById.get(l.ingredientId)!;

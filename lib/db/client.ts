@@ -12,6 +12,8 @@ let instance: Db | undefined;
 export function db(): Db {
   if (!instance) {
     const pool = new Pool({ connectionString: env().DATABASE_URL });
+    // Conexão parada que o Neon encerra vira evento do pool; sem ouvinte, derrubaria o processo inteiro.
+    pool.on("error", (e: Error) => console.error("Conexão ociosa com o banco caiu:", e.message));
     instance = drizzle({ client: pool, schema });
   }
   return instance;

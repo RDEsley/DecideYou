@@ -6,6 +6,7 @@ import { flushOutbox } from "@/lib/kitchen/outbox";
 import { flushChecks } from "@/lib/planning/check-queue";
 
 const OWNER_KEY = "decideyou:owner";
+const SAVE_DELAY_MS = 3000;
 
 /** Apaga o que este aparelho guardou da pessoa: receitas em andamento e páginas (têm despensa e alergias). */
 export async function forgetDevice(): Promise<void> {
@@ -41,6 +42,8 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
       await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
       // Antes de guardar a lista de compras, envia o que foi marcado sem sinal.
       if (userId) await flushChecks(userId);
+      // As cópias baixam a receita de novo: espera a tela terminar de carregar para não disputar a rede.
+      await new Promise((resolve) => setTimeout(resolve, SAVE_DELAY_MS));
       if (active && paths) await savePages(paths.split(" "));
     })().catch(() => {
       // Sem service worker o app funciona igual, só não abre offline.

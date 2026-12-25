@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Padrão: 4 h. Foto de receita quase nunca muda; trocada com o mesmo nome, a nova aparece em até 7 dias.
+  images: { minimumCacheTTL: 604800 },
   turbopack: {
     rules: {
       "*.css": {

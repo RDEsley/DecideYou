@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "./link-pending";
 import { cn } from "@/lib/utils";
 
 export type TabLink = { href: string; label: string; on: boolean };
@@ -23,11 +24,12 @@ export function TabsNav({ label, tabs, cols }: { label: string; tabs: TabLink[];
               scroll={false}
               aria-current={t.on ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center justify-center rounded-2xl border-2 border-line px-1 text-center font-display text-sm font-bold sm:text-base",
+                "relative flex min-h-11 items-center justify-center rounded-2xl border-2 border-line px-1 text-center font-display text-sm font-bold sm:text-base",
                 t.on ? "bg-accent text-accent-ink" : "bg-surface hover:bg-surface-2",
               )}
             >
               {t.label}
+              <LinkPending />
             </Link>
           </li>
         ))}

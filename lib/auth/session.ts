@@ -2,13 +2,14 @@ import "server-only";
 import { io } from "next/cache";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { cache } from "react";
 import { isGuestEmail } from "./guest";
 import { auth } from "./server";
 
 export type CurrentUser = { id: string; name: string; email: string; role: "user" | "admin"; isGuest: boolean };
 
-/** Camada de acesso: única forma de obter o usuário da sessão no servidor. */
-export async function getCurrentUser(): Promise<CurrentUser | null> {
+/** Camada de acesso: única forma de obter o usuário da sessão no servidor. Layout e página dividem a mesma leitura. */
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   // headers() primeiro: marca o trecho como dinâmico antes de tocar no banco.
   const requestHeaders = await headers();
   await io(); // a sessão lê o relógio: nunca entra no prefetch nem no shell estático
@@ -17,7 +18,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   const { id, name, email } = session.user;
   const role = (session.user as { role?: string }).role === "admin" ? "admin" : "user";
   return { id, name, email, role, isGuest: isGuestEmail(email) };
-}
+});
 
 export async function requireUser(): Promise<CurrentUser> {
   const user = await getCurrentUser();

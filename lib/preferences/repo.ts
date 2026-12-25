@@ -1,5 +1,6 @@
 import "server-only";
 import { and, eq, isNull } from "drizzle-orm";
+import { cache } from "react";
 import { db, schema } from "@/lib/db/client";
 import { POLICY_VERSION } from "@/lib/legal";
 import { densityForLevel } from "./options";
@@ -28,8 +29,8 @@ const {
 
 export type StoredPreferences = PreferencesInput & { onboardingDone: boolean };
 
-/** Lê as preferências; quem nunca fez onboarding recebe os padrões. */
-export async function getPreferences(userId: string): Promise<StoredPreferences> {
+/** Lê as preferências; quem nunca fez onboarding recebe os padrões. Uma leitura só por página. */
+export const getPreferences = cache(async (userId: string): Promise<StoredPreferences> => {
   const d = db();
   const [profile, meals, diet, equipment, health] = await Promise.all([
     d.query.userProfile.findFirst({ where: eq(userProfile.userId, userId) }),
@@ -54,7 +55,7 @@ export async function getPreferences(userId: string): Promise<StoredPreferences>
     healthConsent: Boolean(health),
     onboardingDone: Boolean(profile.onboardingDoneAt),
   };
-}
+});
 
 /** Grava tudo numa transação. Alergias só existem com consentimento ativo (LGPD art. 11). */
 export async function savePreferences(userId: string, input: PreferencesInput): Promise<void> {

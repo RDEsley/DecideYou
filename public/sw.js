@@ -4,7 +4,7 @@
  * As páginas guardadas têm dados da pessoa (despensa, trocas por alergia): o cache de
  * páginas é apagado ao sair da conta ou trocar de conta (ver components/pwa/pwa.tsx).
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const OFFLINE = "/offline";
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
   if (request.mode === "navigate") event.respondWith(navigate(request, url));
-  else if (isAsset(url)) event.respondWith(assetFirst(request));
+  else if (isAsset(url)) event.respondWith(assetFirst(event));
 });
 
 /** Rede primeiro; sem rede, a página guardada; sem ela, a tela "sem internet". */
@@ -54,14 +54,21 @@ async function navigate(request, url) {
   }
 }
 
-async function assetFirst(request) {
+/** Responde assim que o arquivo chega; guardar a cópia fica para depois, sem segurar a tela. */
+async function assetFirst(event) {
+  const { request } = event;
   const cache = await caches.open(ASSETS);
   const hit = await cache.match(request);
   if (hit) return hit;
   const response = await fetch(request);
   if (response.ok) {
-    await cache.put(request, response.clone());
-    await trim(cache, MAX_ASSETS);
+    const copy = response.clone();
+    event.waitUntil(
+      cache
+        .put(request, copy)
+        .then(() => trim(cache, MAX_ASSETS))
+        .catch(() => {}),
+    );
   }
   return response;
 }
