@@ -15,7 +15,7 @@ import { GoogleButton } from "./google-button";
 
 type Values = { email: string; password: string };
 
-export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
+export function SignInForm({ googleEnabled, emailReady }: { googleEnabled: boolean; emailReady: boolean }) {
   const hydrated = useHydrated();
   const next = safeNext(hydrated ? (new URLSearchParams(window.location.search).get("next") ?? undefined) : undefined);
   const router = useRouter();
@@ -71,9 +71,12 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
           error={errors.password}
           required
           trailing={
-            <Link href="/recuperar-senha" className="text-sm font-bold text-brand underline-offset-4 hover:underline">
-              Esqueci a senha
-            </Link>
+            // Sem envio de e-mail não há como recuperar a senha: o link só levaria a um aviso.
+            emailReady ? (
+              <Link href="/recuperar-senha" className="text-sm font-bold text-brand underline-offset-4 hover:underline">
+                Esqueci a senha
+              </Link>
+            ) : null
           }
         />
         <Button type="submit" size="lg" block disabled={pending || !hydrated} className="mt-2">

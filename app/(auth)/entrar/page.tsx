@@ -5,6 +5,7 @@ import { AuthCard, OrDivider } from "@/components/auth/auth-card";
 import { GuestButton } from "@/components/auth/guest-button";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { Alert } from "@/components/ui/alert";
+import { isEmailReady } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -28,7 +29,7 @@ export default function SignInPage({ searchParams }: PageProps<"/entrar">) {
       <Suspense fallback={null}>
         <SignInNotices searchParams={searchParams} />
       </Suspense>
-      <SignInForm googleEnabled={googleEnabled} />
+      <SignInForm googleEnabled={googleEnabled} emailReady={isEmailReady()} />
       {googleEnabled ? <div className="mt-3" /> : <OrDivider />}
       <GuestButton block />
     </AuthCard>
