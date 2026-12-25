@@ -4,7 +4,6 @@ import { io } from "next/cache";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { LogoMark } from "@/components/brand/logo";
 import { DecideButton } from "@/components/kitchen/decide-button";
 import { BADGE_TONE, RecipeCard } from "@/components/recipe/recipe-card";
 import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
@@ -18,6 +17,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { chipClasses } from "@/components/ui/chip";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Meter } from "@/components/planning/meter";
+import { LinkPending } from "@/components/ui/link-pending";
 import { TabsNav } from "@/components/ui/tabs-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -63,21 +63,18 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
 
   return (
     <div className="space-y-6">
-      <section className="flex items-center gap-4">
-        <LogoMark className="h-14 w-14 shrink-0" animated />
-        <div>
-          <h1 className="font-display text-3xl font-extrabold">Oi, {name}!</h1>
-          <p className="text-lg">
-            {meal ? (
-              <>
-                Sugestões para o <strong>{labelOf(MEALS, meal).toLowerCase()}</strong>.
-              </>
-            ) : (
-              "O que vamos cozinhar?"
-            )}
-          </p>
-        </div>
-      </section>
+      <header>
+        <h1 className="font-display text-3xl font-extrabold">Oi, {name}!</h1>
+        <p className="text-lg">
+          {meal ? (
+            <>
+              Sugestões para o <strong>{labelOf(MEALS, meal).toLowerCase()}</strong>.
+            </>
+          ) : (
+            "O que vamos cozinhar?"
+          )}
+        </p>
+      </header>
 
       <TabsNav
         label="Refeição"
@@ -182,10 +179,11 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
                     <Link
                       href={href(meal, on ? null : s.code)}
                       aria-current={on ? "page" : undefined}
-                      className={chipClasses(on, "w-full px-2 text-center text-sm")}
+                      className={chipClasses(on, "relative w-full px-2 text-center text-sm")}
                     >
                       {on ? <Check className="h-4 w-4" aria-hidden /> : null}
                       {s.label}
+                      <LinkPending />
                     </Link>
                   </li>
                 );

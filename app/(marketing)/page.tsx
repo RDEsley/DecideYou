@@ -2,7 +2,6 @@ import { ArrowRight, ChefHat, Repeat2, Sparkles, Timer } from "lucide-react";
 import Image from "next/image";
 import { GuestButton } from "@/components/auth/guest-button";
 import { FoodPattern } from "@/components/brand/food-pattern";
-import { LogoMark } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { BRAND } from "@/lib/brand";
 
@@ -77,12 +76,9 @@ export default function HomePage() {
               sizes="(min-width: 768px) 28rem, 100vw"
               className="aspect-[4/3] w-full object-cover"
             />
-            <figcaption className="flex items-center gap-3 p-4">
-              <LogoMark className="h-14 w-14 shrink-0" animated title={`${BRAND.mascot}, o mascote do DecideYou`} />
-              <span>
-                <strong className="block font-display text-xl leading-tight font-extrabold">“Hoje tem o quê?”</strong>
-                <span className="text-muted">Deixa comigo. Eu decido em 1 toque.</span>
-              </span>
+            <figcaption className="p-4">
+              <strong className="block font-display text-xl leading-tight font-extrabold">“Hoje tem o quê?”</strong>
+              <span className="text-muted">Deixa comigo. Eu decido em 1 toque.</span>
             </figcaption>
           </figure>
         </div>

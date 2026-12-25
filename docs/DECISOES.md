@@ -282,3 +282,25 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** as receitas em `SIDE_DISH_SLUGS` ficam fora das sugestões, do “Decide pra mim” e da semana
   automática. Continuam em Receitas e como combinação de outros pratos. Sem mudar o banco.
 - **Consequência:** um acompanhamento novo precisa entrar nessa lista.
+
+## D-042 — Cada modo de leitura tem a própria lista de passos
+
+- **Contexto:** o passo guardava dois textos, um por modo. O Iniciante só reescrevia os passos do Já cozinho, então o que
+  o texto curto pulava (picar, separar gemas, preaquecer, ferver a água) também faltava para quem nunca cozinhou.
+- **Decisão:** `recipe_step` ganhou `mode`, e cada receita tem duas listas independentes. O Iniciante começa separando
+  utensílios e ingredientes e traz um passo por ação: 841 passos no total, contra 380 do Já cozinho.
+- **Garantia:** o seed não carrega se o Iniciante tiver menos de 6 passos, não for mais longo que o outro modo ou
+  esquecer um ingrediente (`validateSeed`).
+- **Consequência:** ao trocar de modo no meio do preparo, a pessoa volta ao ponto equivalente, nunca adiante dele.
+
+## D-043 — Funções ao lado do banco
+
+- **Contexto:** as funções rodavam na Virgínia (`iad1`) e o banco fica em São Paulo. Cada consulta cruzava o continente.
+- **Decisão:** `vercel.json` fixa a região `gru1`. Se o banco mudar de região, este arquivo muda junto.
+- **Junto:** o catálogo usa `"use cache: remote"`, dividido entre as instâncias; sessão e preferências são lidas uma vez
+  por página; a página da receita não carrega mais histórico e diário só para calcular trocas.
+
+## D-044 — Uma marca por tela
+
+- **Decisão:** o cabeçalho já mostra o Dedê. Ele não se repete na saudação do Hoje nem na foto da página inicial; fica
+  para telas sem cabeçalho e para momentos próprios (prato pronto, boas-vindas, avisos).
