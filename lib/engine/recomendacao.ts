@@ -8,8 +8,17 @@ import { CHANCE_DESAFIO, PESOS, TOP_SORTEIO } from "./pesos";
 
 export type Mood = "comfort" | "light" | "impress" | "quick" | "meal_prep";
 
+/** Acompanhamentos: seguem no catálogo e nas combinações, mas não são sugeridos como refeição. */
+export const SIDE_DISH_SLUGS: ReadonlySet<string> = new Set([
+  "arroz-branco-soltinho",
+  "feijao-carioca-caseiro",
+  "batata-doce-airfryer",
+]);
+
 export type RecipeCandidate = {
   id: string;
+  /** Só acompanha outro prato. */
+  sideOnly?: boolean;
   tier: "classic" | "simple_special";
   cuisine: string | null;
   difficulty: number;
@@ -51,6 +60,7 @@ export function rank(candidates: readonly RecipeCandidate[], input: RecommendInp
   const out: Ranked[] = [];
 
   for (const r of candidates) {
+    if (r.sideOnly) continue;
     if (input.meal && !r.mealTypes.includes(input.meal)) continue;
     if (input.userEquipment.length && !r.equipmentRequired.every((e) => input.userEquipment.includes(e))) continue;
     if (input.filters.maxMinutes && r.totalMinutes > input.filters.maxMinutes) continue;

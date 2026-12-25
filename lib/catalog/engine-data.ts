@@ -4,7 +4,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { db, schema } from "@/lib/db/client";
 import type { IngredientMeta, RecipeLine, Substitution } from "@/lib/engine/faltas";
 import { nutritionPerServing } from "@/lib/engine/nutricao";
-import type { RecipeCandidate } from "@/lib/engine/recomendacao";
+import { SIDE_DISH_SLUGS, type RecipeCandidate } from "@/lib/engine/recomendacao";
 
 const s = schema;
 
@@ -99,6 +99,7 @@ export async function loadEngineCatalog(): Promise<{
       return {
         id: r.id,
         slug: r.slug,
+        sideOnly: SIDE_DISH_SLUGS.has(r.slug),
         title: r.title,
         subtitle: r.subtitle,
         imageUrl: r.imageUrl,

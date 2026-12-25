@@ -275,3 +275,10 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   preferências de exemplo. As telas e regras são as mesmas, sem um segundo caminho no código e sem mudar o banco.
 - **Limites:** 5 entradas por minuto por IP. Cada entrada nova apaga as contas de visitante com mais de 7 dias.
 - **Consequência:** criar conta a partir da visita começa do zero; a despensa de exemplo não vai junto.
+
+## D-041 — Acompanhamento não é sugerido como refeição
+
+- **Contexto:** arroz branco aparecia como sugestão de almoço, sozinho. O mesmo valia para o feijão e a batata-doce.
+- **Decisão:** as receitas em `SIDE_DISH_SLUGS` ficam fora das sugestões, do “Decide pra mim” e da semana
+  automática. Continuam em Receitas e como combinação de outros pratos. Sem mudar o banco.
+- **Consequência:** um acompanhamento novo precisa entrar nessa lista.
