@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Política de privacidade" };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Política de privacidade" updatedAt="18 de dezembro de 2026">
+    <LegalPage title="Política de privacidade" updatedAt="25 de dezembro de 2026">
       <p>
         Esta política explica, em linguagem simples, quais dados o DecideYou usa, por quê e como você controla tudo
         isso. Seguimos a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).
@@ -27,6 +27,10 @@ export default function PrivacyPage() {
         <li>
           <strong>Alergias e restrições por saúde (dado sensível):</strong> só se você quiser informar, com um
           consentimento separado e específico. O app funciona sem isso.
+        </li>
+        <li>
+          <strong>Modo visitante:</strong> não pedimos nome nem e-mail. O que você mexer fica em uma conta temporária,
+          que passa a ser apagada depois de 7 dias.
         </li>
       </ul>
 

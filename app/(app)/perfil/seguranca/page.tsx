@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { SecurityPanel } from "@/components/preferences/security-panel";
 import { BackLink, PageHeader } from "@/components/ui/page-header";
@@ -27,6 +28,7 @@ export default function SecurityPage() {
 
 async function Panel() {
   const user = await requireUser();
+  if (user.isGuest) redirect("/perfil"); // visitante não tem senha nem outros aparelhos
   const { hasPassword, devices } = await getAccess(user.id);
   return (
     <SecurityPanel

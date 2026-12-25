@@ -7,6 +7,8 @@ import { db, schema } from "@/lib/db/client";
 import { uuidv7 } from "@/lib/db/uuid";
 import { sendMail } from "@/lib/email/send";
 import { env, isEmailReady, isGoogleEnabled } from "@/lib/env";
+import { isGuestEmail } from "./guest";
+import { guestPlugin } from "./guest-plugin";
 import { checkPassword, MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "./password-policy";
 
 const PASSWORD_PATHS = new Set(["/sign-up/email", "/reset-password", "/change-password"]);
@@ -97,6 +99,8 @@ function createAuth() {
       customRules: {
         "/sign-in/email": { window: 10, max: 5 },
         "/sign-up/email": { window: 10, max: 3 },
+        // Cada visita cria uma conta temporária no banco.
+        "/sign-in/guest": { window: 60, max: 5 },
         "/request-password-reset": { window: 60, max: 3 },
         "/forget-password": { window: 60, max: 3 },
         "/send-verification-email": { window: 60, max: 3 },
@@ -116,7 +120,10 @@ function createAuth() {
     },
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
-        const body = (ctx.body ?? {}) as { password?: unknown; newPassword?: unknown };
+        const body = (ctx.body ?? {}) as { email?: unknown; password?: unknown; newPassword?: unknown };
+        if (ctx.path === "/sign-up/email" && typeof body.email === "string" && isGuestEmail(body.email)) {
+          throw new APIError("BAD_REQUEST", { message: "Esse e-mail não é válido.", code: "INVALID_EMAIL" });
+        }
         if (ctx.path === "/delete-user" && !emailReady && !body.password) {
           const session = await getSessionFromCtx(ctx);
           const accounts = session ? await ctx.context.internalAdapter.findAccounts(session.user.id) : [];
@@ -136,7 +143,7 @@ function createAuth() {
         }
       }),
     },
-    plugins: [nextCookies()],
+    plugins: [guestPlugin(), nextCookies()],
   });
 }
 

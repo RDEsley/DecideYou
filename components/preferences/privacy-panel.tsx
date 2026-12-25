@@ -17,10 +17,13 @@ export function PrivacyPanel({
   hasHealthConsent,
   email,
   emailReady,
+  guestDays,
 }: {
   hasHealthConsent: boolean;
   email: string;
   emailReady: boolean;
+  /** Só no modo visitante: em quantos dias a conta temporária é apagada. */
+  guestDays?: number;
 }) {
   const [status, setStatus] = useState<{ tone: "success" | "error" | "info"; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -68,51 +71,57 @@ export function PrivacyPanel({
         )}
       </Panel>
 
-      <Panel title="Excluir minha conta" Icon={Trash2} danger>
-        <p>
-          Apagamos sua conta e todos os seus dados pessoais.{" "}
-          {emailReady ? (
-            <>
-              Para confirmar, enviamos um link para <strong>{email}</strong>.
-            </>
+      {guestDays ? (
+        <Panel title="Dados do modo visitante" Icon={Trash2}>
+          <p>Você não precisa excluir nada: apagamos a conta de visitante depois de {guestDays} dias.</p>
+        </Panel>
+      ) : (
+        <Panel title="Excluir minha conta" Icon={Trash2} danger>
+          <p>
+            Apagamos sua conta e todos os seus dados pessoais.{" "}
+            {emailReady ? (
+              <>
+                Para confirmar, enviamos um link para <strong>{email}</strong>.
+              </>
+            ) : (
+              "Para confirmar, pedimos a sua senha."
+            )}{" "}
+            Isso não pode ser desfeito.
+          </p>
+          {confirmDelete && !emailReady ? (
+            <DeleteWithPassword onCancel={() => setConfirmDelete(false)} />
+          ) : confirmDelete ? (
+            <div className="flex flex-wrap gap-3">
+              <Button
+                variant="danger"
+                disabled={pending}
+                onClick={() =>
+                  startTransition(async () => {
+                    const { error } = await authCall(() =>
+                      authClient.deleteUser({ callbackURL: "/entrar?conta=excluida" }),
+                    );
+                    setConfirmDelete(false);
+                    setStatus(
+                      error
+                        ? { tone: "error", text: authErrorMessage(error) }
+                        : { tone: "info", text: `Enviamos o link de confirmação para ${email}.` },
+                    );
+                  })
+                }
+              >
+                Sim, enviar o link
+              </Button>
+              <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
+                Cancelar
+              </Button>
+            </div>
           ) : (
-            "Para confirmar, pedimos a sua senha."
-          )}{" "}
-          Isso não pode ser desfeito.
-        </p>
-        {confirmDelete && !emailReady ? (
-          <DeleteWithPassword onCancel={() => setConfirmDelete(false)} />
-        ) : confirmDelete ? (
-          <div className="flex flex-wrap gap-3">
-            <Button
-              variant="danger"
-              disabled={pending}
-              onClick={() =>
-                startTransition(async () => {
-                  const { error } = await authCall(() =>
-                    authClient.deleteUser({ callbackURL: "/entrar?conta=excluida" }),
-                  );
-                  setConfirmDelete(false);
-                  setStatus(
-                    error
-                      ? { tone: "error", text: authErrorMessage(error) }
-                      : { tone: "info", text: `Enviamos o link de confirmação para ${email}.` },
-                  );
-                })
-              }
-            >
-              Sim, enviar o link
+            <Button variant="outline" onClick={() => setConfirmDelete(true)}>
+              Quero excluir minha conta
             </Button>
-            <Button variant="ghost" onClick={() => setConfirmDelete(false)}>
-              Cancelar
-            </Button>
-          </div>
-        ) : (
-          <Button variant="outline" onClick={() => setConfirmDelete(true)}>
-            Quero excluir minha conta
-          </Button>
-        )}
-      </Panel>
+          )}
+        </Panel>
+      )}
     </div>
   );
 }

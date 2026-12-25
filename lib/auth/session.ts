@@ -2,9 +2,10 @@ import "server-only";
 import { io } from "next/cache";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
+import { isGuestEmail } from "./guest";
 import { auth } from "./server";
 
-export type CurrentUser = { id: string; name: string; email: string; role: "user" | "admin" };
+export type CurrentUser = { id: string; name: string; email: string; role: "user" | "admin"; isGuest: boolean };
 
 /** Camada de acesso: única forma de obter o usuário da sessão no servidor. */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
@@ -15,7 +16,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   if (!session) return null;
   const { id, name, email } = session.user;
   const role = (session.user as { role?: string }).role === "admin" ? "admin" : "user";
-  return { id, name, email, role };
+  return { id, name, email, role, isGuest: isGuestEmail(email) };
 }
 
 export async function requireUser(): Promise<CurrentUser> {

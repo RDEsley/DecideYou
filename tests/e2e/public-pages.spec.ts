@@ -85,6 +85,20 @@ test("favoritos e decidir exigem login", async ({ page }) => {
   await expect(page).toHaveURL(/\/entrar\?next=%2Fdecidir/);
 });
 
+test("dá para experimentar sem conta pela página inicial e pelo login", async ({ page }) => {
+  for (const path of ["/", "/entrar"]) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Experimentar sem conta" })).toBeEnabled();
+  }
+});
+
+test("entrar como visitante recusa pedido de outro site", async ({ request }) => {
+  const res = await request.post("/api/auth/sign-in/guest", {
+    headers: { "sec-fetch-site": "cross-site", "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" },
+  });
+  expect(res.ok()).toBe(false);
+});
+
 test("visitante vê o menu público com Receitas", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });

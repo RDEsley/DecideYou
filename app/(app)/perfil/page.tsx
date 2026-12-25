@@ -35,9 +35,12 @@ async function Profile() {
   void onboardingDone;
   return (
     <>
-      <PageHeader title="Seu perfil" text={<span className="break-words">{user.email}</span>} />
+      <PageHeader
+        title="Seu perfil"
+        text={user.isGuest ? "Modo visitante" : <span className="break-words">{user.email}</span>}
+      />
       <nav aria-label="Mais" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-        {LINKS.map(({ href, label, Icon }) => (
+        {LINKS.filter((l) => !(user.isGuest && l.href === "/perfil/seguranca")).map(({ href, label, Icon }) => (
           <Link
             key={href}
             href={href}

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PrivacyPanel } from "@/components/preferences/privacy-panel";
 import { BackLink, PageHeader } from "@/components/ui/page-header";
 import { isEmailReady } from "@/lib/env";
+import { GUEST_DAYS } from "@/lib/auth/guest";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -38,5 +39,12 @@ export default function PrivacySettingsPage() {
 async function Panel() {
   const user = await requireUser();
   const prefs = await getPreferences(user.id);
-  return <PrivacyPanel hasHealthConsent={prefs.healthConsent} email={user.email} emailReady={isEmailReady()} />;
+  return (
+    <PrivacyPanel
+      hasHealthConsent={prefs.healthConsent}
+      email={user.email}
+      emailReady={isEmailReady()}
+      guestDays={user.isGuest ? GUEST_DAYS : undefined}
+    />
+  );
 }

@@ -1,5 +1,6 @@
 import { ArrowRight, ChefHat, Repeat2, Sparkles, Timer } from "lucide-react";
 import Image from "next/image";
+import { GuestButton } from "@/components/auth/guest-button";
 import { FoodPattern } from "@/components/brand/food-pattern";
 import { LogoMark } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
@@ -63,9 +64,7 @@ export default function HomePage() {
               <ButtonLink href="/cadastrar" size="lg">
                 Começar grátis <ArrowRight className="h-5 w-5" aria-hidden />
               </ButtonLink>
-              <ButtonLink href="/entrar" size="lg" variant="outline">
-                Já tenho conta
-              </ButtonLink>
+              <GuestButton size="lg" block />
             </div>
           </div>
           <figure className="mx-auto w-full max-w-md overflow-hidden rounded-[28px] bg-surface cartoon">

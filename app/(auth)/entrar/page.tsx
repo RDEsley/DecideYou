@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AuthCard } from "@/components/auth/auth-card";
+import { AuthCard, OrDivider } from "@/components/auth/auth-card";
+import { GuestButton } from "@/components/auth/guest-button";
 import { SignInForm } from "@/components/auth/sign-in-form";
 import { Alert } from "@/components/ui/alert";
 
@@ -28,6 +29,8 @@ export default function SignInPage({ searchParams }: PageProps<"/entrar">) {
         <SignInNotices searchParams={searchParams} />
       </Suspense>
       <SignInForm googleEnabled={googleEnabled} />
+      {googleEnabled ? <div className="mt-3" /> : <OrDivider />}
+      <GuestButton block />
     </AuthCard>
   );
 }
