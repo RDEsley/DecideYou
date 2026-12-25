@@ -144,7 +144,8 @@ Sem `RESEND_API_KEY`, em desenvolvimento os links de confirmação e de recupera
 - [x] **Fase 4 (parte 1) — Planejamento:** plano da semana com sobras, lista de compras que funciona no mercado sem sinal, diário de metas
 - [x] **Revisão geral:** alergia e validade corrigidas na despensa, telas que não travam sem internet, senha e acesso no
       perfil, metas do dia no Hoje, filtro de dieta
-- [ ] **Fase 4 (parte 2) — Alcance:** experimentar sem conta, avisos opcionais por push
+- [x] **Modo visitante:** experimentar sem conta, com despensa de exemplo
+- [ ] **Fase 4 (parte 2) — Alcance:** avisos opcionais por push
 - [ ] **Fase 5 — IA (opcional):** variações a partir da despensa, sempre rotuladas e validadas no servidor
 
 ## Licença

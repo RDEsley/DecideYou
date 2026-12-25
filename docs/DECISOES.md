@@ -267,3 +267,11 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 
 - **Decisão:** chamadas ao servidor passam por `attempt` (`lib/attempt.ts`) ou `authCall` (`lib/auth/client.ts`). Sem sinal,
   a tela diz o que houve e mantém o que foi digitado.
+
+## D-040 — Modo visitante é uma conta temporária de verdade
+
+- **Contexto:** para ver o app por dentro era preciso criar conta. Quem só quer conhecer desistia na porta.
+- **Decisão:** “Experimentar sem conta” cria um usuário com e-mail reservado (`@visitante.invalid`), despensa e
+  preferências de exemplo. As telas e regras são as mesmas, sem um segundo caminho no código e sem mudar o banco.
+- **Limites:** 5 entradas por minuto por IP. Cada entrada nova apaga as contas de visitante com mais de 7 dias.
+- **Consequência:** criar conta a partir da visita começa do zero; a despensa de exemplo não vai junto.

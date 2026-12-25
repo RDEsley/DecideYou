@@ -24,6 +24,7 @@ O repositório é público. Nada aqui depende de segredo estar escondido no cód
 | Open redirect                     | `lib/auth/safe-next.ts` (testado; recusa barra invertida e caractere de controle)                 |
 | Troca de senha e outros aparelhos | `/perfil/seguranca`; pede a senha atual e encerra as outras sessões (D-038)                       |
 | Saída                             | apaga as páginas guardadas no aparelho e as sessões do modo cozinha                               |
+| Modo visitante                    | conta temporária sem senha, com limite por IP; domínio reservado e recusado no cadastro (D-040)   |
 | Exclusão de conta                 | confirmação por e-mail; sem envio, pela senha                                                     |
 
 ## Aplicação
