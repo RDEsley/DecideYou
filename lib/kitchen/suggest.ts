@@ -1,6 +1,6 @@
 import "server-only";
 import { loadEngineCatalog, type CatalogIngredient, type EngineRecipe } from "@/lib/catalog/engine-data";
-import type { EngineContext } from "@/lib/engine/faltas";
+import type { EngineContext, Substitution } from "@/lib/engine/faltas";
 import { decide, pickThree, rank, type Mood, type Ranked, type RecommendInput } from "@/lib/engine/recomendacao";
 import { recentlyCookedFor, skippedLately, tasteFor } from "@/lib/engine/gosto";
 import { getTasteSignals } from "@/lib/kitchen/history";
@@ -48,6 +48,28 @@ export type KitchenState = {
   favorites: ReadonlySet<string>;
 };
 
+const contextFrom = (
+  catalog: { ingredients: CatalogIngredient[]; substitutions: Substitution[] },
+  rows: Awaited<ReturnType<typeof getPantryRows>>,
+  prefs: Awaited<ReturnType<typeof getPreferences>>,
+): EngineContext => ({
+  ingredients: new Map(catalog.ingredients.map((i) => [i.id, i])),
+  substitutions: catalog.substitutions,
+  has: pantryHas(rows, new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id))),
+  userAllergens: prefs.allergens,
+  userDiets: prefs.dietTags,
+});
+
+/** Só o que o motor de faltas usa: a página da receita não precisa de histórico nem diário. */
+export async function engineContextFor(userId: string): Promise<EngineContext> {
+  const [catalog, prefs, rows] = await Promise.all([
+    loadEngineCatalog(),
+    getPreferences(userId),
+    getPantryRows(userId),
+  ]);
+  return contextFrom(catalog, rows, prefs);
+}
+
 /** Monta o contexto dos motores para a pessoa (preferências + despensa + catálogo). */
 export async function kitchenFor(userId: string, today: Date): Promise<KitchenState> {
   const [catalog, prefs, rows, signals] = await Promise.all([
@@ -57,10 +79,10 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
     getTasteSignals(userId, today),
   ]);
   const day = dateIn(TIMEZONE, today);
-  const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));
-  const byId = new Map(catalog.ingredients.map((i) => [i.id, i]));
+  const ctx = contextFrom(catalog, rows, prefs);
   const { soon: expiring, expired } = idsByExpiry(rows, day);
-  const namesOf = (ids: ReadonlySet<string>) => [...ids].map((id) => byId.get(id)?.name ?? "").filter(Boolean);
+  const namesOf = (ids: ReadonlySet<string>) =>
+    [...ids].map((id) => ctx.ingredients.get(id)?.name ?? "").filter(Boolean);
   const goals = { kcal: prefs.kcalTarget, protein: prefs.proteinTargetG };
   const usesGoals = goals.kcal != null || goals.protein != null;
   const eaten = sumDay(usesGoals ? await getDiary(userId, day) : []);
@@ -73,13 +95,7 @@ export async function kitchenFor(userId: string, today: Date): Promise<KitchenSt
     expiredNames: namesOf(expired),
     goals,
     eaten,
-    ctx: {
-      ingredients: byId,
-      substitutions: catalog.substitutions,
-      has: pantryHas(rows, basics),
-      userAllergens: prefs.allergens,
-      userDiets: prefs.dietTags,
-    },
+    ctx,
     input: {
       userEquipment: prefs.equipment,
       cookingLevel: prefs.cookingLevel,

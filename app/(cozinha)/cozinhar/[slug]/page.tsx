@@ -36,12 +36,12 @@ async function Cook({ params }: { params: PageProps<"/cozinhar/[slug]">["params"
   if (recipe.status !== "published" && user?.role !== "admin") notFound();
 
   const items = recipe.groups.flatMap((g) => g.items);
-  const [density, swapPlan, catalog] = await Promise.all([
+  const [density, swapPlan, catalog, prefs] = await Promise.all([
     user ? getDensity(user.id) : null,
-    swapPlanFor(user?.id ?? null, items, new Date()),
+    swapPlanFor(user?.id ?? null, items),
     loadEngineCatalog(),
+    user && recipe.status === "published" ? getPreferences(user.id) : null,
   ]);
-  const prefs = user && recipe.status === "published" ? await getPreferences(user.id) : null;
   const usesGoals = prefs?.kcalTarget != null || prefs?.proteinTargetG != null;
   const meals = MEALS.filter((m) => recipe.mealTypes.includes(m.code)).map((m) => m.code);
   const upcoming = prefs && nextMeal(prefs.meals, clockIn(TIMEZONE, new Date()));
@@ -58,16 +58,7 @@ async function Cook({ params }: { params: PageProps<"/cozinhar/[slug]">["params"
           title: recipe.title,
           baseServings: recipe.baseServings,
           items,
-          steps: recipe.steps.map((s) => ({
-            id: s.id,
-            textShort: s.textShort,
-            textBeginner: s.textBeginner,
-            sensoryCue: s.sensoryCue,
-            timerSeconds: s.timerSeconds,
-            warning: s.warning,
-            technique: s.technique && { title: s.technique.title, body: s.technique.body },
-            lineIds: s.lineIds,
-          })),
+          steps: recipe.steps,
           platingTip: recipe.platingTip,
         }}
         swapPlan={swapPlan}

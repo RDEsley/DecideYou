@@ -119,19 +119,38 @@ function parseLine(line: string): SeedRecipeIngredient {
 }
 
 /** Passo. Ter `cue` (o sinal de ponto) significa que o passo vai ao fogo. */
-export function passo(
-  short: string,
-  beginner: string,
-  uses = "",
-  extra: Omit<SeedStep, "short" | "beginner" | "uses" | "cooking"> = {},
-): SeedStep {
+export function passo(text: string, uses = "", extra: Omit<SeedStep, "text" | "uses" | "cooking"> = {}): SeedStep {
   return {
-    short,
-    beginner,
+    text,
     ...(uses ? { uses: uses.split(" ") } : {}),
     ...(extra.cue ? { cooking: true } : {}),
     ...extra,
   };
+}
+
+/** Linhas da receita com a chave usada em `uses`: `sal` na primeira vez, `sal#2` na segunda. */
+export function linesOf(r: Pick<SeedRecipe, "groups">): { key: string; line: SeedRecipeIngredient }[] {
+  const seen = new Map<string, number>();
+  return r.groups
+    .flatMap((g) => g.items)
+    .map((line) => {
+      const n = (seen.get(line.i) ?? 0) + 1;
+      seen.set(line.i, n);
+      return { key: n > 1 ? `${line.i}#${n}` : line.i, line };
+    });
+}
+
+/** Todo preparo de iniciante começa igual: ler, separar e medir. Sai dos dados, para nunca ficar desatualizado. */
+export function withSetup(r: SeedRecipe): SeedRecipe {
+  const tools = r.utensils.map((u) => u.charAt(0).toLowerCase() + u.slice(1));
+  const list = tools.length > 1 ? `${tools.slice(0, -1).join(", ")} e ${tools.at(-1)}` : tools[0];
+  const setup = passo(
+    `Leia a receita até o fim antes de começar. Separe ${list}. Depois meça todos os ingredientes e deixe à mão.`,
+    linesOf(r)
+      .map((l) => l.key)
+      .join(" "),
+  );
+  return { ...r, beginner: [setup, ...r.beginner] };
 }
 
 type Draft = Omit<SeedRecipe, "groups" | "seasonings"> & {

@@ -78,7 +78,6 @@ async function Recipe({ params, searchParams }: PageProps<"/receita/[slug]">) {
     swapPlanFor(
       user?.id ?? null,
       recipe.groups.flatMap((g) => g.items),
-      new Date(),
     ),
   ]);
   const asked = servings.safeParse(Number(porcoes));

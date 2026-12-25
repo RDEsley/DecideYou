@@ -6,7 +6,7 @@ type Recipe = NonNullable<Awaited<ReturnType<typeof getRecipe>>>;
 type Input = Pick<Recipe, "slug" | "title" | "whyGood" | "subtitle" | "imageUrl" | "totalMinutes" | "baseServings"> & {
   mealTypes: readonly string[];
   groups: readonly { items: readonly RecipeIngredientView[] }[];
-  steps: readonly { textBeginner: string }[];
+  steps: { beginner: readonly { text: string }[] };
   nutrition: { kcal: number; protein: number };
 };
 
@@ -28,7 +28,7 @@ export function recipeJsonLd(r: Input) {
     recipeYield: `${r.baseServings} ${r.baseServings > 1 ? "porções" : "porção"}`,
     recipeCategory: meals.length ? meals : undefined,
     recipeIngredient: r.groups.flatMap((g) => g.items.map((i) => `${scaleItem(i, 1).amount} ${i.name}`.trim())),
-    recipeInstructions: r.steps.map((s) => ({ "@type": "HowToStep", text: s.textBeginner })),
+    recipeInstructions: r.steps.beginner.map((s) => ({ "@type": "HowToStep", text: s.text })),
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${Math.round(r.nutrition.kcal)} kcal`,

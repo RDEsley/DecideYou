@@ -373,9 +373,10 @@ export const recipeStep = pgTable(
     recipeId: uuid("recipe_id")
       .notNull()
       .references(() => recipe.id, { onDelete: "cascade" }),
+    /** Cada modo de leitura tem a própria lista: o Iniciante traz todos os passos, o Já cozinho resume. */
+    mode: readingDensity("mode").notNull().default("beginner"),
     position: integer("position").notNull(),
-    textShort: text("text_short").notNull(),
-    textBeginner: text("text_beginner").notNull(),
+    text: text("text").notNull(),
     /** Passo com fogo/forno precisa de sinal sensorial (regra 8.2). */
     isCooking: boolean("is_cooking").notNull().default(false),
     sensoryCue: text("sensory_cue"),

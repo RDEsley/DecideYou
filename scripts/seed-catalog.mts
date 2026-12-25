@@ -12,6 +12,7 @@ import { eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import * as schema from "../lib/db/schema";
 import { computeAllergens, computeDietTags } from "../lib/engine/catalogo";
+import { linesOf } from "../seed/escrita";
 import { INGREDIENTS, RECIPES, SUBSTITUTIONS, TECHNIQUES, validateSeed } from "../seed";
 
 config({ path: ".env.local", quiet: true });
@@ -130,7 +131,8 @@ await db.transaction(async (tx) => {
     await tx.delete(s.recipePairing).where(eq(s.recipePairing.recipeId, recipeId));
 
     let position = 0;
-    const riIdBySlug = new Map<string, string>();
+    const keyOf = new Map(linesOf(r).map(({ key, line }) => [line, key]));
+    const lineIdByKey = new Map<string, string>();
     for (const [gi, g] of r.groups.entries()) {
       const [group] = await tx
         .insert(s.recipeIngredientGroup)
@@ -153,22 +155,25 @@ await db.transaction(async (tx) => {
             position: position++,
           })
           .returning({ id: s.recipeIngredient.id });
-        if (!riIdBySlug.has(x.i)) riIdBySlug.set(x.i, ri!.id);
+        lineIdByKey.set(keyOf.get(x)!, ri!.id);
       }
     }
     await tx.insert(s.recipeStep).values(
-      r.steps.map((st, idx) => ({
+      [
+        ...r.steps.map((st, idx) => ({ st, idx, mode: "expert" as const })),
+        ...r.beginner.map((st, idx) => ({ st, idx, mode: "beginner" as const })),
+      ].map(({ st, idx, mode }) => ({
         recipeId,
+        mode,
         position: idx + 1,
-        textShort: st.short,
-        textBeginner: st.beginner,
+        text: st.text,
         isCooking: st.cooking ?? false,
         sensoryCue: st.cue ?? null,
         timerSeconds: st.timer ?? null,
         techniqueId: st.technique ? techBySlug.get(st.technique)! : null,
         warning: st.warning ?? null,
         commonMistake: st.mistake ?? null,
-        ingredientIds: (st.uses ?? []).map((u) => riIdBySlug.get(u)!),
+        ingredientIds: (st.uses ?? []).map((u) => lineIdByKey.get(u)!),
       })),
     );
     await tx.insert(s.seasoningTip).values(

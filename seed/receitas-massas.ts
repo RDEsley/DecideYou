@@ -43,31 +43,71 @@ export const MASSAS = [
       "Com atum em lata, entra na última fervura.",
     ],
     steps: [
+      passo("Aqueça o azeite com o alho em fogo baixo por 3 min.", "azeite alho", {
+        cue: "alho dourado-claro e cheiro doce",
+        timer: 180,
+        mistake: "Fogo alto queima o alho e amarga o molho.",
+      }),
+      passo("Junte o tomate, os talos de manjericão e o sal. Fogo baixo por 25 min.", "tomate-pelado manjericao sal", {
+        cue: "o azeite volta à superfície e a colher deixa rastro no fundo",
+        timer: 1500,
+      }),
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal#2", {
+        cue: "firme, com um pontinho branco no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo("Termine a massa no molho por 2 min, com um pouco da água guardada.", "", {
+        cue: "o molho abraça o fio e não escorre",
+        timer: 120,
+        technique: "agua-da-massa",
+      }),
+      passo("Sirva com as folhas de manjericão e o parmesão.", "manjericao parmesao"),
+    ],
+    beginner: [
       passo(
-        "Aqueça o azeite com o alho em fogo baixo por 3 min.",
-        "Comece com tudo frio. O alho deve chiar de leve e ficar dourado-claro. Se escurecer, troque.",
+        "Ponha o tomate numa tigela e amasse com a mão, tirando os cabinhos duros. Descasque os dentes de alho e amasse com o lado da faca, sem picar.",
+        "tomate-pelado alho",
+      ),
+      passo(
+        "Lave o manjericão e separe os talos das folhas. Os talos cozinham no molho; as folhas entram no fim.",
+        "manjericao",
+      ),
+      passo(
+        "Ponha o azeite e o alho na frigideira ainda fria e ligue o fogo baixo. Em uns 3 minutos o alho chia de leve e fica dourado-claro. Se escurecer, jogue fora e recomece.",
         "azeite alho",
         { cue: "alho dourado-claro e cheiro doce", timer: 180, mistake: "Fogo alto queima o alho e amarga o molho." },
       ),
       passo(
-        "Junte o tomate, os talos de manjericão e o sal. Fogo baixo por 25 min.",
-        "Deixe borbulhar de leve, com a panela meio tampada por causa dos respingos. Mexa de vez em quando.",
+        "Junte o tomate com cuidado, porque espirra, os talos de manjericão e a colher de chá de sal. Quando borbulhar, deixe em fogo baixo por 25 minutos, com a tampa pela metade. Mexa a cada 5 minutos.",
         "tomate-pelado manjericao sal",
         { cue: "o azeite volta à superfície e a colher deixa rastro no fundo", timer: 1500 },
       ),
       passo(
-        "Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Ponha a massa quando a água estiver fervendo forte e mexa no primeiro minuto para não grudar.",
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Quando faltarem 10 minutos para o molho, ponha o espaguete na água e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
         "espaguete",
         { cue: "firme, com um pontinho branco no centro", timer: 480, technique: "massa-al-dente" },
       ),
       passo(
-        "Termine a massa no molho por 2 min, com um pouco da água guardada.",
-        "Retire o alho e os talos. Junte a massa ao molho, regue com a água aos poucos e mexa sem parar.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
         "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo("Tire o alho e os talos do molho. Prove e acerte o sal.", "sal"),
+      passo(
+        "Junte a massa ao molho e ligue o fogo médio. Regue com meia xícara da água guardada e mexa por 2 minutos.",
+        "espaguete",
         { cue: "o molho abraça o fio e não escorre", timer: 120, technique: "agua-da-massa" },
       ),
-      passo("Sirva com as folhas de manjericão e o parmesão.", "Rasgue as folhas com a mão.", "manjericao parmesao"),
+      passo(
+        "Desligue. Rasgue as folhas de manjericão com a mão, misture e sirva com o parmesão por cima.",
+        "manjericao parmesao",
+      ),
     ],
     plating: "Gire o espaguete com o pegador e solte no centro. Uma folha de manjericão por cima.",
     leftovers: "O molho vira base de pizza, shakshuka ou lasanha.",
@@ -112,35 +152,72 @@ export const MASSAS = [
       "Com abobrinha em fitas, salteada antes.",
     ],
     steps: [
+      passo("Toste a pimenta na frigideira seca por 1 min.", "pimenta-do-reino", {
+        cue: "perfume forte, sem fumaça",
+        timer: 60,
+        technique: "tostar-especiarias",
+      }),
+      passo("Cozinhe a massa em pouca água, 2 min a menos que o pacote.", "espaguete sal", {
+        cue: "firme no centro e água bem turva",
+        timer: 480,
+        technique: "agua-da-massa",
+      }),
+      passo("Misture o queijo com 5 colheres da água morna até virar pasta.", "pecorino", {
+        technique: "queijo-sem-grumo",
+        mistake: "Água fervendo empelota o queijo na hora.",
+      }),
+      passo("Passe a massa para a frigideira com meia xícara da água. Fogo médio por 1 min.", "", {
+        cue: "líquido branco e levemente grosso",
+        timer: 60,
+      }),
+      passo("Fora do fogo, junte o creme de queijo e mexa rápido.", "", {
+        mistake: "Com o fogo ligado o queijo vira borracha.",
+      }),
+    ],
+    beginner: [
       passo(
-        "Toste a pimenta na frigideira seca por 1 min.",
-        "Fogo médio, mexendo. Quando o cheiro subir, desligue.",
+        "Rale o pecorino no ralo mais fino que tiver, até virar pó. Queijo em fiapo grosso empelota. Ponha numa tigela.",
+        "pecorino",
+      ),
+      passo(
+        "Ponha 1,5 litro de água na panela grande e leve ao fogo alto. É pouca água de propósito: ela fica cheia de amido. Quando ferver, junte o sal.",
+        "sal",
+        { cue: "bolhas grandes que não param" },
+      ),
+      passo(
+        "Moa a pimenta bem grossa. Aqueça a frigideira seca em fogo médio, ponha a pimenta e mexa por 1 minuto. Quando o cheiro subir, desligue. Guarde uma pitada para o final.",
         "pimenta-do-reino",
         { cue: "perfume forte, sem fumaça", timer: 60, technique: "tostar-especiarias" },
       ),
       passo(
-        "Cozinhe a massa em pouca água, 2 min a menos que o pacote.",
-        "Use cerca de 1,5 litro: com menos água ela fica mais cheia de amido, que segura o molho. Guarde 2 xícaras.",
-        "espaguete sal",
+        "Ponha o espaguete na água e mexa no primeiro minuto e de vez em quando. Tire 2 minutos antes do tempo do pacote.",
+        "espaguete",
         { cue: "firme no centro e água bem turva", timer: 480, technique: "agua-da-massa" },
       ),
       passo(
-        "Misture o queijo com 5 colheres da água morna até virar pasta.",
-        "Espere a água esfriar 2 minutos antes de usar. Ponha aos poucos e mexa até ficar como um creme grosso.",
+        "Um minuto antes de tirar a massa, guarde 2 xícaras da água numa tigela e espere amornar por 2 minutos.",
+        "",
+        { timer: 120 },
+      ),
+      passo(
+        "Junte 5 colheres da água morna ao queijo, uma de cada vez, mexendo até virar um creme grosso e liso.",
         "pecorino",
         { technique: "queijo-sem-grumo", mistake: "Água fervendo empelota o queijo na hora." },
       ),
       passo(
-        "Passe a massa para a frigideira com meia xícara da água. Fogo médio por 1 min.",
-        "Mexa com a pimenta até restar um líquido leitoso no fundo.",
-        "",
+        "Com o pegador, passe a massa da panela para a frigideira da pimenta. Junte meia xícara da água e mexa por 1 minuto em fogo médio.",
+        "espaguete pimenta-do-reino",
         { cue: "líquido branco e levemente grosso", timer: 60 },
       ),
       passo(
-        "Fora do fogo, junte o creme de queijo e mexa rápido.",
-        "Espere 30 segundos com o fogo desligado. Se ficar grosso demais, pingue mais água morna.",
-        "",
+        "Desligue o fogo e conte 30 segundos. Junte o creme de queijo e mexa rápido, sem parar, até cobrir os fios.",
+        "pecorino",
         { mistake: "Com o fogo ligado o queijo vira borracha." },
+      ),
+      passo(
+        "Se ficar grosso, pingue água morna; se ficar ralo, mexa mais um pouco. Sirva na hora, com a pimenta guardada.",
+        "",
+        { cue: "molho cremoso que gruda no fio" },
       ),
     ],
     plating: "Ninho no prato aquecido, com mais pimenta por cima. Sirva na hora.",
@@ -188,35 +265,73 @@ export const MASSAS = [
       "Com macarrão curto, que segura mais molho.",
     ],
     steps: [
+      passo("Doure o guanciale em frigideira fria, fogo médio-baixo, por 8 min.", "guanciale", {
+        cue: "tiras douradas e crocantes nas bordas",
+        timer: 480,
+      }),
+      passo("Vinho na frigideira. Raspe o fundo e deixe secar.", "vinho-branco", {
+        cue: "quase sem líquido e sem cheiro de álcool",
+        timer: 90,
+      }),
+      passo("Junte o tomate e a pimenta. Fogo médio-baixo por 15 min.", "tomate-pelado pimenta-calabresa", {
+        cue: "molho grosso, com gordura brilhando em volta",
+        timer: 900,
+      }),
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+        cue: "firme no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo("Termine a massa no molho por 2 min. Desligue e junte o pecorino.", "pecorino", {
+        cue: "molho grudado no fio",
+        timer: 120,
+        technique: "agua-da-massa",
+      }),
+    ],
+    beginner: [
       passo(
-        "Doure o guanciale em frigideira fria, fogo médio-baixo, por 8 min.",
-        "Sem óleo: a própria gordura derrete. Mexa de vez em quando e reserve metade das tiras para o final.",
+        "Corte o guanciale em tiras de 1 cm, rale o pecorino bem fino e amasse o tomate com a mão.",
+        "guanciale pecorino tomate-pelado",
+      ),
+      passo(
+        "Ponha o guanciale na frigideira fria, sem óleo, e ligue o fogo médio-baixo. Mexa de vez em quando por 8 minutos. Tire metade das tiras e reserve para o final.",
         "guanciale",
         { cue: "tiras douradas e crocantes nas bordas", timer: 480 },
       ),
       passo(
-        "Vinho na frigideira. Raspe o fundo e deixe secar.",
-        "Afaste o rosto por causa do vapor. Espere o cheiro de álcool sumir.",
+        "Aumente para fogo médio e despeje o vinho, com o rosto afastado do vapor. Raspe o fundo com a colher e espere secar.",
         "vinho-branco",
         { cue: "quase sem líquido e sem cheiro de álcool", timer: 90 },
       ),
       passo(
-        "Junte o tomate e a pimenta. Fogo médio-baixo por 15 min.",
-        "Não ponha sal ainda: o guanciale e o queijo já salgam.",
+        "Junte o tomate e a pimenta. Cozinhe por 15 minutos em fogo médio-baixo, mexendo de vez em quando. Não ponha sal: o guanciale e o queijo já salgam.",
         "tomate-pelado pimenta-calabresa",
         { cue: "molho grosso, com gordura brilhando em volta", timer: 900 },
       ),
       passo(
-        "Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Comece quando faltarem 10 minutos para o molho ficar pronto.",
-        "espaguete sal",
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Quando faltarem 10 minutos para o molho, ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
+        "espaguete",
         { cue: "firme no centro", timer: 480, technique: "massa-al-dente" },
       ),
       passo(
-        "Termine a massa no molho por 2 min. Desligue e junte o pecorino.",
-        "Regue com a água guardada se precisar. O queijo entra fora do fogo, para não empelotar.",
-        "pecorino",
-        { cue: "molho grudado no fio", timer: 120, technique: "agua-da-massa" },
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo("Junte a massa ao molho e mexa por 2 minutos em fogo médio, com um pouco da água guardada.", "espaguete", {
+        cue: "molho grudado no fio",
+        timer: 120,
+        technique: "agua-da-massa",
+      }),
+      passo(
+        "Desligue o fogo, espere 30 segundos e misture o pecorino aos poucos. Sirva com as tiras crocantes por cima.",
+        "pecorino guanciale",
+        { mistake: "Pôr o queijo com o fogo ligado: ele empelota." },
       ),
     ],
     plating: "Finalize com o guanciale crocante reservado e mais pecorino.",
@@ -265,29 +380,63 @@ export const MASSAS = [
       "Menos picante: meia colher de chá de pimenta.",
     ],
     steps: [
-      passo(
-        "Alho no azeite frio, fogo baixo por 3 min. Junte a pimenta por 30 s.",
-        "A pimenta queima rápido: ponha só quando o alho já estiver dourado-claro.",
-        "azeite alho pimenta-calabresa",
-        { cue: "azeite alaranjado e perfumado", timer: 210, mistake: "Pimenta queimada amarga e faz tossir." },
-      ),
-      passo("Tomate e sal. Fogo médio por 12 min.", "Mexa de vez em quando, até engrossar.", "tomate-pelado sal", {
+      passo("Alho no azeite frio, fogo baixo por 3 min. Junte a pimenta por 30 s.", "azeite alho pimenta-calabresa", {
+        cue: "azeite alaranjado e perfumado",
+        timer: 210,
+        mistake: "Pimenta queimada amarga e faz tossir.",
+      }),
+      passo("Tomate e sal. Fogo médio por 12 min.", "tomate-pelado sal", {
         cue: "molho grosso, com azeite nas bordas",
         timer: 720,
       }),
+      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo("Junte tudo por 2 min em fogo alto, com um pouco da água.", "", {
+        cue: "penne brilhante e coberto",
+        timer: 120,
+        technique: "agua-da-massa",
+      }),
+      passo("Desligue e misture a salsinha.", "salsinha"),
+    ],
+    beginner: [
       passo(
-        "Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Faça isso enquanto o molho apura.",
+        "Descasque o alho e corte em lâminas finas. Amasse o tomate com a mão. Pique a salsinha.",
+        "alho tomate-pelado salsinha",
+      ),
+      passo(
+        "Ponha o azeite e o alho na frigideira fria e ligue o fogo baixo por 3 minutos. Quando o alho ficar dourado-claro, junte a pimenta e mexa por 30 segundos.",
+        "azeite alho pimenta-calabresa",
+        { cue: "azeite alaranjado e perfumado", timer: 210, mistake: "Pimenta queimada amarga e faz tossir." },
+      ),
+      passo(
+        "Junte o tomate e a colher de chá de sal logo em seguida, para a pimenta não queimar. Cozinhe por 12 minutos em fogo médio, mexendo de vez em quando.",
+        "tomate-pelado sal",
+        { cue: "molho grosso, com azeite nas bordas", timer: 720 },
+      ),
+      passo(
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Enquanto o molho apura, ponha o penne e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
         "macarrao-curto",
         { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
       ),
       passo(
-        "Junte tudo por 2 min em fogo alto, com um pouco da água.",
-        "Mexa até o molho entrar nos furos da massa.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
         "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Junte a massa ao molho com meia xícara da água guardada. Mexa por 2 minutos em fogo alto, até o molho entrar nos furos.",
+        "macarrao-curto",
         { cue: "penne brilhante e coberto", timer: 120, technique: "agua-da-massa" },
       ),
-      passo("Desligue e misture a salsinha.", "Prove o sal agora.", "salsinha"),
+      passo("Desligue, prove o sal, misture a salsinha e sirva bem quente.", "salsinha"),
     ],
     plating: "Prato fundo, salsinha e um fio de azeite.",
     leftovers: "Leve ao forno com muçarela por cima.",
@@ -335,27 +484,60 @@ export const MASSAS = [
     steps: [
       passo(
         "Em fogo baixo, derreta a anchova no azeite com o alho por 3 min.",
-        "Amasse os filés com a colher até sumirem. Junte a pimenta no final.",
         "azeite alho anchova pimenta-calabresa",
         { cue: "anchova desmanchada e alho claro", timer: 180, mistake: "Alho escuro amarga o prato todo." },
       ),
-      passo(
-        "Junte tomate, azeitona e alcaparra. Fogo médio por 12 min.",
-        "Não ponha sal: azeitona, alcaparra e anchova já têm bastante.",
-        "tomate-pelado azeitona-preta alcaparra",
-        { cue: "molho encorpado", timer: 720 },
-      ),
-      passo(
-        "Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Use menos sal na água do que o normal.",
-        "espaguete sal",
-        { cue: "firme no centro", timer: 480, technique: "massa-al-dente" },
-      ),
-      passo("Massa no molho por 2 min. Salsinha e sirva.", "Solte com um pouco da água guardada.", "salsinha", {
+      passo("Junte tomate, azeitona e alcaparra. Fogo médio por 12 min.", "tomate-pelado azeitona-preta alcaparra", {
+        cue: "molho encorpado",
+        timer: 720,
+      }),
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+        cue: "firme no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo("Massa no molho por 2 min. Salsinha e sirva.", "salsinha", {
         cue: "molho preso no fio",
         timer: 120,
         technique: "agua-da-massa",
       }),
+    ],
+    beginner: [
+      passo(
+        "Lave as alcaparras e escorra. Rasgue as azeitonas ao meio, conferindo se não sobrou caroço. Pique o alho e a salsinha e amasse o tomate.",
+        "alcaparra azeitona-preta alho salsinha tomate-pelado",
+      ),
+      passo(
+        "Ponha o azeite, o alho e a anchova na frigideira em fogo baixo. Amasse os filés com a colher por 3 minutos, até sumirem no azeite. Junte a pimenta.",
+        "azeite alho anchova pimenta-calabresa",
+        { cue: "anchova desmanchada e alho claro", timer: 180, mistake: "Alho escuro amarga o prato todo." },
+      ),
+      passo(
+        "Junte o tomate, a azeitona e a alcaparra. Cozinhe por 12 minutos em fogo médio, mexendo de vez em quando. Não ponha sal: esses três já salgam bastante.",
+        "tomate-pelado azeitona-preta alcaparra",
+        { cue: "molho encorpado", timer: 720 },
+      ),
+      passo(
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "espaguete", {
+        cue: "firme no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo("Junte a massa ao molho com um pouco da água guardada e mexa por 2 minutos em fogo médio.", "espaguete", {
+        cue: "molho preso no fio",
+        timer: 120,
+        technique: "agua-da-massa",
+      }),
+      passo("Desligue, prove o sal, misture a salsinha e sirva.", "salsinha"),
     ],
     plating: "Azeitonas e alcaparras visíveis por cima, salsinha fresca.",
     leftovers: "Fria, vira salada de macarrão.",
@@ -399,28 +581,59 @@ export const MASSAS = [
       "Com ervilha e raspas de limão.",
     ],
     steps: [
+      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.", "fettuccine sal", {
+        cue: "macia por fora, firme no centro",
+        timer: 420,
+        technique: "massa-al-dente",
+      }),
+      passo("Na frigideira, em fogo baixo, derreta a manteiga com meia xícara da água.", "manteiga", {
+        cue: "líquido amarelo-claro e uniforme",
+        timer: 60,
+      }),
+      passo("Junte a massa e desligue o fogo. Parmesão aos poucos, mexendo sem parar.", "parmesao", {
+        technique: "queijo-sem-grumo",
+        mistake: "Pôr o queijo todo de uma vez, no fogo: ele vira um bolo no fundo.",
+      }),
+      passo("Pimenta por cima e sirva na hora.", "pimenta-do-reino"),
+    ],
+    beginner: [
+      passo("Rale o parmesão no ralo mais fino. Corte a manteiga em cubos e deixe na geladeira.", "parmesao manteiga"),
       passo(
-        "Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Mexa no começo: o fettuccine gruda fácil.",
-        "fettuccine sal",
+        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Ponha o fettuccine e mexa bem no começo, porque ele gruda fácil. Tire 1 minuto antes do tempo do pacote.",
+        "fettuccine",
         { cue: "macia por fora, firme no centro", timer: 420, technique: "massa-al-dente" },
       ),
       passo(
-        "Na frigideira, em fogo baixo, derreta a manteiga com meia xícara da água.",
-        "Gire a frigideira até a mistura ficar leitosa. Não deixe ferver forte.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Na frigideira grande, em fogo baixo, ponha a manteiga e meia xícara da água guardada. Gire a frigideira até a mistura ficar leitosa, sem ferver forte.",
         "manteiga",
         { cue: "líquido amarelo-claro e uniforme", timer: 60 },
       ),
+      passo("Junte a massa e mexa até ela ficar coberta. Desligue o fogo.", "fettuccine", {
+        cue: "fios brilhantes, com pouco líquido no fundo",
+      }),
       passo(
-        "Junte a massa e desligue o fogo. Parmesão aos poucos, mexendo sem parar.",
-        "Um punhado de cada vez, esperando derreter. Se secar, mais uma colher da água.",
+        "Polvilhe um punhado de parmesão e mexa até derreter. Repita até acabar o queijo. Se secar, junte uma colher da água quente.",
         "parmesao",
         {
+          cue: "molho liso, que cobre os fios",
           technique: "queijo-sem-grumo",
           mistake: "Pôr o queijo todo de uma vez, no fogo: ele vira um bolo no fundo.",
         },
       ),
-      passo("Pimenta por cima e sirva na hora.", "O molho engrossa em poucos minutos.", "pimenta-do-reino"),
+      passo(
+        "Moa a pimenta por cima, prove o sal e sirva na mesma hora: o molho engrossa em minutos.",
+        "pimenta-do-reino",
+      ),
     ],
     plating: "Prato aquecido, massa em ondas e parmesão por cima.",
     leftovers: "Reaqueça em fogo baixo, com um pouco de leite.",
@@ -467,31 +680,66 @@ export const MASSAS = [
     ],
     variations: ["Com frango desfiado.", "Com bacon dourado antes da cebola.", "Com camarão, só no fim."],
     steps: [
+      passo("Refogue a cebola no azeite por 5 min. Alho por 30 s.", "azeite cebola alho", {
+        cue: "cebola macia e transparente",
+        timer: 330,
+        technique: "dourar-cebola",
+      }),
+      passo("Extrato por 1 min. Tomate e sal por 10 min.", "extrato-de-tomate tomate-pelado sal", {
+        cue: "molho grosso e vermelho-escuro",
+        timer: 660,
+      }),
+      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo("Fogo baixo: creme, massa e um pouco da água. 1 min.", "creme-de-leite", {
+        cue: "molho rosado e liso",
+        timer: 60,
+        mistake: "Fervura forte pode talhar o creme.",
+      }),
+      passo("Parmesão e manjericão. Sirva.", "parmesao manjericao"),
+    ],
+    beginner: [
       passo(
-        "Refogue a cebola no azeite por 5 min. Alho por 30 s.",
-        "Fogo médio, até a cebola ficar transparente.",
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Aqueça o azeite na frigideira em fogo médio. Refogue a cebola por 5 minutos, até ficar transparente, e o alho por 30 segundos.",
         "azeite cebola alho",
         { cue: "cebola macia e transparente", timer: 330, technique: "dourar-cebola" },
       ),
       passo(
-        "Extrato por 1 min. Tomate e sal por 10 min.",
-        "Frite o extrato mexendo, até escurecer um pouco. Só então ponha o tomate.",
+        "Junte o extrato e mexa por 1 minuto, até escurecer um pouco. Ponha o tomate amassado e a colher de chá de sal e cozinhe por 10 minutos, mexendo às vezes.",
         "extrato-de-tomate tomate-pelado sal",
         { cue: "molho grosso e vermelho-escuro", timer: 660 },
       ),
       passo(
-        "Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Enquanto o molho apura.",
-        "macarrao-curto",
-        { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo("Ponha o penne e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "macarrao-curto", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Fogo baixo: creme, massa e um pouco da água. 1 min.",
-        "Não deixe ferver forte depois do creme.",
-        "creme-de-leite",
+        "Baixe o fogo do molho e misture o creme de leite. Junte a massa e um pouco da água guardada e mexa por 1 minuto.",
+        "creme-de-leite macarrao-curto",
         { cue: "molho rosado e liso", timer: 60, mistake: "Fervura forte pode talhar o creme." },
       ),
-      passo("Parmesão e manjericão. Sirva.", "Prove o sal depois do queijo.", "parmesao manjericao"),
+      passo(
+        "Desligue e misture o parmesão. Prove o sal só agora, porque o queijo salga. Rasgue o manjericão por cima e sirva.",
+        "parmesao manjericao",
+      ),
     ],
     plating: "Prato fundo, parmesão e uma folha de manjericão.",
     leftovers: "Vira macarrão de forno com muçarela.",
@@ -541,33 +789,63 @@ export const MASSAS = [
       "Com azeitona preta.",
     ],
     steps: [
-      passo(
-        "Forno a 220 °C. Berinjela com azeite e sal, espalhada, por 25 min.",
-        "Uma camada só, com espaço entre os cubos. Vire na metade do tempo.",
-        "berinjela azeite sal",
-        { cue: "bordas bem douradas e centro macio", timer: 1500, technique: "legumes-assados" },
-      ),
-      passo(
-        "Alho no azeite por 1 min. Tomate por 15 min em fogo médio-baixo.",
-        "Faça enquanto a berinjela assa.",
-        "alho tomate-pelado",
-        { cue: "molho grosso", timer: 960 },
-      ),
-      passo(
-        "Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Água fervendo forte e salgada.",
-        "macarrao-curto",
-        { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
-      ),
-      passo("Massa e metade da berinjela no molho, 2 min.", "Solte com a água guardada.", "", {
+      passo("Forno a 220 °C. Berinjela com azeite e sal, espalhada, por 25 min.", "berinjela azeite sal", {
+        cue: "bordas bem douradas e centro macio",
+        timer: 1500,
+        technique: "legumes-assados",
+      }),
+      passo("Alho no azeite por 1 min. Tomate por 15 min em fogo médio-baixo.", "alho tomate-pelado azeite#2", {
+        cue: "molho grosso",
+        timer: 960,
+      }),
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo("Massa e metade da berinjela no molho, 2 min.", "", {
         cue: "molho brilhante e preso na massa",
         timer: 120,
       }),
+      passo("Finalize com o resto da berinjela, ricota e manjericão.", "ricota manjericao"),
+    ],
+    beginner: [
       passo(
-        "Finalize com o resto da berinjela, ricota e manjericão.",
-        "Rasgue as folhas na hora.",
-        "ricota manjericao",
+        "Ligue o forno a 220 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
       ),
+      passo("Lave a berinjela, corte as pontas e faça cubos de 2 cm, com a casca.", "berinjela"),
+      passo(
+        "Na assadeira, misture a berinjela com as 4 colheres de azeite e a colher de chá de sal. Espalhe numa camada só, com espaço. Asse por 25 minutos, virando na metade.",
+        "berinjela azeite sal",
+        { cue: "bordas bem douradas e centro macio", timer: 1500, technique: "legumes-assados" },
+      ),
+      passo("Pique o alho, amasse o tomate com a mão e esfarele a ricota com o garfo.", "alho tomate-pelado ricota"),
+      passo(
+        "Na frigideira funda, aqueça o resto do azeite em fogo médio e mexa o alho por 1 minuto. Junte o tomate e uma pitada de sal e cozinhe por 15 minutos em fogo médio-baixo.",
+        "azeite#2 alho tomate-pelado",
+        { cue: "molho grosso", timer: 960 },
+      ),
+      passo(
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo("Ponha a massa e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "macarrao-curto", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Junte ao molho a massa, metade da berinjela e um pouco da água guardada. Mexa por 2 minutos em fogo médio. Prove o sal.",
+        "macarrao-curto berinjela",
+        { cue: "molho brilhante e preso na massa", timer: 120 },
+      ),
+      passo("Sirva com o resto da berinjela, a ricota e o manjericão rasgado por cima.", "berinjela ricota manjericao"),
     ],
     plating: "Berinjela por cima, ricota esfarelada e folhas inteiras de manjericão.",
     leftovers: "Ao forno com mais queijo no dia seguinte.",
@@ -610,16 +888,56 @@ export const MASSAS = [
     ],
     variations: ["Com tomate-cereja estourado na frigideira.", "Com lula em anéis.", "Com aspargo ou ervilha."],
     steps: [
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+        cue: "firme no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo("Azeite bem quente: camarão, 1 min de cada lado. Reserve.", "camarao azeite", {
+        cue: "rosado e curvado em C",
+        timer: 120,
+        technique: "ponto-camarao",
+        mistake: "Camarão em O passou do ponto.",
+      }),
       passo(
-        "Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Comece por ela: o resto é muito rápido.",
-        "espaguete sal",
-        { cue: "firme no centro", timer: 480, technique: "massa-al-dente" },
+        "Fogo baixo: manteiga e alho por 1 min. Vinho até reduzir à metade.",
+        "manteiga alho vinho-branco pimenta-calabresa",
+        { cue: "sem cheiro de álcool", timer: 150 },
+      ),
+      passo("Massa com meia xícara da água, 1 min em fogo alto.", "", {
+        cue: "molho brilhante que gruda no fio",
+        timer: 60,
+        technique: "agua-da-massa",
+      }),
+      passo("Desligue. Volte o camarão, com suco e raspas de limão e salsinha.", "limao salsinha"),
+    ],
+    beginner: [
+      passo(
+        "Seque os camarões com papel-toalha. Se tiverem o fio escuro nas costas, faça um corte raso e puxe. Volte para a geladeira.",
+        "camarao",
       ),
       passo(
-        "Azeite bem quente: camarão, 1 min de cada lado. Reserve.",
-        "Seque com papel e tempere com uma pitada de sal. Não encha demais a frigideira.",
-        "camarao azeite",
+        "Lave o limão, raspe só a parte verde da casca e depois esprema. Corte o alho em lâminas e pique a salsinha.",
+        "limao alho salsinha",
+      ),
+      passo(
+        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "espaguete", {
+        cue: "firme no centro",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Tempere o camarão com uma pitada de sal. Aqueça o azeite na frigideira em fogo alto e doure por 1 minuto de cada lado, sem amontoar. Passe para um prato.",
+        "camarao azeite sal",
         {
           cue: "rosado e curvado em C",
           timer: 120,
@@ -628,21 +946,20 @@ export const MASSAS = [
         },
       ),
       passo(
-        "Fogo baixo: manteiga e alho por 1 min. Vinho até reduzir à metade.",
-        "Junte a pimenta com o alho e raspe o fundo da frigideira.",
+        "Baixe o fogo. Derreta a manteiga com o alho e a pimenta por 1 minuto. Despeje o vinho, raspe o fundo e deixe ferver até reduzir à metade.",
         "manteiga alho vinho-branco pimenta-calabresa",
         { cue: "sem cheiro de álcool", timer: 150 },
       ),
-      passo("Massa com meia xícara da água, 1 min em fogo alto.", "Mexa sem parar até o líquido engrossar.", "", {
-        cue: "molho brilhante que gruda no fio",
-        timer: 60,
-        technique: "agua-da-massa",
-      }),
       passo(
-        "Desligue. Volte o camarão, com suco e raspas de limão e salsinha.",
-        "Comece com metade do suco e prove.",
-        "limao salsinha",
+        "Junte a massa e meia xícara da água guardada. Mexa sem parar por 1 minuto em fogo alto, até o líquido engrossar.",
+        "espaguete",
+        { cue: "molho brilhante que gruda no fio", timer: 60, technique: "agua-da-massa" },
       ),
+      passo(
+        "Desligue. Volte o camarão com o caldinho do prato, metade do suco de limão, as raspas e a salsinha. Mexa.",
+        "camarao limao salsinha",
+      ),
+      passo("Prove, ponha mais limão e sal se faltar e sirva na hora.", "limao sal"),
     ],
     plating: "Camarões por cima do ninho, raspas de limão e azeite.",
     leftovers: "Melhor na hora: o camarão endurece ao reaquecer.",
@@ -695,31 +1012,65 @@ export const MASSAS = [
       "Com bacon crocante.",
     ],
     steps: [
+      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal", {
+        cue: "firme ao morder",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo("Derreta a manteiga e cozinhe a farinha por 1 min.", "manteiga farinha-de-trigo", {
+        cue: "espuma clara, com cheiro de biscoito",
+        timer: 60,
+        technique: "molho-branco",
+      }),
+      passo("Leite aos poucos, batendo. Cozinhe 5 min.", "leite", {
+        cue: "cobre as costas da colher",
+        timer: 300,
+        mistake: "Leite de uma vez só forma grumos.",
+      }),
       passo(
-        "Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.",
-        "Comece o molho enquanto a água esquenta.",
-        "macarrao-curto sal",
+        "Fogo desligado: junte os queijos e mexa até derreter.",
+        "mucarela gorgonzola requeijao parmesao noz-moscada pimenta-do-reino",
+        { technique: "queijo-sem-grumo" },
+      ),
+      passo("Misture a massa e ajuste com a água guardada."),
+    ],
+    beginner: [
+      passo(
+        "Rale a muçarela e o parmesão e corte o gorgonzola em pedaços. Tire o leite da geladeira: em temperatura ambiente ele forma menos grumos.",
+        "mucarela parmesao gorgonzola leite",
+      ),
+      passo(
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Ponha a massa e mexa no primeiro minuto. Tire 1 minuto antes do tempo do pacote e já comece o molho enquanto ela cozinha.",
+        "macarrao-curto",
         { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
       ),
       passo(
-        "Derreta a manteiga e cozinhe a farinha por 1 min.",
-        "Fogo médio-baixo, mexendo com o batedor. Não precisa dourar.",
+        "Na panela média, em fogo médio-baixo, derreta a manteiga. Junte a farinha de uma vez e mexa com o batedor por 1 minuto. Não precisa dourar.",
         "manteiga farinha-de-trigo",
         { cue: "espuma clara, com cheiro de biscoito", timer: 60, technique: "molho-branco" },
       ),
       passo(
-        "Leite aos poucos, batendo. Cozinhe 5 min.",
-        "Ponha um gole, misture até ficar liso, repita. Depois mexa até engrossar.",
+        "Ponha um gole de leite e bata até ficar liso. Repita até acabar o leite. Continue mexendo por 5 minutos, até engrossar.",
         "leite",
         { cue: "cobre as costas da colher", timer: 300, mistake: "Leite de uma vez só forma grumos." },
       ),
       passo(
-        "Fogo desligado: junte os queijos e mexa até derreter.",
-        "Comece pela muçarela. O calor da panela basta. Só prove o sal depois.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Desligue o fogo do molho. Junte os queijos, começando pela muçarela, e mexa até derreter. Tempere com a noz-moscada e a pimenta. Prove antes de pôr sal.",
         "mucarela gorgonzola requeijao parmesao noz-moscada pimenta-do-reino",
         { technique: "queijo-sem-grumo" },
       ),
-      passo("Misture a massa e ajuste com a água guardada.", "O molho deve escorrer devagar da colher."),
+      passo("Misture a massa no molho. Se ficar pesado, solte com a água guardada, aos poucos.", "macarrao-curto"),
+      passo("Sirva na hora: este molho endurece quando esfria."),
     ],
     plating: "Prato fundo, pimenta e um pouco de parmesão.",
     leftovers: "Gratine com farinha de rosca por cima.",
@@ -775,33 +1126,85 @@ export const MASSAS = [
       "Vegetariana: lentilha cozida no lugar da carne.",
     ],
     steps: [
-      passo(
-        "Doure a carne em fogo alto por 8 min. Reserve.",
-        "Espalhe e não mexa nos primeiros 3 minutos. A água que soltar precisa secar.",
-        "azeite carne-moida",
-        { cue: "marrom e chiando, sem líquido", timer: 480, technique: "selar-carne" },
-      ),
+      passo("Doure a carne em fogo alto por 8 min. Reserve.", "azeite carne-moida", {
+        cue: "marrom e chiando, sem líquido",
+        timer: 480,
+        technique: "selar-carne",
+      }),
       passo(
         "Cebola e cenoura por 6 min, alho por 30 s. Volte a carne, tomate, água e sal. 25 min em fogo baixo.",
-        "O molho deve ficar mais solto que o de macarrão: a massa vai absorver.",
         "cebola cenoura alho tomate-pelado agua sal",
         { cue: "molho solto e saboroso", timer: 1500 },
       ),
       passo(
         "Molho branco: manteiga e farinha por 1 min, leite aos poucos, 6 min mexendo.",
-        "Tempere com noz-moscada e uma pitada de sal. Deixe mais fino que mingau.",
         "manteiga farinha-de-trigo leite noz-moscada",
         { cue: "cobre as costas da colher", timer: 420, technique: "molho-branco" },
       ),
       passo(
         "Monte: molho de carne, massa, carne, branco e muçarela. Repita 3 ou 4 vezes.",
-        "Comece com molho no fundo para não grudar. Termine com molho branco, muçarela e parmesão. Cubra toda a massa.",
+        "massa-de-lasanha mucarela parmesao",
+        { mistake: "Pontas de massa sem molho ficam duras." },
+      ),
+      passo("Forno a 200 °C: 25 min com alumínio e 15 min sem.", "", {
+        cue: "faca entra fácil e o topo está dourado",
+        timer: 2400,
+        warning: "Borbulha forte: use luvas e assadeira embaixo.",
+      }),
+      passo("Espere 15 min antes de cortar."),
+    ],
+    beginner: [
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Descasque e rale a cenoura. Amasse o tomate. Rale a muçarela e o parmesão.",
+        "cenoura tomate-pelado mucarela parmesao",
+      ),
+      passo(
+        "Aqueça o azeite na panela em fogo alto. Espalhe a carne e não mexa por 3 minutos. Depois quebre com a colher e mexa até a água secar e ela dourar. Passe para um prato.",
+        "azeite carne-moida",
+        { cue: "marrom e chiando, sem líquido", timer: 480, technique: "selar-carne" },
+      ),
+      passo(
+        "Na mesma panela, em fogo médio, refogue a cebola e a cenoura por 6 minutos e o alho por 30 segundos.",
+        "cebola cenoura alho",
+        { cue: "cebola transparente e cenoura macia", timer: 390 },
+      ),
+      passo(
+        "Volte a carne e junte o tomate, a água e o sal. Quando ferver, baixe o fogo e cozinhe por 25 minutos, mexendo às vezes. O molho fica mais solto que o de macarrão, porque a massa absorve.",
+        "carne-moida tomate-pelado agua sal",
+        { cue: "molho solto e saboroso", timer: 1500 },
+      ),
+      passo(
+        "Na panela média, derreta a manteiga em fogo médio-baixo, junte a farinha e mexa por 1 minuto com o batedor.",
+        "manteiga farinha-de-trigo",
+        { cue: "espuma clara, com cheiro de biscoito", timer: 60, technique: "molho-branco" },
+      ),
+      passo(
+        "Junte o leite aos poucos, batendo até ficar liso a cada vez. Mexa por mais 6 minutos. Tempere com a noz-moscada e uma pitada de sal.",
+        "leite noz-moscada",
+        {
+          cue: "cobre as costas da colher, mais fino que mingau",
+          timer: 360,
+          mistake: "Pôr o leite de uma vez: forma grumos.",
+        },
+      ),
+      passo(
+        "Ligue o forno a 200 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "No refratário, espalhe uma concha de molho de carne, para não grudar. Cubra com massa, sem sobrepor muito.",
         "massa-de-lasanha mucarela parmesao",
         { mistake: "Pontas de massa sem molho ficam duras." },
       ),
       passo(
-        "Forno a 200 °C: 25 min com alumínio e 15 min sem.",
-        "O alumínio não deve encostar no queijo. Teste com a faca no centro.",
+        "Repita as camadas: carne, molho branco, muçarela e massa, 3 ou 4 vezes. Termine com molho branco, o resto da muçarela e o parmesão. Confira se toda a massa está coberta.",
+        "massa-de-lasanha mucarela parmesao",
+      ),
+      passo(
+        "Cubra com papel-alumínio, sem encostar no queijo, e ponha uma assadeira embaixo. Asse por 25 minutos. Tire o alumínio e asse mais 15.",
         "",
         {
           cue: "faca entra fácil e o topo está dourado",
@@ -809,7 +1212,14 @@ export const MASSAS = [
           warning: "Borbulha forte: use luvas e assadeira embaixo.",
         },
       ),
-      passo("Espere 15 min antes de cortar.", "É o que faz a fatia sair inteira."),
+      passo(
+        "Enfie uma faca no centro: ela deve entrar fácil. Se a massa ainda resistir, cubra e asse mais 10 minutos.",
+        "",
+        { cue: "faca entra sem esforço" },
+      ),
+      passo("Tire com luvas e espere 15 minutos antes de cortar. É o que faz a fatia sair inteira.", "", {
+        timer: 900,
+      }),
     ],
     plating: "Corte com faca afiada e tire com espátula larga. Manjericão por cima.",
     leftovers: "Fatias congelam muito bem, já porcionadas.",
@@ -861,44 +1271,74 @@ export const MASSAS = [
       "De batata-doce: pede um pouco mais de farinha.",
     ],
     steps: [
+      passo("Asse as batatas inteiras e furadas a 200 °C por 1 h.", "batata", {
+        cue: "macias até o centro e casca seca",
+        timer: 3600,
+      }),
+      passo("Faça o sugo: azeite, alho e tomate, 20 min em fogo baixo.", "azeite alho tomate-pelado", {
+        cue: "molho grosso e brilhante",
+        timer: 1200,
+      }),
+      passo("Esprema as batatas ainda quentes e deixe o vapor sair por 5 min.", "", {
+        technique: "nhoque-leve",
+        warning: "A batata sai muito quente: use um pano para segurar.",
+      }),
+      passo("Junte gemas, parmesão, sal e farinha. Una sem sovar.", "gema parmesao sal farinha-de-trigo", {
+        mistake: "Sovar ou pôr farinha demais deixa o nhoque pesado.",
+      }),
+      passo("Faça rolinhos de 2 cm e corte em pedaços. Teste um na água antes."),
+      passo("Cozinhe em levas na água fervendo. Subiu, espere 20 s e tire.", "", {
+        cue: "nhoques boiando",
+        timer: 120,
+      }),
+      passo("Envolva no molho com cuidado. Manjericão e parmesão.", "manjericao"),
+    ],
+    beginner: [
       passo(
-        "Asse as batatas inteiras e furadas a 200 °C por 1 h.",
-        "Fure com o garfo. Estão prontas quando a faca entra sem esforço.",
+        "Ligue o forno a 200 °C. Lave as batatas e fure cada uma várias vezes com o garfo, para não estourarem.",
+        "batata",
+      ),
+      passo(
+        "Asse as batatas inteiras, com casca, por 1 hora. Teste a maior com uma faca: ela deve entrar sem esforço. Assada, a batata fica seca, e o nhoque pede menos farinha.",
         "batata",
         { cue: "macias até o centro e casca seca", timer: 3600 },
       ),
       passo(
-        "Faça o sugo: azeite, alho e tomate, 20 min em fogo baixo.",
-        "Tempere com uma pitada de sal e retire o alho no fim.",
+        "Enquanto isso, faça o sugo: aqueça o azeite com o alho em fogo baixo por 2 minutos. Junte o tomate e uma pitada de sal e cozinhe por 20 minutos. Tire o alho.",
         "azeite alho tomate-pelado",
         { cue: "molho grosso e brilhante", timer: 1200 },
       ),
       passo(
-        "Esprema as batatas ainda quentes e deixe o vapor sair por 5 min.",
-        "Segure com um pano e descasque. Não use liquidificador: vira cola.",
-        "",
-        { technique: "nhoque-leve", warning: "A batata sai muito quente: use um pano para segurar." },
+        "Segure cada batata com um pano, tire a casca e passe pelo espremedor ainda quente. Espalhe na bancada e espere 5 minutos para o vapor sair.",
+        "batata",
+        { timer: 300, technique: "nhoque-leve", warning: "A batata sai muito quente: use um pano para segurar." },
       ),
       passo(
-        "Junte gemas, parmesão, sal e farinha. Una sem sovar.",
-        "Ponha a farinha em duas vezes. Pare assim que a massa não grudar na mão.",
+        "Junte as gemas, o parmesão, 1 colher de chá do sal e metade da farinha. Aperte com as mãos. Ponha o resto da farinha aos poucos e pare quando a massa não grudar mais.",
         "gema parmesao sal farinha-de-trigo",
         { mistake: "Sovar ou pôr farinha demais deixa o nhoque pesado." },
       ),
       passo(
-        "Faça rolinhos de 2 cm e corte em pedaços. Teste um na água antes.",
-        "Se o teste desmanchar, junte mais uma colher de farinha à massa.",
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
       ),
       passo(
-        "Cozinhe em levas na água fervendo. Subiu, espere 20 s e tire.",
-        "Use a escumadeira e passe direto para o molho.",
+        "Polvilhe farinha na bancada. Faça rolinhos da grossura de um dedo e corte em pedaços de 2 cm. Deixe espalhados, sem encostar.",
+      ),
+      passo(
+        "Cozinhe um nhoque para testar. Se ele desmanchar, junte mais uma colher de farinha à massa.",
+        "farinha-de-trigo",
+        { cue: "nhoque inteiro e macio" },
+      ),
+      passo(
+        "Cozinhe uns 20 por vez. Quando boiarem, conte 20 segundos e tire com a escumadeira. Passe direto para o molho.",
         "",
         { cue: "nhoques boiando", timer: 120 },
       ),
       passo(
-        "Envolva no molho com cuidado. Manjericão e parmesão.",
-        "Balance a frigideira em vez de mexer.",
-        "manjericao",
+        "Aqueça tudo por 1 minuto em fogo baixo, balançando a frigideira em vez de mexer. Desligue, ponha o manjericão e mais parmesão e sirva.",
+        "manjericao parmesao",
       ),
     ],
     plating: "Molho no fundo, nhoques por cima e parmesão.",
@@ -949,28 +1389,63 @@ export const MASSAS = [
     steps: [
       passo(
         "Refogue cebola por 5 min e alho por 30 s. Tomate, sal e orégano por 15 min.",
-        "O molho precisa ficar um pouco líquido.",
         "oleo cebola alho tomate-pelado sal oregano",
         { cue: "molho saboroso, ainda solto", timer: 900, technique: "dourar-cebola" },
       ),
+      passo("Cozinhe a massa pela metade do tempo do pacote e escorra.", "macarrao-curto sal#2", {
+        cue: "flexível, mas ainda dura no meio",
+        timer: 300,
+        technique: "massa-al-dente",
+      }),
       passo(
-        "Cozinhe a massa pela metade do tempo do pacote e escorra.",
-        "Ela deve estar dura no centro: o forno termina.",
+        "Misture massa, molho, creme, milho, presunto e metade da muçarela.",
+        "creme-de-leite milho-verde presunto mucarela",
+      ),
+      passo("No refratário, cubra com o resto dos queijos. Forno a 200 °C por 25 min.", "parmesao", {
+        cue: "borbulhando nas bordas e dourado em cima",
+        timer: 1500,
+      }),
+      passo("Espere 5 min e sirva."),
+    ],
+    beginner: [
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo("Corte o presunto em cubos, rale os queijos e escorra o milho.", "presunto mucarela parmesao milho-verde"),
+      passo(
+        "Aqueça o óleo na panela média em fogo médio. Refogue a cebola por 5 minutos e o alho por 30 segundos.",
+        "oleo cebola alho",
+        { cue: "cebola transparente e macia", timer: 330, technique: "dourar-cebola" },
+      ),
+      passo(
+        "Junte o tomate amassado, a colher de chá de sal e o orégano. Cozinhe por 15 minutos em fogo baixo. O molho deve ficar um pouco líquido.",
+        "tomate-pelado sal oregano",
+        { cue: "molho saboroso, ainda solto", timer: 900 },
+      ),
+      passo(
+        "Ligue o forno a 200 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "Ponha 5 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 18 minutos para ferver de verdade. Só então junte o sal.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Cozinhe a massa só pela metade do tempo do pacote. Ela sai dura no centro: o forno termina. Escorra.",
         "macarrao-curto",
         { cue: "flexível, mas ainda dura no meio", timer: 300, technique: "massa-al-dente" },
       ),
       passo(
-        "Misture massa, molho, creme, milho, presunto e metade da muçarela.",
-        "Se parecer seco, ponha meia xícara de água.",
-        "creme-de-leite milho-verde presunto mucarela",
+        "Na panela da massa, com o fogo desligado, misture a massa, o molho, o creme de leite, o milho, o presunto e metade da muçarela. Se parecer seco, junte meia xícara de água.",
+        "macarrao-curto creme-de-leite milho-verde presunto mucarela",
       ),
-      passo(
-        "No refratário, cubra com o resto dos queijos. Forno a 200 °C por 25 min.",
-        "Se dourar rápido demais, cubra com alumínio.",
-        "parmesao",
-        { cue: "borbulhando nas bordas e dourado em cima", timer: 1500 },
-      ),
-      passo("Espere 5 min e sirva.", "O molho assenta e a porção sai mais firme."),
+      passo("Passe para o refratário, alise e cubra com o resto da muçarela e o parmesão.", "mucarela parmesao"),
+      passo("Asse por 25 minutos. Se dourar rápido demais, cubra com papel-alumínio.", "", {
+        cue: "borbulhando nas bordas e dourado em cima",
+        timer: 1500,
+      }),
+      passo("Tire com luvas e espere 5 minutos: o molho assenta e a porção sai firme.", "", { timer: 300 }),
     ],
     plating: "Sirva no próprio refratário, com colher grande, para aparecer o queijo.",
     leftovers: "Reaqueça coberto, com um pouco de água.",
@@ -1019,32 +1494,65 @@ export const MASSAS = [
     ],
     variations: ["De frango ou camarão.", "Só de legumes, com tofu dourado.", "Com cogumelo shiitake."],
     steps: [
+      passo("Cozinhe o macarrão, escorra bem e solte com 1 colher de óleo.", "macarrao-yakisoba oleo", {
+        cue: "solto e firme",
+        timer: 180,
+        technique: "massa-al-dente",
+      }),
+      passo("Misture o molho. Passe a carne no amido.", "shoyu agua amido-de-milho acucar patinho amido-de-milho#2"),
+      passo("Fogo alto: carne em duas levas, 2 min cada. Reserve.", "patinho oleo", {
+        cue: "dourada por fora",
+        timer: 240,
+        technique: "fogo-alto-wok",
+      }),
       passo(
-        "Cozinhe o macarrão, escorra bem e solte com 1 colher de óleo.",
-        "Siga o tempo do pacote, menos 1 minuto. Espalhe para secar.",
+        "Cenoura e brócolis por 3 min. Cebola, repolho e gengibre por 2 min.",
+        "cenoura brocolis cebola repolho gengibre",
+        { cue: "cores vivas e ainda crocantes", timer: 300 },
+      ),
+      passo("Volte carne e macarrão. Molho por cima, 2 min mexendo.", "", {
+        cue: "molho transparente, grosso e brilhante",
+        timer: 120,
+      }),
+    ],
+    beginner: [
+      passo(
+        "Corte a carne em tiras finas, atravessando as fibras. Meia hora de congelador antes facilita o corte.",
+        "patinho",
+      ),
+      passo(
+        "Lave e corte os legumes: brócolis em floretes pequenos, cenoura em rodelas finas, repolho em pedaços e cebola em gomos. Rale o gengibre.",
+        "brocolis cenoura repolho cebola gengibre",
+      ),
+      passo("Ponha 3 litros de água para ferver na panela grande, sem sal: o shoyu já salga.", "", {
+        cue: "bolhas grandes que não param",
+      }),
+      passo(
+        "Cozinhe o macarrão 1 minuto a menos que o pacote. Escorra, misture 1 colher do óleo e espalhe num prato grande para secar.",
         "macarrao-yakisoba oleo",
         { cue: "solto e firme", timer: 180, technique: "massa-al-dente" },
       ),
       passo(
-        "Misture o molho. Passe a carne no amido.",
-        "Mexa o molho de novo antes de usar: o amido desce.",
-        "shoyu agua amido-de-milho acucar patinho",
+        "Na tigela, dissolva as 2 colheres de sopa de amido na água fria e junte o shoyu e o açúcar.",
+        "shoyu agua amido-de-milho#2 acucar",
       ),
+      passo("Seque a carne com papel e envolva na colher de amido.", "patinho amido-de-milho"),
       passo(
-        "Fogo alto: carne em duas levas, 2 min cada. Reserve.",
-        "Frigideira soltando fumaça leve. Não mexa no primeiro minuto.",
+        "Aqueça uma colher de óleo em fogo alto até soltar uma fumaça leve. Espalhe metade da carne, não mexa no primeiro minuto e doure por 2 minutos. Passe para um prato limpo e repita.",
         "patinho oleo",
         { cue: "dourada por fora", timer: 240, technique: "fogo-alto-wok" },
       ),
       passo(
-        "Cenoura e brócolis por 3 min. Cebola, repolho e gengibre por 2 min.",
-        "Dos mais duros aos mais macios. Se secar, um gole de água.",
+        "Ponha mais uma colher de óleo. Salteie a cenoura e o brócolis por 3 minutos. Junte a cebola, o repolho e o gengibre por 2 minutos. Se secar, pingue água.",
         "cenoura brocolis cebola repolho gengibre",
         { cue: "cores vivas e ainda crocantes", timer: 300 },
       ),
       passo(
-        "Volte carne e macarrão. Molho por cima, 2 min mexendo.",
-        "Levante de baixo para cima com dois utensílios.",
+        "Volte a carne e o macarrão. Mexa o molho de novo, porque o amido desce, e despeje.",
+        "patinho macarrao-yakisoba",
+      ),
+      passo(
+        "Levante tudo de baixo para cima com dois garfos por 2 minutos, até o molho engrossar. Sirva na hora.",
         "",
         { cue: "molho transparente, grosso e brilhante", timer: 120 },
       ),
@@ -1093,28 +1601,66 @@ export const MASSAS = [
       "Sem carne: grão-de-bico tostado.",
     ],
     steps: [
-      passo(
-        "Doure a calabresa no azeite por 6 min, em fogo médio.",
-        "Deixe criar cor antes de mexer. Se soltar gordura demais, tire um pouco.",
-        "linguica-calabresa azeite",
-        { cue: "bordas crocantes", timer: 360 },
-      ),
-      passo(
-        "Cozinhe a massa. Nos últimos 4 min, junte o brócolis.",
-        "Tudo na mesma panela. Guarde 1 xícara da água antes de escorrer.",
-        "macarrao-curto brocolis sal",
-        { cue: "brócolis verde-vivo e macio", timer: 540, technique: "massa-al-dente" },
-      ),
-      passo("Alho e pimenta na frigideira por 1 min, em fogo baixo.", "Junto da calabresa.", "alho pimenta-calabresa", {
+      passo("Doure a calabresa no azeite por 6 min, em fogo médio.", "linguica-calabresa azeite", {
+        cue: "bordas crocantes",
+        timer: 360,
+      }),
+      passo("Cozinhe a massa. Nos últimos 4 min, junte o brócolis.", "macarrao-curto brocolis sal", {
+        cue: "brócolis verde-vivo e macio",
+        timer: 540,
+        technique: "massa-al-dente",
+      }),
+      passo("Alho e pimenta na frigideira por 1 min, em fogo baixo.", "alho pimenta-calabresa", {
         cue: "alho dourado-claro",
         timer: 60,
       }),
-      passo("Massa, brócolis e meia xícara da água. 2 min em fogo alto.", "Amasse alguns floretes com a colher.", "", {
+      passo("Massa, brócolis e meia xícara da água. 2 min em fogo alto.", "", {
         cue: "molho verde e grudado na massa",
         timer: 120,
         technique: "agua-da-massa",
       }),
-      passo("Desligue: parmesão e limão.", "Prove o sal: a calabresa já salga.", "parmesao limao"),
+      passo("Desligue: parmesão e limão.", "parmesao limao"),
+    ],
+    beginner: [
+      passo(
+        "Tire a pele da calabresa, se soltar fácil, e corte em cubinhos. Lave o brócolis e separe em floretes. Corte o alho em lâminas.",
+        "linguica-calabresa brocolis alho",
+      ),
+      passo("Lave o limão, raspe a parte verde da casca e guarde uma metade para espremer.", "limao"),
+      passo(
+        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Aqueça o azeite na frigideira em fogo médio. Doure a calabresa por 6 minutos, deixando criar cor antes de mexer. Se soltar gordura demais, tire um pouco.",
+        "linguica-calabresa azeite",
+        { cue: "bordas crocantes", timer: 360 },
+      ),
+      passo(
+        "Ponha a massa na água e mexa. Quando faltarem 4 minutos para o tempo do pacote, junte o brócolis na mesma panela.",
+        "macarrao-curto brocolis",
+        { cue: "brócolis verde-vivo e macio", timer: 540, technique: "massa-al-dente" },
+      ),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Baixe o fogo da frigideira e junte o alho e a pimenta à calabresa. Mexa por 1 minuto.",
+        "alho pimenta-calabresa",
+        { cue: "alho dourado-claro", timer: 60 },
+      ),
+      passo(
+        "Junte a massa, o brócolis e meia xícara da água guardada. Aumente o fogo e mexa por 2 minutos, amassando alguns floretes com a colher.",
+        "macarrao-curto brocolis",
+        { cue: "molho verde e grudado na massa", timer: 120, technique: "agua-da-massa" },
+      ),
+      passo(
+        "Desligue. Misture o parmesão, as raspas e umas gotas do limão. Prove antes de pôr sal e sirva.",
+        "parmesao limao",
+      ),
     ],
     plating: "Calabresa e floretes inteiros por cima, parmesão.",
     leftovers: "Boa fria, na marmita.",
@@ -1159,29 +1705,65 @@ export const MASSAS = [
     ],
     variations: ["Com cogumelos.", "Com tomate pelado no lugar de parte da água.", "Com milho e requeijão."],
     steps: [
+      passo("Doure o frango no óleo em fogo alto por 6 min. Reserve.", "peito-de-frango oleo paprica-defumada sal", {
+        cue: "dourado por fora",
+        timer: 360,
+        technique: "selar-frango",
+      }),
+      passo("Cebola por 4 min, alho por 30 s.", "cebola alho", { cue: "cebola transparente", timer: 270 }),
+      passo("Massa crua, água quente e sal. Tampe, fogo médio, 11 min.", "macarrao-curto agua", {
+        cue: "massa al dente e pouco líquido no fundo",
+        timer: 660,
+        technique: "agua-da-massa",
+      }),
+      passo("Volte o frango, com espinafre e creme. 3 min em fogo baixo.", "espinafre creme-de-leite", {
+        cue: "molho cremoso e frango branco por dentro",
+        timer: 180,
+      }),
+      passo("Desligue e junte o parmesão.", "parmesao"),
+    ],
+    beginner: [
       passo(
-        "Doure o frango no óleo em fogo alto por 6 min. Reserve.",
-        "Seque e tempere com parte do sal e a páprica. Faça em duas levas.",
-        "peito-de-frango oleo paprica-defumada sal",
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Seque o frango com papel, corte em cubos de 2 cm e tempere com a páprica e metade do sal.",
+        "peito-de-frango paprica-defumada sal",
+        {
+          warning:
+            "Depois de cortar frango cru, lave as mãos, a faca e a tábua com água e sabão antes de tocar em outro alimento.",
+        },
+      ),
+      passo("Lave o espinafre. Rale o parmesão. Ponha a água para esquentar.", "espinafre parmesao agua"),
+      passo(
+        "Aqueça o óleo na panela em fogo alto. Doure metade do frango por 3 minutos, virando uma vez. Tire e repita com o resto. Reserve num prato limpo.",
+        "peito-de-frango oleo",
         { cue: "dourado por fora", timer: 360, technique: "selar-frango" },
       ),
-      passo("Cebola por 4 min, alho por 30 s.", "Na mesma panela, raspando o dourado do fundo.", "cebola alho", {
-        cue: "cebola transparente",
-        timer: 270,
-      }),
       passo(
-        "Massa crua, água quente e sal. Tampe, fogo médio, 11 min.",
-        "A água deve quase cobrir a massa. Mexa a cada 2 minutos, para não grudar no fundo.",
-        "macarrao-curto agua",
+        "Baixe para fogo médio. Refogue a cebola por 4 minutos, raspando o dourado do fundo, e o alho por 30 segundos.",
+        "cebola alho",
+        { cue: "cebola transparente", timer: 270 },
+      ),
+      passo(
+        "Junte a massa crua, a água quente e o resto do sal. A água deve quase cobrir a massa. Tampe e cozinhe por 11 minutos em fogo médio, mexendo a cada 2.",
+        "macarrao-curto agua sal",
         { cue: "massa al dente e pouco líquido no fundo", timer: 660, technique: "agua-da-massa" },
       ),
       passo(
-        "Volte o frango, com espinafre e creme. 3 min em fogo baixo.",
-        "Corte um cubo: o frango não pode estar rosado.",
-        "espinafre creme-de-leite",
+        "Prove um pedaço. Se ainda estiver duro e a água tiver acabado, junte meia xícara de água quente e cozinhe mais 2 minutos.",
+        "",
+        { cue: "massa firme e pouco líquido no fundo" },
+      ),
+      passo(
+        "Volte o frango com o caldinho. Junte o espinafre e o creme de leite e mexa por 3 minutos em fogo baixo. Corte um cubo para conferir se não há rosa.",
+        "peito-de-frango espinafre creme-de-leite",
         { cue: "molho cremoso e frango branco por dentro", timer: 180 },
       ),
-      passo("Desligue e junte o parmesão.", "Descanse 2 minutos: o molho engrossa.", "parmesao"),
+      passo("Desligue, misture o parmesão e espere 2 minutos: o molho engrossa. Prove o sal e sirva.", "parmesao", {
+        timer: 120,
+      }),
     ],
     plating: "Leve a panela à mesa, com parmesão por cima.",
     leftovers: "Solte com leite ao reaquecer.",
@@ -1230,23 +1812,51 @@ export const MASSAS = [
     ],
     variations: ["Com frango desfiado.", "Vegetariana: grão-de-bico.", "Com muçarela em cubos e manjericão."],
     steps: [
+      passo("Cozinhe a massa pelo tempo do pacote e passe na água fria.", "macarrao-curto sal", {
+        cue: "macia, sem centro duro",
+        timer: 600,
+        technique: "escorrer-bem",
+      }),
+      passo("Misture os ingredientes do molho.", "iogurte-natural maionese mostarda limao azeite pimenta-do-reino"),
       passo(
-        "Cozinhe a massa pelo tempo do pacote e passe na água fria.",
-        "Aqui vale cozinhar até o fim: ela endurece na geladeira. A água fria interrompe o cozimento.",
-        "macarrao-curto sal",
+        "Junte tudo, com o atum por último.",
+        "tomate milho-verde azeitona-preta cebola-roxa salsinha atum-em-conserva",
+      ),
+      passo("Geladeira por 10 min e sirva."),
+    ],
+    beginner: [
+      passo(
+        "Ponha 3 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 12 minutos para ferver de verdade. Só então junte o sal.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
+        "Cozinhe a massa pelo tempo completo do pacote, até ficar macia: ela endurece na geladeira.",
+        "macarrao-curto",
         { cue: "macia, sem centro duro", timer: 600, technique: "escorrer-bem" },
       ),
       passo(
-        "Misture os ingredientes do molho.",
-        "Prove: deve estar um pouco mais ácido e salgado do que você quer no fim.",
+        "Escorra e passe na água fria até esfriar. Balance bem o escorredor, para não aguar o molho.",
+        "macarrao-curto",
+        { technique: "escorrer-bem" },
+      ),
+      passo(
+        "Tire as sementes do tomate e corte em cubos. Pique a cebola roxa e a salsinha, fatie as azeitonas e escorra o milho.",
+        "tomate cebola-roxa salsinha azeitona-preta milho-verde",
+      ),
+      passo("Abra o atum e escorra, apertando até parar de pingar.", "atum-em-conserva", {
+        warning: "A borda da lata corta: cuidado com os dedos.",
+      }),
+      passo(
+        "Na tigela grande, misture o iogurte, a maionese, a mostarda, o limão, o azeite e a pimenta. Prove: o molho deve estar um pouco mais forte do que você quer no fim. Guarde 3 colheres.",
         "iogurte-natural maionese mostarda limao azeite pimenta-do-reino",
       ),
       passo(
-        "Junte tudo, com o atum por último.",
-        "Misture de baixo para cima para o atum não virar pasta.",
-        "tomate milho-verde azeitona-preta cebola-roxa salsinha atum-em-conserva",
+        "Junte a massa e os legumes e misture. O atum entra por último, virando de baixo para cima, para não virar pasta.",
+        "macarrao-curto tomate milho-verde azeitona-preta cebola-roxa salsinha atum-em-conserva",
       ),
-      passo("Geladeira por 10 min e sirva.", "Guarde um pouco do molho para soltar na hora."),
+      passo("Cubra e leve à geladeira por 10 minutos.", "", { timer: 600 }),
+      passo("Na hora de servir, misture o molho guardado e prove o sal.", "sal"),
     ],
     plating: "Travessa rasa, salsinha e azeitonas por cima.",
     leftovers: "Melhor no dia seguinte.",

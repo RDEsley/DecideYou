@@ -16,8 +16,8 @@ import {
 import Link from "next/link";
 import { useId, useState, useSyncExternalStore } from "react";
 import { setDensityAction } from "@/app/(app)/actions";
-import type { RecipeIngredientView } from "@/lib/catalog/queries";
-import { loadSession, saveSession } from "@/lib/kitchen/cook-session";
+import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries";
+import { loadSession, saveSession, stepInOtherMode } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleWarning } from "@/lib/engine/porcoes";
 import { cn } from "@/lib/utils";
@@ -41,19 +41,8 @@ export type RecipeBodyProps = {
   utensils: string[];
   seasonings: { label: string; why: string; upgrade: boolean }[];
   variations: string[];
-  steps: {
-    id: string;
-    position: number;
-    textShort: string;
-    textBeginner: string;
-    sensoryCue: string | null;
-    timerSeconds: number | null;
-    warning: string | null;
-    commonMistake: string | null;
-    technique: { slug: string; title: string; body: string } | null;
-    ingredients: string[];
-    lineIds: string[];
-  }[];
+  /** Uma lista por modo: o Iniciante tem mais passos, não só textos maiores. */
+  steps: Record<Density, RecipeStepView[]>;
   platingTip: string | null;
   pairings: { kind: string; text: string | null; recipe: { slug: string; title: string; status: string } | null }[];
   leftoversNote: string | null;
@@ -76,6 +65,9 @@ export type RecipeBodyProps = {
   swapPlan: SwapPlan;
 };
 
+/** No celular as duas colunas viram uma só: o preparo vem logo depois dos ingredientes, e a leitura extra (`order-1`) fica no fim. */
+const COLUMN = "max-lg:contents lg:flex lg:flex-col lg:gap-6";
+
 const DENSITY_KEY = "decideyou:density";
 
 function subscribeStorage(onChange: () => void) {
@@ -86,6 +78,11 @@ function subscribeStorage(onChange: () => void) {
 function readStoredDensity(): Density | null {
   const saved = localStorage.getItem(DENSITY_KEY);
   return saved === "beginner" || saved === "expert" ? saved : null;
+}
+
+/** "Alho, Sal": o mesmo ingrediente em duas linhas aparece uma vez só. */
+function namesIn(step: RecipeStepView, items: readonly RecipeIngredientView[]) {
+  return [...new Set(items.filter((i) => step.lineIds.includes(i.id)).map((i) => i.name))].join(", ");
 }
 
 function formatTimer(seconds: number) {
@@ -102,6 +99,7 @@ export function RecipeBody(p: RecipeBodyProps) {
   const [missing, setMissing] = useState<Set<string>>(() => new Set(p.swapPlan.initialMissing));
   const [accepted, setAccepted] = useState<Map<string, SwapInfo>>(new Map());
   const allItems = p.groups.flatMap((g) => g.items);
+  const steps = p.steps[density];
   const blockedLines = allItems.filter((i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "blocked");
   const toBuy = allItems.filter(
     (i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "swap_buy" && !accepted.has(i.id),
@@ -133,12 +131,13 @@ export function RecipeBody(p: RecipeBodyProps) {
   /** Leva porções, trocas e faltas para o modo cozinha; mantém o passo e os timers se já tinha começado. */
   function handOff() {
     const previous = loadSession(p.slug);
+    const before = p.steps[previous?.density ?? density].length;
     saveSession(p.slug, {
       servings,
       density,
       swaps: Object.fromEntries(accepted),
       missing: [...missing],
-      step: previous?.step ?? 0,
+      step: stepInOtherMode(previous?.step ?? 0, before, steps.length),
       timers: previous?.timers ?? [],
     });
   }
@@ -226,7 +225,7 @@ export function RecipeBody(p: RecipeBodyProps) {
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="space-y-6">
+        <div className={COLUMN}>
           {/* Ingredientes */}
           <Section title="Ingredientes">
             {accepted.size ? (
@@ -341,7 +340,7 @@ export function RecipeBody(p: RecipeBodyProps) {
             </Section>
           ) : null}
 
-          <Section title="Temperos e por quê">
+          <Section title="Temperos e por quê" className="max-lg:order-1">
             <ul className="space-y-3">
               {p.seasonings.map((s) => (
                 <li key={s.label} className={cn(s.upgrade && "rounded-2xl border-2 border-dashed border-line/40 p-3")}>
@@ -367,22 +366,22 @@ export function RecipeBody(p: RecipeBodyProps) {
           </Section>
         </div>
 
-        <div className="space-y-6">
+        <div className={COLUMN}>
           {/* Preparo */}
           <Section title="Modo de preparo">
             <ol className="space-y-5">
-              {p.steps.map((step) => (
+              {steps.map((step, i) => (
                 <li key={step.id} className="flex gap-3">
                   <span
                     aria-hidden
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-line bg-accent font-display font-extrabold text-accent-ink"
                   >
-                    {step.position}
+                    {i + 1}
                   </span>
                   <div className="min-w-0 flex-1 space-y-2">
                     <p className="text-[1.05rem] leading-relaxed">
-                      <span className="sr-only">Passo {step.position}: </span>
-                      {density === "expert" ? step.textShort : step.textBeginner}
+                      <span className="sr-only">Passo {i + 1}: </span>
+                      {step.text}
                     </p>
                     <div className="flex flex-wrap gap-2 text-sm font-semibold">
                       {step.timerSeconds ? (
@@ -390,8 +389,8 @@ export function RecipeBody(p: RecipeBodyProps) {
                           <Timer className="h-3.5 w-3.5" aria-hidden /> {formatTimer(step.timerSeconds)}
                         </span>
                       ) : null}
-                      {density === "beginner" && step.ingredients.length ? (
-                        <span className="text-muted">Usa: {step.ingredients.join(", ")}</span>
+                      {density === "beginner" && step.lineIds.length && step.lineIds.length < allItems.length ? (
+                        <span className="text-muted">Usa: {namesIn(step, allItems)}</span>
                       ) : null}
                     </div>
                     {step.sensoryCue && density === "beginner" ? (
@@ -438,7 +437,7 @@ export function RecipeBody(p: RecipeBodyProps) {
           ) : null}
 
           {p.pairings.length ? (
-            <Section title="Acompanha bem">
+            <Section title="Acompanha bem" className="max-lg:order-1">
               <ul className="space-y-1.5">
                 {p.pairings.map((pair, i) => (
                   <li key={i} className="flex gap-2">
@@ -458,7 +457,7 @@ export function RecipeBody(p: RecipeBodyProps) {
             </Section>
           ) : null}
 
-          <Section title="Sobras e armazenamento">
+          <Section title="Sobras e armazenamento" className="max-lg:order-1">
             {p.leftoversNote ? <p>{p.leftoversNote}</p> : null}
             {p.storageNote ? <p className="mt-2 text-sm text-muted">{p.storageNote}</p> : null}
             {p.safetyNote ? (
@@ -468,7 +467,7 @@ export function RecipeBody(p: RecipeBodyProps) {
             ) : null}
           </Section>
 
-          <details className="group rounded-card bg-surface cartoon">
+          <details className="group rounded-card bg-surface cartoon max-lg:order-1">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 p-5 font-display text-xl font-extrabold">
               Nutrição por porção
               <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden />
@@ -530,9 +529,19 @@ function StepperButton({
   );
 }
 
-function Section({ title, Icon, children }: { title: string; Icon?: typeof Utensils; children: React.ReactNode }) {
+function Section({
+  title,
+  Icon,
+  className,
+  children,
+}: {
+  title: string;
+  Icon?: typeof Utensils;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="rounded-card bg-surface p-5 cartoon">
+    <section className={cn("rounded-card bg-surface p-5 cartoon", className)}>
       <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-extrabold">
         {Icon ? <Icon className="h-5 w-5 text-brand" aria-hidden /> : null}
         {title}

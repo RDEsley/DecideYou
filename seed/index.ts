@@ -1,3 +1,4 @@
+import { linesOf, withSetup } from "./escrita";
 import { INGREDIENTS } from "./ingredientes";
 import { ALMOCO } from "./receitas-almoco";
 import { CAFE } from "./receitas-cafe";
@@ -20,7 +21,7 @@ import type { SeedRecipe } from "./types";
 export { INGREDIENTS };
 export const TECHNIQUES = [...TECHNIQUES_1, ...TECHNIQUES_2, ...TECHNIQUES_3];
 export const SUBSTITUTIONS = [...SUBSTITUTIONS_1, ...SUBSTITUTIONS_2, ...SUBSTITUTIONS_3];
-export const RECIPES: SeedRecipe[] = [
+const WRITTEN: SeedRecipe[] = [
   ...RECIPES_1,
   ...RECIPES_2,
   ...CAFE,
@@ -32,6 +33,10 @@ export const RECIPES: SeedRecipe[] = [
   ...CLASSICOS,
   ...PAES,
 ];
+export const RECIPES = WRITTEN.map(withSetup);
+
+/** Menos que isso, o Modo Iniciante está pulando etapa. */
+const MIN_BEGINNER_STEPS = 6;
 
 /** Confere a integridade do seed (referências e regras mínimas). Lista de problemas; vazia = ok. */
 export function validateSeed(): string[] {
@@ -59,12 +64,19 @@ export function validateSeed(): string[] {
     const used = new Set(r.groups.flatMap((g) => g.items.map((x) => x.i)));
     for (const slug of used) if (!ing.has(slug)) problems.push(`${r.slug}: ingrediente inexistente ${slug}`);
     for (const s of r.seasonings) if (s.i && !used.has(s.i)) problems.push(`${r.slug}: tempero fora da lista ${s.i}`);
-    r.steps.forEach((s, idx) => {
-      if (s.technique && !tech.has(s.technique)) problems.push(`${r.slug}: técnica inexistente ${s.technique}`);
-      if (s.cooking && !s.cue) problems.push(`${r.slug}: passo ${idx + 1} sem sinal de ponto`);
-      for (const u of s.uses ?? [])
-        if (!used.has(u)) problems.push(`${r.slug}: passo ${idx + 1} usa ${u} fora da lista`);
-    });
+    const keys = new Set(linesOf(r).map((l) => l.key));
+    for (const mode of ["steps", "beginner"] as const)
+      r[mode].forEach((s, idx) => {
+        const where = `${r.slug}: ${mode} ${idx + 1}`;
+        if (s.technique && !tech.has(s.technique)) problems.push(`${where} com técnica inexistente ${s.technique}`);
+        if (s.cooking && !s.cue) problems.push(`${where} sem sinal de ponto`);
+        for (const u of s.uses ?? []) if (!keys.has(u)) problems.push(`${where} usa ${u} fora da lista`);
+      });
+    if (r.beginner.length < MIN_BEGINNER_STEPS || r.beginner.length <= r.steps.length)
+      problems.push(`${r.slug}: Modo Iniciante curto demais (${r.beginner.length} passos)`);
+    // Fora o "separe tudo", cada ingrediente precisa entrar em algum passo.
+    const cited = new Set(r.beginner.slice(1).flatMap((s) => (s.uses ?? []).map((u) => u.split("#")[0]!)));
+    for (const slug of used) if (!cited.has(slug)) problems.push(`${r.slug}: ${slug} não entra em nenhum passo`);
     for (const p of r.pairings)
       if (p.recipe && !rec.has(p.recipe)) problems.push(`${r.slug}: par inexistente ${p.recipe}`);
     if (!r.steps.some((s) => s.technique)) problems.push(`${r.slug}: nenhuma técnica`);

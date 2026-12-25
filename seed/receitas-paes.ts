@@ -54,49 +54,106 @@ export const PAES = [
       "Com azeitona picada no recheio.",
     ],
     steps: [
-      passo(
-        "Misture o leite morno, o açúcar e o fermento. Espere 10 min.",
-        "Morno é na temperatura do corpo: pingue no pulso e não pode queimar. Quente demais mata o fermento.",
-        "leite acucar fermento-biologico",
-        { cue: "espuma fina na superfície", timer: 600, technique: "massa-crescer" },
-      ),
-      passo(
-        "Junte ovo, óleo e sal. Ponha a farinha aos poucos e sove por 10 min.",
-        "Pare de pôr farinha quando a massa soltar das mãos, mesmo que sobre um pouco.",
-        "ovo oleo sal farinha-de-trigo",
-        { cue: "massa lisa, macia e que não gruda", timer: 600, technique: "sovar-massa" },
-      ),
-      passo(
-        "Cubra e deixe crescer por cerca de 1 h.",
-        "Num lugar sem vento, como o forno desligado. O relógio é só uma ideia: vale o tamanho.",
-        "",
-        { cue: "dobrou de tamanho", timer: 3600, technique: "massa-crescer" },
-      ),
+      passo("Misture o leite morno, o açúcar e o fermento. Espere 10 min.", "leite acucar fermento-biologico", {
+        cue: "espuma fina na superfície",
+        timer: 600,
+        technique: "massa-crescer",
+      }),
+      passo("Junte ovo, óleo e sal. Ponha a farinha aos poucos e sove por 10 min.", "ovo oleo sal farinha-de-trigo", {
+        cue: "massa lisa, macia e que não gruda",
+        timer: 600,
+        technique: "sovar-massa",
+      }),
+      passo("Cubra e deixe crescer por cerca de 1 h.", "", {
+        cue: "dobrou de tamanho",
+        timer: 3600,
+        technique: "massa-crescer",
+      }),
       passo(
         "Recheio: cebola e alho no óleo, tomate, frango, sal e pimenta por 5 min. Desligue, junte milho e salsinha e deixe esfriar.",
-        "O recheio tem que ficar seco: caldo no fundo encharca a massa por dentro.",
         "oleo cebola alho tomate frango-cozido sal pimenta-do-reino milho-verde salsinha",
         { cue: "sequinho, sem caldo no fundo da frigideira", timer: 300 },
       ),
       passo(
         "Abra a massa num retângulo de 40 × 30 cm. Espalhe o requeijão e o frango, deixando 2 cm de borda, e enrole como rocambole.",
-        "Recheio frio, sempre: quente, ele derrete a massa. Aperte bem a emenda e as pontas e deixe a emenda para baixo.",
         "requeijao",
         { mistake: "Rechear demais faz o pão abrir no forno." },
       ),
+      passo("Na assadeira untada, deixe crescer mais 30 min. Pincele a gema.", "gema", {
+        cue: "inchado, cerca de metade maior",
+        timer: 1800,
+        technique: "massa-crescer",
+      }),
+      passo("Asse a 180 °C por 35 a 40 min.", "", {
+        cue: "dourado por igual e firme ao apertar a lateral",
+        timer: 2100,
+      }),
+      passo("Espere 15 min antes de cortar."),
+    ],
+    beginner: [
       passo(
-        "Na assadeira untada, deixe crescer mais 30 min. Pincele a gema.",
-        "Faça 3 cortes rasos em cima com faca afiada, para o vapor sair.",
-        "gema",
-        { cue: "inchado, cerca de metade maior", timer: 1800, technique: "massa-crescer" },
+        "Amorne o leite por uns 30 segundos no micro-ondas. Pingue no pulso: tem que estar na temperatura do corpo. Quente demais mata o fermento.",
+        "leite",
       ),
       passo(
-        "Asse a 180 °C por 35 a 40 min.",
-        "Forno preaquecido. Se dourar rápido demais, cubra com papel-alumínio nos últimos minutos.",
+        "Na tigela grande, misture o leite, o açúcar e o fermento. Espere 10 minutos. Se não fizer espuma, o fermento está velho: troque antes de continuar.",
+        "leite acucar fermento-biologico",
+        { cue: "espuma fina na superfície", timer: 600, technique: "massa-crescer" },
+      ),
+      passo(
+        "Junte o ovo, o óleo e o sal e misture. Ponha a farinha aos poucos, mexendo com a colher, até ficar difícil de mexer.",
+        "ovo oleo sal farinha-de-trigo",
+      ),
+      passo(
+        "Passe para a bancada com farinha. Empurre a massa com a base da mão, dobre e gire. Repita por 10 minutos. Pare de pôr farinha quando ela soltar das mãos, mesmo que sobre.",
+        "farinha-de-trigo",
+        { cue: "massa lisa, macia e que não gruda", timer: 600, technique: "sovar-massa" },
+      ),
+      passo(
+        "Forme uma bola, ponha na tigela com um fio de óleo e cubra com um pano úmido. Deixe crescer por cerca de 1 hora dentro do forno desligado.",
         "",
-        { cue: "dourado por igual e firme ao apertar a lateral", timer: 2100 },
+        { cue: "dobrou de tamanho", timer: 3600, technique: "massa-crescer" },
       ),
-      passo("Espere 15 min antes de cortar.", "Quente demais, o recheio escorre e a fatia desmancha."),
+      passo(
+        "Enquanto cresce, faça o recheio: refogue a cebola e o alho picados no óleo por 3 minutos em fogo médio.",
+        "oleo#2 cebola alho",
+        { cue: "cebola transparente", timer: 180 },
+      ),
+      passo(
+        "Junte o tomate, o frango desfiado, o sal e a pimenta e cozinhe por 5 minutos, até secar. Desligue, misture o milho e a salsinha e espalhe num prato para esfriar.",
+        "tomate frango-cozido sal#2 pimenta-do-reino milho-verde salsinha",
+        {
+          cue: "sequinho, sem caldo no fundo da frigideira",
+          timer: 300,
+          mistake: "Rechear com ele quente: a massa derrete e abre.",
+        },
+      ),
+      passo(
+        "Aperte a massa para tirar o ar. Na bancada com farinha, abra com o rolo um retângulo de 40 × 30 cm.",
+        "requeijao",
+      ),
+      passo(
+        "Espalhe o requeijão e o frango frio, deixando 2 cm livres em volta. Enrole pelo lado maior, como rocambole. Aperte a emenda e as pontas.",
+        "requeijao frango-cozido",
+        { mistake: "Rechear demais faz o pão abrir no forno." },
+      ),
+      passo("Ponha na assadeira untada, com a emenda para baixo. Cubra e deixe crescer por 30 minutos.", "", {
+        cue: "inchado, cerca de metade maior",
+        timer: 1800,
+        technique: "massa-crescer",
+      }),
+      passo("Quando faltarem 15 minutos, ligue o forno a 180 °C, com a grade no meio."),
+      passo(
+        "Bata a gema com uma colher de chá de água e pincele o pão. Com faca afiada, faça 3 cortes rasos em cima, para o vapor sair.",
+        "gema",
+      ),
+      passo("Asse de 35 a 40 minutos. Se dourar rápido demais, cubra com papel-alumínio nos últimos minutos.", "", {
+        cue: "dourado por igual e firme ao apertar a lateral",
+        timer: 2100,
+      }),
+      passo("Espere 15 minutos antes de cortar, com faca de serra. Quente demais, o recheio escorre.", "", {
+        timer: 900,
+      }),
     ],
     plating: "Em fatias grossas, de pé na tábua, com a espiral virada para quem chega.",
     leftovers: "No dia seguinte, aqueça a fatia na frigideira tampada: o requeijão volta a ficar cremoso.",
@@ -158,38 +215,84 @@ export const PAES = [
     steps: [
       passo(
         "Misture água e leite mornos, açúcar, fermento, óleo e sal. Junte a farinha aos poucos e sove por 8 min.",
-        "Morno é na temperatura do corpo. Pare de pôr farinha quando a massa soltar das mãos.",
         "agua leite acucar fermento-biologico oleo sal farinha-de-trigo",
         { cue: "lisa, macia e sem grudar", timer: 480, technique: "sovar-massa" },
       ),
-      passo("Cubra e deixe crescer por cerca de 40 min.", "Lugar sem vento. Vale o tamanho, não o relógio.", "", {
+      passo("Cubra e deixe crescer por cerca de 40 min.", "", {
         cue: "dobrou de tamanho",
         timer: 2400,
         technique: "massa-crescer",
       }),
       passo(
         "Recheio: misture frango, cebola, tomate, limão, salsinha, azeite, sal e pimenta. Escorra na peneira, apertando.",
-        "Tomate sem sementes e o líquido espremido: é o que evita esfirra molenga.",
         "frango-cozido cebola tomate limao salsinha azeite sal pimenta-do-reino",
         { technique: "escorrer-bem" },
       ),
+      passo("Divida em bolinhas de 40 g e deixe descansar 10 min, cobertas.", "", {
+        cue: "bolinhas macias que não encolhem ao apertar",
+        timer: 600,
+      }),
+      passo("Abra discos de 10 cm, recheie o centro e belisque a borda, formando uma aba.", "requeijao", {
+        mistake: "Massa grossa no centro fica crua por baixo do recheio.",
+      }),
+      passo("Asse a 200 °C por 15 a 18 min.", "", { cue: "borda dourada e fundo firme", timer: 1020 }),
+    ],
+    beginner: [
       passo(
-        "Divida em bolinhas de 40 g e deixe descansar 10 min, cobertas.",
-        "Dá umas 20. Descansada, a massa abre sem encolher.",
+        "Amorne a água e o leite. Pingue no pulso: tem que estar na temperatura do corpo. Quente demais mata o fermento.",
+        "agua leite",
+      ),
+      passo(
+        "Na tigela grande, misture a água, o leite, o açúcar e o fermento. Espere 5 minutos até fazer espuma.",
+        "agua leite acucar fermento-biologico",
+        { cue: "espuma fina na superfície", timer: 300 },
+      ),
+      passo(
+        "Junte o óleo, o sal e a farinha aos poucos, mexendo com a colher até ficar difícil.",
+        "oleo sal farinha-de-trigo",
+      ),
+      passo(
+        "Passe para a bancada e sove por 8 minutos: empurre com a base da mão, dobre e gire. Pare de pôr farinha quando a massa soltar das mãos.",
+        "",
+        { cue: "lisa, macia e sem grudar", timer: 480, technique: "sovar-massa" },
+      ),
+      passo(
+        "Forme uma bola, volte à tigela e cubra com um pano úmido. Deixe crescer por cerca de 40 minutos, longe do vento.",
+        "",
+        { cue: "dobrou de tamanho", timer: 2400, technique: "massa-crescer" },
+      ),
+      passo(
+        "Enquanto cresce, desfie o frango bem fino. Pique a cebola miudinha, tire as sementes do tomate e corte em cubinhos. Pique a salsinha.",
+        "frango-cozido cebola tomate salsinha",
+      ),
+      passo(
+        "Misture o frango, a cebola, o tomate, o suco do limão, a salsinha, o azeite, a colher de chá de sal e a pimenta. Ponha na peneira e aperte com a colher até parar de pingar.",
+        "frango-cozido cebola tomate limao salsinha azeite sal#2 pimenta-do-reino",
+        { technique: "escorrer-bem" },
+      ),
+      passo(
+        "Aperte a massa para tirar o ar. Divida em umas 20 bolinhas de 40 g, do tamanho de uma noz grande. Cubra e espere 10 minutos.",
         "",
         { cue: "bolinhas macias que não encolhem ao apertar", timer: 600 },
       ),
+      passo("Ligue o forno a 200 °C, com a grade no meio. Unte as assadeiras com óleo."),
       passo(
-        "Abra discos de 10 cm, recheie o centro e belisque a borda, formando uma aba.",
-        "Uma colher de sopa cheia de recheio por esfirra. Ponha uma pontinha de requeijão por cima, se quiser.",
-        "requeijao",
-        { mistake: "Massa grossa no centro fica crua por baixo do recheio." },
+        "Abra cada bolinha com os dedos até formar um disco de 10 cm, mais fino no centro. Já ponha na assadeira.",
+        "",
+        { mistake: "Deixar a massa grossa no centro: fica crua por baixo do recheio." },
       ),
       passo(
-        "Asse a 200 °C por 15 a 18 min.",
-        "Forno preaquecido, assadeira untada. Troque as assadeiras de altura na metade do tempo.",
+        "Ponha uma colher de sopa cheia de recheio no meio e espalhe, deixando 1 cm livre. Belisque a borda em volta, para formar uma aba, e ponha um pouco de requeijão por cima.",
+        "frango-cozido requeijao",
+      ),
+      passo("Asse de 15 a 18 minutos. Na metade do tempo, troque as assadeiras de altura.", "", {
+        cue: "borda dourada e fundo firme",
+        timer: 1020,
+      }),
+      passo(
+        "Levante uma esfirra para conferir o fundo: ele deve estar dourado. Espere 5 minutos e sirva com limão.",
         "",
-        { cue: "borda dourada e fundo firme", timer: 1020 },
+        { cue: "fundo dourado e firme", timer: 300 },
       ),
     ],
     plating: "Na tábua, com rodelas de limão e um potinho de pimenta síria ao lado.",

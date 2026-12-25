@@ -47,21 +47,55 @@ export const CLASSICOS = [
       "Na airfryer: 12 min a 200 °C antes da cobertura.",
     ],
     steps: [
+      passo("Molho: alho no azeite por 1 min, tomate por 15 min.", "azeite alho tomate-pelado", {
+        cue: "a colher deixa rastro no fundo",
+        timer: 960,
+      }),
       passo(
-        "Molho: alho no azeite por 1 min, tomate por 15 min.",
-        "Deixe grosso: molho ralo amolece a casquinha. Ponha uma pitada de sal.",
+        "Tempere e empane: trigo, ovo, rosca com parmesão.",
+        "peito-de-frango sal farinha-de-trigo ovo farinha-de-rosca parmesao",
+        { technique: "empanar" },
+      ),
+      passo("Frite em óleo quente, 3 min de cada lado.", "oleo", {
+        cue: "dourado e firme",
+        timer: 360,
+        technique: "fritura",
+        warning: "Óleo quente: solte o filé para longe de você.",
+      }),
+      passo("Molho no centro, muçarela por cima. Forno a 220 °C por 8 min.", "mucarela", {
+        cue: "queijo derretido, com pontos dourados",
+        timer: 480,
+      }),
+      passo("Manjericão e sirva na hora.", "manjericao"),
+    ],
+    beginner: [
+      passo(
+        "Seque os filés com papel. Se algum estiver mais grosso, cubra com plástico e bata com o fundo de uma panela até 1,5 cm.",
+        "peito-de-frango",
+        {
+          warning:
+            "Depois de cortar frango cru, lave as mãos, a faca e a tábua com água e sabão antes de tocar em outro alimento.",
+        },
+      ),
+      passo(
+        "Faça o molho: doure o alho picado no azeite por 1 minuto em fogo médio. Junte o tomate amassado e uma pitada de sal e cozinhe por 15 minutos, sem tampa, até ficar grosso.",
         "azeite alho tomate-pelado",
         { cue: "a colher deixa rastro no fundo", timer: 960 },
       ),
       passo(
-        "Tempere e empane: trigo, ovo, rosca com parmesão.",
-        "Uma mão para o seco, outra para o molhado. Aperte a farinha de rosca.",
+        "Tempere os filés com o sal. Arrume três pratos: farinha de trigo; ovos batidos; farinha de rosca misturada com o parmesão.",
         "peito-de-frango sal farinha-de-trigo ovo farinha-de-rosca parmesao",
+      ),
+      passo(
+        "Passe cada filé na farinha de trigo, no ovo e na farinha de rosca, apertando dos dois lados. Use uma mão para o seco e a outra para o molhado.",
+        "peito-de-frango",
         { technique: "empanar" },
       ),
       passo(
-        "Frite em óleo quente, 3 min de cada lado.",
-        "Um dedo de óleo. Teste com uma migalha: tem que borbulhar na hora. Escorra na grade.",
+        "Ligue o forno a 220 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "Ponha um dedo de óleo na frigideira e aqueça em fogo médio-alto. Jogue uma migalha: se borbulhar na hora, está pronto. Frite 3 minutos de cada lado, no máximo 2 filés por vez.",
         "oleo",
         {
           cue: "dourado e firme",
@@ -70,13 +104,15 @@ export const CLASSICOS = [
           warning: "Óleo quente: solte o filé para longe de você.",
         },
       ),
+      passo("Escorra os filés na grade. Corte o mais grosso para conferir: não pode ter rosa.", "", {
+        cue: "carne branca até o centro",
+      }),
       passo(
-        "Molho no centro, muçarela por cima. Forno a 220 °C por 8 min.",
-        "Deixe um dedo de borda sem molho.",
+        "Passe para a assadeira. Ponha 2 colheres de molho no centro de cada filé, deixando um dedo de borda livre, e cubra com a muçarela. Asse por 8 minutos.",
         "mucarela",
         { cue: "queijo derretido, com pontos dourados", timer: 480 },
       ),
-      passo("Manjericão e sirva na hora.", "Esperar amolece a crosta.", "manjericao"),
+      passo("Espalhe o manjericão e sirva na hora, com arroz e o resto do molho à parte.", "manjericao"),
     ],
     plating: "Filé inteiro, com arroz ao lado, nunca por baixo.",
     leftovers: "Vira sanduíche no pão francês.",
@@ -128,31 +164,60 @@ export const CLASSICOS = [
     ],
     variations: ["Com cebola caramelizada.", "Com bacon.", "Com ovo frito."],
     steps: [
-      passo(
-        "Divida em 4 e molde sem apertar, maior que o pão. Faça uma covinha no centro.",
-        "A carne encolhe, e a covinha evita que ela estufe. Mantenha na geladeira até usar.",
-        "carne-moida",
-        { mistake: "Amassar demais deixa o hambúrguer duro." },
-      ),
-      passo("Toste os pães na manteiga por 1 min.", "Com a parte cortada para baixo.", "pao-de-hamburguer manteiga", {
+      passo("Divida em 4 e molde sem apertar, maior que o pão. Faça uma covinha no centro.", "carne-moida", {
+        mistake: "Amassar demais deixa o hambúrguer duro.",
+      }),
+      passo("Toste os pães na manteiga por 1 min.", "pao-de-hamburguer manteiga", {
         cue: "dourados na face interna",
         timer: 60,
       }),
+      passo("Frigideira bem quente com óleo. Sal e pimenta. 4 min do primeiro lado.", "sal pimenta-do-reino oleo", {
+        cue: "crosta marrom, solta sozinho",
+        timer: 240,
+        technique: "selar-carne",
+      }),
+      passo("Vire, queijo por cima e mais 3 a 4 min, tampado no fim.", "mucarela", {
+        cue: "queijo derretido e suco transparente",
+        timer: 240,
+      }),
       passo(
-        "Frigideira bem quente com óleo. Sal e pimenta. 4 min do primeiro lado.",
-        "Não aperte com a espátula: o suco vai embora.",
-        "sal pimenta-do-reino oleo",
+        "Monte: maionese e mostarda, alface, carne, tomate e cebola.",
+        "maionese mostarda alface tomate cebola-roxa",
+      ),
+    ],
+    beginner: [
+      passo(
+        "Lave e seque a alface. Corte o tomate em rodelas e a cebola em anéis finos. Deixe a carne na geladeira até a hora de moldar.",
+        "alface tomate cebola-roxa",
+      ),
+      passo(
+        "Divida a carne em 4 partes iguais. Forme discos de 2 cm de altura e um pouco maiores que o pão, apertando o mínimo. Faça uma covinha no centro com o polegar.",
+        "carne-moida",
+        { mistake: "Amassar demais deixa o hambúrguer duro." },
+      ),
+      passo("Volte os discos à geladeira e lave bem as mãos com água e sabão.", "carne-moida"),
+      passo(
+        "Passe a manteiga na parte cortada dos pães e toste na frigideira, em fogo médio, por 1 minuto. Reserve.",
+        "pao-de-hamburguer manteiga",
+        { cue: "dourados na face interna", timer: 60 },
+      ),
+      passo(
+        "Aqueça o óleo na mesma frigideira em fogo alto por 2 minutos. Ponha o sal e a pimenta na carne só agora. Deite os discos e não mexa nem aperte por 4 minutos.",
+        "carne-moida sal pimenta-do-reino oleo",
         { cue: "crosta marrom, solta sozinho", timer: 240, technique: "selar-carne" },
       ),
       passo(
-        "Vire, queijo por cima e mais 3 a 4 min, tampado no fim.",
-        "Corte um para conferir: sem partes rosadas no centro.",
+        "Vire uma vez só. Ponha a muçarela por cima e cozinhe mais 3 a 4 minutos, com a frigideira tampada no fim.",
         "mucarela",
         { cue: "queijo derretido e suco transparente", timer: 240 },
       ),
       passo(
-        "Monte: maionese e mostarda, alface, carne, tomate e cebola.",
-        "A alface embaixo protege o pão do suco.",
+        "Corte um no meio para conferir: carne moída não pode ter rosa no centro. Tire do fogo e espere 1 minuto.",
+        "",
+        { cue: "sem rosa no centro e suco transparente", timer: 60 },
+      ),
+      passo(
+        "Passe a maionese e a mostarda nos pães. Monte nesta ordem: alface, carne, tomate e cebola. Feche e sirva.",
         "maionese mostarda alface tomate cebola-roxa",
       ),
     ],
@@ -201,21 +266,16 @@ export const CLASSICOS = [
     steps: [
       passo(
         "Misture a massa até ficar lisa. Descanse 10 min, coberta.",
-        "Amasse por 2 minutos na bancada. Se grudar, polvilhe farinha.",
         "farinha-de-trigo fermento-quimico sal iogurte-natural azeite",
       ),
-      passo(
-        "Divida em 2 e abra discos finos, do tamanho da frigideira.",
-        "Cerca de 3 mm. Se a massa encolher, espere 2 minutos e continue.",
-      ),
-      passo("Frigideira seca, fogo médio: 2 min até dourar embaixo.", "Sem óleo. Levante a borda para espiar.", "", {
+      passo("Divida em 2 e abra discos finos, do tamanho da frigideira."),
+      passo("Frigideira seca, fogo médio: 2 min até dourar embaixo.", "", {
         cue: "bolhas em cima e manchas douradas embaixo",
         timer: 120,
         technique: "panqueca-bolhas",
       }),
       passo(
         "Vire, cubra com tomate, queijo, rodelas e orégano. Tampe, fogo baixo, 5 min.",
-        "Pouco molho, para não encharcar. A tampa derrete o queijo.",
         "tomate-pelado mucarela tomate oregano",
         {
           cue: "queijo derretido e fundo crocante",
@@ -223,7 +283,45 @@ export const CLASSICOS = [
           mistake: "Fogo alto queima o fundo antes de o queijo derreter.",
         },
       ),
-      passo("Manjericão, azeite e corte.", "Repita com o outro disco.", "manjericao"),
+      passo("Manjericão, azeite e corte.", "manjericao"),
+    ],
+    beginner: [
+      passo(
+        "Na tigela, misture a farinha, o fermento e o sal. Junte o iogurte e o azeite e mexa com a colher até formar uma bola.",
+        "farinha-de-trigo fermento-quimico sal iogurte-natural azeite",
+      ),
+      passo(
+        "Passe para a bancada com um pouco de farinha e amasse por 2 minutos, até ficar lisa. Cubra com um pano e espere 10 minutos.",
+        "",
+        { cue: "massa macia, que não gruda na mão", timer: 600 },
+      ),
+      passo(
+        "Enquanto descansa, amasse o tomate pelado com uma pitada de sal, rale a muçarela e corte o tomate em rodelas finas.",
+        "tomate-pelado mucarela tomate",
+      ),
+      passo(
+        "Divida a massa em 2. Abra cada parte com o rolo, do centro para fora, girando, até uns 3 mm. Se ela encolher, espere 2 minutos e continue.",
+      ),
+      passo(
+        "Aqueça a frigideira seca em fogo médio por 2 minutos. Ponha um disco e espere 2 minutos. Levante a borda para espiar.",
+        "",
+        { cue: "bolhas em cima e manchas douradas embaixo", timer: 120, technique: "panqueca-bolhas" },
+      ),
+      passo(
+        "Vire o disco e baixe o fogo. Espalhe metade do molho, da muçarela, das rodelas e do orégano. Tampe e espere 5 minutos.",
+        "tomate-pelado mucarela tomate oregano",
+        {
+          cue: "queijo derretido e fundo crocante",
+          timer: 300,
+          mistake: "Fogo alto queima o fundo antes de o queijo derreter.",
+        },
+      ),
+      passo("Passe para uma tábua, ponha metade do manjericão e um fio de azeite e corte.", "manjericao"),
+      passo(
+        "Repita com o outro disco: frigideira seca, vire, cubra e tampe.",
+        "tomate-pelado mucarela tomate oregano",
+        { cue: "queijo derretido e fundo crocante", timer: 420 },
+      ),
     ],
     plating: "Em tábua de madeira, cortada em 6.",
     leftovers: "Reaqueça na frigideira seca, tampada.",

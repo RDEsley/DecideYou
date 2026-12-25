@@ -53,14 +53,14 @@ export type SeedRecipeIngredient = {
 };
 
 export type SeedStep = {
-  short: string;
-  beginner: string;
+  text: string;
   cooking?: boolean;
   cue?: string;
   timer?: number;
   technique?: string;
   warning?: string;
   mistake?: string;
+  /** Slugs da lista. Se o ingrediente aparece em dois grupos, `slug#2` aponta para a segunda linha. */
   uses?: string[];
 };
 
@@ -85,7 +85,10 @@ export type SeedRecipe = {
   groups: { title: string; items: SeedRecipeIngredient[] }[];
   seasonings: { i?: string; label: string; why: string; upgrade?: boolean }[];
   variations: string[];
+  /** Modo Já cozinho: curto, sem repetir o básico. */
   steps: SeedStep[];
+  /** Modo Iniciante: todos os passos, do corte ao prato. */
+  beginner: SeedStep[];
   plating: string;
   leftovers: string;
   storage: string;

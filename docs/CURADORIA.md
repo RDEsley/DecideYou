@@ -10,6 +10,8 @@ criativas de terceiros têm: **não copiamos** sites, livros ou apps.
 
 1. **Pesquisa:** técnica clássica em várias referências (nunca uma só).
 2. **Escrita:** versão DecideYou nos dois modos (Iniciante / Já cozinho), com dica sensorial em todo passo de cocção.
+   São duas listas de passos. No Iniciante, cada ação é um passo (picar, preaquecer, untar, escorrer), com fogo, tempo e
+   quantidade; nada fica subentendido.
 3. **Classificação:** cada ingrediente como `essential`, `important` ou `optional` e com papel (`binder`, `fat`…).
    É o que faz o motor de trocas funcionar.
 4. **Teste:** alguém cozinha seguindo o **Modo Iniciante** e anota onde travou. Só então o status vira `testada`.

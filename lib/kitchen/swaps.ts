@@ -2,7 +2,7 @@ import "server-only";
 import { loadEngineCatalog } from "@/lib/catalog/engine-data";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
 import { conflictsIn, resolveMissing, type EngineContext, type RecipeLine } from "@/lib/engine/faltas";
-import { kitchenFor } from "@/lib/kitchen/suggest";
+import { engineContextFor } from "@/lib/kitchen/suggest";
 
 export type SwapInfo = {
   toId: string;
@@ -45,13 +45,9 @@ const info = (c: SwapInfo): SwapInfo => ({
  * Pré-calcula, linha a linha, a saída do motor de faltas. Logado: usa despensa, alergias e
  * dieta e já desmarca o que não tem ou não pode comer. Visitante: trocas genéricas, nada desmarcado.
  */
-export async function swapPlanFor(
-  userId: string | null,
-  items: readonly RecipeIngredientView[],
-  today: Date,
-): Promise<SwapPlan> {
+export async function swapPlanFor(userId: string | null, items: readonly RecipeIngredientView[]): Promise<SwapPlan> {
   let ctx: EngineContext;
-  if (userId) ctx = (await kitchenFor(userId, today)).ctx;
+  if (userId) ctx = await engineContextFor(userId);
   else {
     const catalog = await loadEngineCatalog();
     const basics = new Set(catalog.ingredients.filter((i) => i.isHouseholdBasic).map((i) => i.id));

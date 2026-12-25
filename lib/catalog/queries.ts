@@ -42,7 +42,7 @@ export const cardColumns = {
 
 /** Receitas publicadas (vitrine pública). Cache compartilhado, invalidado ao publicar. */
 export async function listPublishedRecipes(): Promise<ListedRecipe[]> {
-  "use cache";
+  "use cache: remote";
   cacheTag("recipes");
   cacheLife("hours");
   return db()
@@ -75,11 +75,25 @@ export type RecipeIngredientView = {
   role: string;
 };
 
+export type RecipeMode = "beginner" | "expert";
+
+export type RecipeStepView = {
+  id: string;
+  text: string;
+  sensoryCue: string | null;
+  timerSeconds: number | null;
+  warning: string | null;
+  commonMistake: string | null;
+  technique: { title: string; body: string } | null;
+  /** Linhas da lista de ingredientes que entram neste passo. */
+  lineIds: string[];
+};
+
 export type RecipeView = Awaited<ReturnType<typeof loadRecipe>>;
 
 /** Receita completa, em qualquer status (a página decide quem pode ver). */
 export async function getRecipe(slug: string) {
-  "use cache";
+  "use cache: remote";
   cacheTag("recipes", `recipe:${slug}`);
   cacheLife("hours");
   return loadRecipe(slug);
@@ -133,7 +147,19 @@ export async function loadRecipe(slug: string) {
     role: ri.role,
   });
 
-  const ingredientName = new Map(items.map(({ ri, ing }) => [ri.id, ing.name]));
+  const stepsFor = (mode: RecipeMode): RecipeStepView[] =>
+    steps
+      .filter(({ step }) => step.mode === mode)
+      .map(({ step, technique }) => ({
+        id: step.id,
+        text: step.text,
+        sensoryCue: step.sensoryCue,
+        timerSeconds: step.timerSeconds,
+        warning: step.warning,
+        commonMistake: step.commonMistake,
+        technique: technique && { title: technique.title, body: technique.bodyMd },
+        lineIds: step.ingredientIds,
+      }));
   const nutrition = nutritionPerServing(
     items.map(({ ri, ing }) => ({
       quantityG: ri.quantityG,
@@ -156,19 +182,7 @@ export async function loadRecipe(slug: string) {
       title: g.title,
       items: items.filter(({ ri }) => ri.groupId === g.id).map(toView),
     })),
-    steps: steps.map(({ step, technique }) => ({
-      id: step.id,
-      position: step.position,
-      textShort: step.textShort,
-      textBeginner: step.textBeginner,
-      sensoryCue: step.sensoryCue,
-      timerSeconds: step.timerSeconds,
-      warning: step.warning,
-      commonMistake: step.commonMistake,
-      technique: technique ? { slug: technique.slug, title: technique.title, body: technique.bodyMd } : null,
-      lineIds: step.ingredientIds,
-      ingredients: step.ingredientIds.map((id) => ingredientName.get(id)).filter((n): n is string => Boolean(n)),
-    })),
+    steps: { beginner: stepsFor("beginner"), expert: stepsFor("expert") },
     seasonings: tips.map((t) => ({ label: t.label, why: t.why, upgrade: t.optionalUpgrade })),
     pairings: pairings.map(({ p, paired }) => ({
       kind: p.kind,

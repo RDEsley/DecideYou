@@ -1,3 +1,4 @@
+import { passo } from "./escrita";
 import type { SeedRecipe } from "./types";
 
 export const RECIPES_2: SeedRecipe[] = [
@@ -83,43 +84,79 @@ export const RECIPES_2: SeedRecipe[] = [
       "Metade pecorino, metade parmesão, para um sabor mais suave.",
     ],
     steps: [
-      {
-        short: "Ferva água com sal e cozinhe a massa até al dente. Guarde 1 xícara da água.",
-        beginner:
-          "Ferva 2 litros de água, junte o sal e o espaguete. Cozinhe 2 minutos a menos que o pacote indica, mexendo no começo para não grudar. Antes de escorrer, tire 1 xícara da água do cozimento.",
-        cooking: true,
+      passo("Ferva água com sal e cozinhe a massa até al dente. Guarde 1 xícara da água.", "espaguete sal", {
         cue: "macia por fora, com um fio firme no centro ao morder",
-        technique: "massa-al-dente",
         timer: 540,
-        uses: ["espaguete", "sal"],
-      },
-      {
-        short: "Enquanto isso, doure o guanciale na frigideira fria, em fogo médio.",
-        beginner:
-          "Coloque o guanciale na frigideira ainda fria e ligue em fogo médio. A gordura vai derretendo aos poucos. Mexa de vez em quando por 6 a 8 minutos. Desligue e deixe a gordura na frigideira.",
-        cooking: true,
+        technique: "massa-al-dente",
+      }),
+      passo("Enquanto isso, doure o guanciale na frigideira fria, em fogo médio.", "guanciale", {
         cue: "tiras douradas e crocantes nas bordas, gordura transparente",
         timer: 420,
-        uses: ["guanciale"],
-      },
-      {
-        short: "Bata gemas, ovo, pecorino e pimenta numa pasta grossa.",
-        beginner:
-          "Numa tigela, misture as gemas, o ovo, quase todo o queijo (guarde um pouco para servir) e a pimenta, até virar uma pasta grossa e amarela.",
-        uses: ["gema", "ovo", "pecorino", "pimenta-do-reino"],
-      },
-      {
-        short:
-          "Fora do fogo, junte a massa ao guanciale, depois o creme de ovos e água da massa aos poucos, mexendo rápido.",
-        beginner:
-          "Escorra a massa e coloque na frigideira com o guanciale, com o fogo DESLIGADO. Mexa 30 segundos para esfriar um pouco. Junte 2 colheres da água da massa na tigela dos ovos, misture e despeje sobre a massa. Mexa rápido com o pegador, pingando mais água até ficar cremoso.",
-        cooking: true,
-        cue: "molho liso e brilhante que cobre os fios, sem pedacinhos de ovo",
-        technique: "emulsao-carbonara",
-        warning: "Com o fogo ligado, o ovo cozinha e vira ovo mexido.",
-        mistake: "Pôr o ovo com a frigideira muito quente. Espere 30 segundos.",
-        uses: ["espaguete", "guanciale", "gema", "ovo"],
-      },
+      }),
+      passo("Bata gemas, ovo, pecorino e pimenta numa pasta grossa.", "gema ovo pecorino pimenta-do-reino"),
+      passo(
+        "Fora do fogo, junte a massa ao guanciale, depois o creme de ovos e água da massa aos poucos, mexendo rápido.",
+        "espaguete guanciale gema ovo",
+        {
+          cue: "molho liso e brilhante que cobre os fios, sem pedacinhos de ovo",
+          technique: "emulsao-carbonara",
+          warning: "Com o fogo ligado, o ovo cozinha e vira ovo mexido.",
+          mistake: "Pôr o ovo com a frigideira muito quente. Espere 30 segundos.",
+        },
+      ),
+    ],
+    beginner: [
+      passo(
+        "Corte o guanciale em tiras de 1 cm. Rale o pecorino no ralo fino. Moa a pimenta na hora, bem grossa.",
+        "guanciale pecorino pimenta-do-reino",
+      ),
+      passo(
+        "Separe as gemas: quebre o ovo, passe a gema de uma metade da casca para a outra e deixe a clara cair numa xícara. Guarde as claras na geladeira para outra receita.",
+        "gema",
+      ),
+      passo(
+        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Espere ferver de verdade, com bolhas grandes, e junte 1 colher de sopa rasa de sal.",
+        "sal",
+        { cue: "bolhas grandes que não param quando você mexe" },
+      ),
+      passo(
+        "Enquanto a água esquenta, ponha o guanciale na frigideira ainda fria e ligue em fogo médio. Mexa de vez em quando por 6 a 8 minutos: a gordura derrete e frita as tiras. Desligue e deixe tudo na frigideira.",
+        "guanciale",
+        { cue: "tiras douradas e crocantes nas bordas, gordura transparente", timer: 420 },
+      ),
+      passo(
+        "Numa tigela, misture as gemas, o ovo inteiro, a pimenta e quase todo o queijo. Guarde um punhado para servir. Mexa até virar uma pasta grossa e amarela.",
+        "gema ovo pecorino pimenta-do-reino",
+      ),
+      passo(
+        "Ponha o espaguete na água fervendo e empurre com o pegador até afundar todo. Mexa no primeiro minuto. Olhe o tempo do pacote e tire 2 minutos antes.",
+        "espaguete",
+        { cue: "macia por fora, com um fio firme no centro ao morder", timer: 540, technique: "massa-al-dente" },
+      ),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Com o fogo DESLIGADO, junte a massa ao guanciale e mexa por 30 segundos, para esfriar um pouco. Misture 2 colheres da água guardada na tigela dos ovos.",
+        "espaguete guanciale gema ovo",
+        {
+          cue: "molho liso e brilhante que cobre os fios, sem pedacinhos de ovo",
+          technique: "emulsao-carbonara",
+          warning: "Com o fogo ligado, o ovo cozinha e vira ovo mexido.",
+          mistake: "Pôr o ovo com a frigideira muito quente. Espere 30 segundos.",
+        },
+      ),
+      passo(
+        "Despeje o creme de ovos sobre a massa e mexa rápido, sem parar, por 1 minuto. Pingue mais água, uma colher por vez, até o molho ficar cremoso.",
+        "gema ovo pecorino",
+        { cue: "molho liso e brilhante, sem pedacinhos de ovo" },
+      ),
+      passo(
+        "Sirva imediatamente, com o queijo guardado e mais pimenta por cima. O molho engrossa rápido no prato.",
+        "pecorino pimenta-do-reino",
+      ),
     ],
     plating:
       "Enrole a massa no pegador e deposite em ninho no centro do prato. Por cima, o resto do queijo, mais pimenta e algumas tiras crocantes de guanciale.",
@@ -204,56 +241,102 @@ export const RECIPES_2: SeedRecipe[] = [
       "Vegano: azeite no lugar da manteiga e levedura nutricional no lugar do queijo.",
     ],
     steps: [
-      {
-        short: "Aqueça o caldo e mantenha quente em fogo mínimo.",
-        beginner:
-          "Numa panela, deixe o caldo quase fervendo e abaixe o fogo para o mínimo. Caldo frio para o cozimento do arroz: precisa estar quente.",
-        uses: ["caldo-de-legumes"],
-      },
-      {
-        short: "Doure os cogumelos no azeite em fogo alto, tempere com sal e reserve.",
-        beginner:
-          "Na panela larga, aqueça o azeite em fogo alto. Junte os cogumelos numa camada só e deixe 2 minutos sem mexer. Mexa e doure mais 3 minutos. Tempere com sal e tire da panela.",
-        cooking: true,
+      passo("Aqueça o caldo e mantenha quente em fogo mínimo.", "caldo-de-legumes"),
+      passo("Doure os cogumelos no azeite em fogo alto, tempere com sal e reserve.", "cogumelo-paris shitake azeite", {
         cue: "cogumelos dourados nas bordas, sem água no fundo",
         timer: 300,
         mistake: "Salgar no começo: o cogumelo solta água e cozinha em vez de dourar.",
-        uses: ["cogumelo-paris", "shitake", "azeite"],
-      },
-      {
-        short: "Na mesma panela, manteiga e cebola até ficar transparente; junte alho e o arroz e toste 2 min.",
-        beginner:
-          "Abaixe para fogo médio, derreta a manteiga e refogue a cebola por 4 minutos. Junte o alho por 30 segundos e o arroz. Mexa por 2 minutos, até os grãos ficarem com as bordas transparentes.",
-        cooking: true,
-        cue: "grãos com borda translúcida e centro branco, cheiro de pipoca leve",
-        technique: "dourar-cebola",
-        timer: 360,
-        uses: ["manteiga", "cebola", "alho", "arroz-arboreo"],
-      },
-      {
-        short: "Junte o vinho e deixe evaporar.",
-        beginner: "Despeje o vinho e mexa até ele quase sumir e o cheiro de álcool passar, cerca de 1 minuto.",
-        cooking: true,
+      }),
+      passo(
+        "Na mesma panela, manteiga e cebola até ficar transparente; junte alho e o arroz e toste 2 min.",
+        "manteiga cebola alho arroz-arboreo",
+        {
+          cue: "grãos com borda translúcida e centro branco, cheiro de pipoca leve",
+          timer: 360,
+          technique: "dourar-cebola",
+        },
+      ),
+      passo("Junte o vinho e deixe evaporar.", "vinho-branco", {
         cue: "o cheiro de álcool some e o fundo fica quase seco",
         timer: 60,
-        uses: ["vinho-branco"],
-      },
-      {
-        short: "Adicione o caldo concha a concha, mexendo, por 16 a 18 min.",
-        beginner:
-          "Coloque uma concha de caldo e mexa devagar. Quando quase secar, coloque outra. Repita por 16 a 18 minutos. Prove os grãos a partir dos 15 minutos.",
-        cooking: true,
+      }),
+      passo("Adicione o caldo concha a concha, mexendo, por 16 a 18 min.", "caldo-de-legumes", {
         cue: "grão macio com um leve firme no centro e risoto que escorre devagar, como uma onda",
-        technique: "risoto-caldo",
         timer: 1020,
-        uses: ["caldo-de-legumes"],
-      },
-      {
-        short: "Fora do fogo, manteiga gelada, parmesão e os cogumelos. Descanse 1 min.",
-        beginner:
-          "Desligue o fogo. Junte a manteiga gelada e o parmesão e mexa com vigor por 30 segundos. Misture metade dos cogumelos, acerte o sal e deixe tampado 1 minuto.",
-        uses: ["manteiga", "parmesao", "cogumelo-paris", "shitake"],
-      },
+        technique: "risoto-caldo",
+      }),
+      passo(
+        "Fora do fogo, manteiga gelada, parmesão e os cogumelos. Descanse 1 min.",
+        "manteiga#2 parmesao cogumelo-paris shitake",
+      ),
+    ],
+    beginner: [
+      passo(
+        "Pique a cebola bem miudinha e o alho também. Quanto menor a cebola, mais ela some no risoto.",
+        "cebola alho",
+      ),
+      passo(
+        "Limpe os cogumelos com papel úmido. Fatie os de Paris. Do shitake, tire o talo duro e corte o chapéu em tiras.",
+        "cogumelo-paris shitake",
+      ),
+      passo(
+        "Rale o parmesão, pique a salsinha e volte com a manteiga da finalização para a geladeira.",
+        "parmesao salsinha manteiga#2",
+      ),
+      passo(
+        "Esquente o caldo numa panela até quase ferver e deixe no fogo mínimo, ao lado da panela do risoto. Ele precisa ficar quente até o fim.",
+        "caldo-de-legumes",
+      ),
+      passo(
+        "Aqueça o azeite na panela larga em fogo alto. Espalhe os cogumelos numa camada só e não mexa por 2 minutos. Mexa e doure mais 3. Só agora ponha uma pitada de sal. Passe para um prato.",
+        "cogumelo-paris shitake azeite sal",
+        {
+          cue: "cogumelos dourados nas bordas, sem água no fundo",
+          timer: 300,
+          mistake: "Salgar no começo: o cogumelo solta água e cozinha em vez de dourar.",
+        },
+      ),
+      passo(
+        "Baixe para fogo médio e derreta a colher de manteiga. Refogue a cebola por 4 minutos, sem dourar, e o alho por 30 segundos.",
+        "manteiga cebola alho",
+        { cue: "cebola transparente e macia", timer: 270, technique: "dourar-cebola" },
+      ),
+      passo(
+        "Junte o arroz seco, sem lavar, e mexa por 2 minutos. Ele tosta e fica envolvido na manteiga.",
+        "arroz-arboreo",
+        {
+          cue: "grãos com borda transparente e centro branco",
+          timer: 120,
+          mistake: "Lavar o arroz: você joga fora o amido que faz o creme.",
+        },
+      ),
+      passo(
+        "Despeje o vinho e mexa até quase sumir, cerca de 1 minuto. O cheiro de álcool tem que passar.",
+        "vinho-branco",
+        { cue: "o cheiro de álcool some e o fundo fica quase seco", timer: 60 },
+      ),
+      passo(
+        "Ponha uma concha de caldo quente e mexa devagar. Quando a colher abrir um caminho no fundo e ele demorar a fechar, ponha outra concha. Repita por 16 a 18 minutos.",
+        "caldo-de-legumes",
+        {
+          cue: "grão macio com um leve firme no centro e risoto que escorre devagar, como uma onda",
+          timer: 1020,
+          technique: "risoto-caldo",
+        },
+      ),
+      passo(
+        "A partir dos 15 minutos, prove um grão a cada concha. Ele deve estar macio, com o centro levemente firme. Pare de pôr caldo quando chegar aí, mesmo que sobre.",
+        "",
+        { cue: "risoto que escorre devagar quando você inclina a panela" },
+      ),
+      passo(
+        "Desligue o fogo. Junte a manteiga gelada e o parmesão e mexa com força por 30 segundos, até ficar cremoso. Misture metade dos cogumelos, prove, acerte o sal e tampe por 1 minuto.",
+        "manteiga#2 parmesao cogumelo-paris shitake sal",
+      ),
+      passo(
+        "Sirva na hora em prato fundo, com o resto dos cogumelos, a salsinha e pimenta moída por cima.",
+        "salsinha pimenta-do-reino",
+      ),
     ],
     plating:
       "Prato fundo aquecido. Bata no fundo do prato para o risoto se espalhar sozinho. Por cima, o resto dos cogumelos, lascas de parmesão, salsinha e pimenta.",
@@ -336,47 +419,61 @@ export const RECIPES_2: SeedRecipe[] = [
       "Com frango em cubos selado antes da cebola (deixa de ser vegano).",
     ],
     steps: [
-      {
-        short: "Refogue a cebola no óleo até dourar; junte alho e gengibre por 1 min.",
-        beginner:
-          "Aqueça o óleo em fogo médio e refogue a cebola por 6 a 8 minutos. Junte alho e gengibre e mexa por 1 minuto.",
-        cooking: true,
+      passo("Refogue a cebola no óleo até dourar; junte alho e gengibre por 1 min.", "oleo cebola alho gengibre", {
         cue: "cebola dourada e cheiro forte de alho e gengibre",
-        technique: "dourar-cebola",
         timer: 480,
-        uses: ["oleo", "cebola", "alho", "gengibre"],
-      },
-      {
-        short: "Toste as especiarias por 1 min.",
-        beginner: "Junte curry, cúrcuma e cominho e mexa sem parar por 1 minuto. Se grudar, pingue um pouco de água.",
-        cooking: true,
+        technique: "dourar-cebola",
+      }),
+      passo("Toste as especiarias por 1 min.", "curry-em-po curcuma cominho", {
         cue: "pasta perfumada, sem escurecer",
-        technique: "tostar-especiarias",
         timer: 60,
-        uses: ["curry-em-po", "curcuma", "cominho"],
-      },
-      {
-        short: "Junte tomate e grão-de-bico; cozinhe 10 min.",
-        beginner:
-          "Coloque o tomate amassado e o grão-de-bico, tempere com sal e deixe borbulhar em fogo baixo por 10 minutos, mexendo às vezes.",
-        cooking: true,
+        technique: "tostar-especiarias",
+      }),
+      passo("Junte tomate e grão-de-bico; cozinhe 10 min.", "tomate-pelado grao-de-bico-cozido sal", {
         cue: "molho engrossado, gordura começando a brilhar na superfície",
         timer: 600,
-        uses: ["tomate-pelado", "grao-de-bico-cozido", "sal"],
-      },
-      {
-        short: "Adicione o leite de coco e o espinafre; cozinhe até murchar.",
-        beginner: "Junte o leite de coco e o espinafre e mexa por 2 a 3 minutos, até o espinafre murchar.",
-        cooking: true,
+      }),
+      passo("Adicione o leite de coco e o espinafre; cozinhe até murchar.", "leite-de-coco espinafre", {
         cue: "espinafre murcho e molho cremoso, cor laranja",
         timer: 180,
-        uses: ["leite-de-coco", "espinafre"],
-      },
-      {
-        short: "Desligue, finalize com limão e coentro e acerte o sal.",
-        beginner: "Desligue o fogo, esprema o limão, prove e ajuste o sal. Espalhe o coentro por cima.",
-        uses: ["limao", "coentro"],
-      },
+      }),
+      passo("Desligue, finalize com limão e coentro e acerte o sal.", "limao coentro"),
+    ],
+    beginner: [
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Descasque o gengibre raspando com uma colher e rale. Escorra o grão-de-bico e passe na água. Amasse o tomate com a mão. Lave o espinafre.",
+        "gengibre grao-de-bico-cozido tomate-pelado espinafre",
+      ),
+      passo(
+        "Misture o curry, a cúrcuma e o cominho num potinho. Eles entram juntos e queimam rápido, então precisam estar prontos.",
+        "curry-em-po curcuma cominho",
+      ),
+      passo(
+        "Aqueça o óleo em fogo médio e refogue a cebola por 6 a 8 minutos, mexendo de vez em quando, até dourar. Junte o alho e o gengibre e mexa por mais 1 minuto.",
+        "oleo cebola alho gengibre",
+        { cue: "cebola dourada e cheiro forte de alho e gengibre", timer: 480, technique: "dourar-cebola" },
+      ),
+      passo(
+        "Despeje as especiarias e mexa sem parar por 1 minuto. Se grudar no fundo, pingue uma colher de água.",
+        "curry-em-po curcuma cominho",
+        { cue: "pasta perfumada, sem escurecer", timer: 60, technique: "tostar-especiarias" },
+      ),
+      passo(
+        "Junte o tomate e o grão-de-bico, com meia colher de chá de sal. Quando borbulhar, baixe o fogo e cozinhe por 10 minutos, mexendo às vezes para não grudar.",
+        "tomate-pelado grao-de-bico-cozido sal",
+        { cue: "molho engrossado, gordura começando a brilhar na superfície", timer: 600 },
+      ),
+      passo(
+        "Junte o leite de coco e misture. Ponha o espinafre aos punhados: parece muito, mas murcha em segundos. Cozinhe por 2 a 3 minutos.",
+        "leite-de-coco espinafre",
+        { cue: "espinafre murcho e molho cremoso, cor laranja", timer: 180 },
+      ),
+      passo("Desligue o fogo e esprema o limão, segurando as sementes com a mão. Prove e acerte o sal.", "limao sal"),
+      passo("Pique o coentro, espalhe por cima e sirva com arroz branco.", "coentro"),
     ],
     plating:
       "Arroz de um lado da tigela, curry do outro, coentro e um fio de leite de coco por cima, meio limão ao lado.",
@@ -435,32 +532,55 @@ export const RECIPES_2: SeedRecipe[] = [
       "Meio amargo: 50 g de chocolate 70% picado junto com o creme de leite.",
     ],
     steps: [
-      {
-        short: "Misture leite condensado, cacau, manteiga e sal na panela fria.",
-        beginner:
-          "Coloque tudo, menos o creme de leite, na panela ainda fria e misture bem até o cacau sumir na massa, sem grumos.",
-        uses: ["leite-condensado", "cacau-em-po", "manteiga", "sal"],
-      },
-      {
-        short: "Cozinhe em fogo baixo, mexendo sem parar, até soltar do fundo por 1 a 2 segundos.",
-        beginner: "Ligue o fogo baixo e mexa sem parar, raspando o fundo e as laterais, por 8 a 10 minutos.",
-        cooking: true,
+      passo(
+        "Misture leite condensado, cacau, manteiga e sal na panela fria.",
+        "leite-condensado cacau-em-po manteiga sal",
+      ),
+      passo("Cozinhe em fogo baixo, mexendo sem parar, até soltar do fundo por 1 a 2 segundos.", "leite-condensado", {
         cue: "ao inclinar a panela, a massa escorrega inteira e mostra o fundo por 1 ou 2 segundos",
-        technique: "ponto-brigadeiro",
         timer: 540,
+        technique: "ponto-brigadeiro",
         warning: "Açúcar quente queima: não prove direto da panela.",
         mistake: "Passar do ponto: depois de frio ele fica duro, não de colher.",
-        uses: ["leite-condensado"],
-      },
-      {
-        short: "Desligue, misture o creme de leite e distribua em potinhos.",
-        beginner: "Desligue o fogo e misture o creme de leite até ficar liso e brilhante. Distribua em tacinhas.",
-        uses: ["creme-de-leite"],
-      },
-      {
-        short: "Sirva morno ou gelado.",
-        beginner: "Morno fica cremoso como calda; depois de 1 hora na geladeira, fica com textura de mousse.",
-      },
+      }),
+      passo("Desligue, misture o creme de leite e distribua em potinhos.", "creme-de-leite"),
+      passo("Sirva morno ou gelado."),
+    ],
+    beginner: [
+      passo(
+        "Deixe as tacinhas separadas. Passe o cacau pela peneira, apertando com a colher, para não formar bolinhas.",
+        "cacau-em-po",
+      ),
+      passo(
+        "Com o fogo ainda desligado, ponha na panela o leite condensado, o cacau, a manteiga e o sal. Misture com a espátula até ficar tudo marrom, sem pontos de cacau seco.",
+        "leite-condensado cacau-em-po manteiga sal",
+      ),
+      passo(
+        "Ligue o fogo baixo e mexa sem parar, raspando o fundo e as laterais. No começo parece que nada acontece; depois de uns 5 minutos começa a borbulhar e engrossar. Leva de 8 a 10 minutos.",
+        "leite-condensado",
+        {
+          cue: "ao inclinar a panela, a massa escorrega inteira e mostra o fundo por 1 ou 2 segundos",
+          timer: 540,
+          technique: "ponto-brigadeiro",
+          warning: "Açúcar quente queima: não prove direto da panela.",
+          mistake: "Passar do ponto: depois de frio ele fica duro, não de colher.",
+        },
+      ),
+      passo(
+        "Teste o ponto: incline a panela. Se a massa escorregar inteira e o fundo aparecer por 1 ou 2 segundos, desligue. Se voltar na hora, mexa mais 1 minuto e teste de novo.",
+        "",
+        { cue: "massa que escorrega inteira e mostra o fundo" },
+      ),
+      passo(
+        "Fora do fogo, junte o creme de leite e mexa até ficar liso e brilhante. No começo parece que separou: continue mexendo que ele une.",
+        "creme-de-leite",
+      ),
+      passo(
+        "Distribua nas tacinhas com uma colher, enquanto está mole, e deixe amornar por 10 minutos antes de comer.",
+        "",
+        { timer: 600, warning: "Doce recém-saído do fogo queima a boca." },
+      ),
+      passo("Coma morno, com textura de calda, ou leve à geladeira por 1 hora para ficar como mousse."),
     ],
     plating:
       "Tacinhas pequenas de vidro, cacau peneirado por cima e uma colherzinha espetada. Granulado de chocolate de boa qualidade dá o acabamento clássico.",
@@ -564,37 +684,58 @@ export const RECIPES_2: SeedRecipe[] = [
       "Com tomate-cereja assado no lugar do cru, no inverno.",
     ],
     steps: [
-      {
-        short: "Tempere o tomate com sal, manjericão, azeite e pimenta. Descanse 10 min.",
-        beginner:
-          "Numa tigela, misture o tomate em cubos, o sal, o manjericão, 2 colheres do azeite e a pimenta. Deixe 10 minutos para soltar o suco.",
-        timer: 600,
-        uses: ["tomate", "sal", "manjericao", "azeite", "pimenta-do-reino"],
-      },
-      {
-        short: "Toste o pão regado com azeite no forno a 220 °C, 6 a 8 min.",
-        beginner:
-          "Arrume as fatias na assadeira, pincele com o resto do azeite e asse a 220 °C (forno preaquecido) por 6 a 8 minutos.",
-        cooking: true,
+      passo(
+        "Tempere o tomate com sal, manjericão, azeite e pimenta. Descanse 10 min.",
+        "tomate sal manjericao azeite pimenta-do-reino",
+        { timer: 600 },
+      ),
+      passo("Toste o pão regado com azeite no forno a 220 °C, 6 a 8 min.", "pao-italiano azeite", {
         cue: "pão dourado nas bordas e crocante por fora, ainda macio no meio",
-        technique: "pao-tostado-alho",
         timer: 420,
+        technique: "pao-tostado-alho",
         warning: "Use luva para tirar a assadeira.",
-        uses: ["pao-italiano", "azeite"],
-      },
-      {
-        short: "Esfregue o alho no pão ainda quente.",
-        beginner:
-          "Assim que sair do forno, passe o lado cortado do alho na superfície de cada fatia, como se fosse uma lixa. O pão quente derrete o alho.",
-        uses: ["alho"],
-      },
-      {
-        short: "Cubra com o tomate na hora de servir e finalize com balsâmico.",
-        beginner:
-          "Coloque o tomate com uma colher por cima de cada fatia (deixe o excesso de líquido na tigela). Termine com um fio de balsâmico e mais manjericão.",
+      }),
+      passo("Esfregue o alho no pão ainda quente.", "alho"),
+      passo("Cubra com o tomate na hora de servir e finalize com balsâmico.", "tomate vinagre-balsamico", {
         mistake: "Montar com antecedência: o pão amolece.",
-        uses: ["tomate", "vinagre-balsamico"],
-      },
+      }),
+    ],
+    beginner: [
+      passo(
+        "Ligue o forno a 220 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "Lave os tomates, corte em quatro, tire as sementes com a colher e pique em cubinhos. Lave o manjericão, seque bem e rasgue as folhas com a mão.",
+        "tomate manjericao",
+      ),
+      passo(
+        "Na tigela, misture o tomate, o sal, a pimenta, quase todo o manjericão e 2 colheres do azeite. Deixe parado por 10 minutos para soltar o suco.",
+        "tomate sal manjericao azeite pimenta-do-reino",
+        { timer: 600 },
+      ),
+      passo(
+        "Corte o pão em fatias de 1,5 cm com a faca de serra. Corte o dente de alho ao meio, sem picar.",
+        "pao-italiano alho",
+      ),
+      passo(
+        "Arrume as fatias na assadeira e pincele com o resto do azeite. Asse de 6 a 8 minutos, olhando a partir dos 5.",
+        "pao-italiano azeite",
+        {
+          cue: "pão dourado nas bordas e crocante por fora, ainda macio no meio",
+          timer: 420,
+          technique: "pao-tostado-alho",
+          warning: "Use luva para tirar a assadeira.",
+        },
+      ),
+      passo(
+        "Com o pão ainda quente, segure a fatia pela borda e esfregue o lado cortado do alho por cima, como uma lixa. Duas passadas bastam.",
+        "alho pao-italiano",
+      ),
+      passo(
+        "Com uma colher furada, ponha o tomate sobre cada fatia, deixando o líquido na tigela. Pingue o balsâmico, ponha o resto do manjericão e sirva na hora.",
+        "tomate vinagre-balsamico",
+        { mistake: "Montar com antecedência: o pão amolece." },
+      ),
     ],
     plating:
       "Numa tábua de madeira, fatias levemente sobrepostas, folhas inteiras de manjericão por cima e um fio de azeite no final.",

@@ -36,6 +36,12 @@ export function saveSession(slug: string, session: Omit<CookSession, "savedAt">,
   }
 }
 
+/** Os modos têm números de passos diferentes: ao trocar, volta para o ponto equivalente, nunca adiante dele. */
+export function stepInOtherMode(step: number, from: number, to: number): number {
+  if (from === to || !from) return Math.min(step, to);
+  return step >= from ? to : Math.floor((step / from) * to);
+}
+
 export function clearSession(slug: string): void {
   localStorage.removeItem(PREFIX + slug);
 }

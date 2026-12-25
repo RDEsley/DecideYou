@@ -11,7 +11,7 @@ import {
 } from "@/components/recipe/ingredient-line";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
-import type { RecipeIngredientView } from "@/lib/catalog/queries";
+import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries";
 import { factorFor } from "@/lib/engine/porcoes";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
@@ -29,16 +29,7 @@ export type CookModeProps = {
     title: string;
     baseServings: number;
     items: RecipeIngredientView[];
-    steps: {
-      id: string;
-      textShort: string;
-      textBeginner: string;
-      sensoryCue: string | null;
-      timerSeconds: number | null;
-      warning: string | null;
-      technique: { title: string; body: string } | null;
-      lineIds: string[];
-    }[];
+    steps: Record<"beginner" | "expert", RecipeStepView[]>;
     platingTip: string | null;
   };
   swapPlan: SwapPlan;
@@ -58,15 +49,18 @@ export function CookMode(props: CookModeProps) {
 function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, basicIds }: CookModeProps) {
   const [session, setSession] = useState<Omit<CookSession, "savedAt">>(() => {
     const saved = loadSession(recipe.slug);
-    if (saved) return { ...saved, step: Math.min(Math.max(0, saved.step), recipe.steps.length) };
+    if (saved) return { ...saved, step: Math.max(0, saved.step) };
     return { servings: recipe.baseServings, step: 0, swaps: {}, missing: swapPlan.initialMissing, timers: [] };
   });
   const [closed, setClosed] = useState(false);
-  const { step: index, timers, swaps, missing, servings } = session;
+  const { timers, swaps, missing, servings } = session;
   const density = session.density ?? savedDensity ?? "beginner";
   const factor = factorFor(servings, recipe.baseServings);
-  const total = recipe.steps.length;
-  const step = recipe.steps[index];
+  const steps = recipe.steps[density];
+  const total = steps.length;
+  // A sessão guardada pode ser de uma versão da receita com mais passos.
+  const index = Math.min(session.step, total);
+  const step = steps[index];
   const finished = index >= total;
   const { now, unlockSound } = useTimers(timers);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -87,7 +81,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
 
   function go(delta: number) {
     moved.current = true;
-    setSession((s) => ({ ...s, step: Math.min(total, Math.max(0, s.step + delta)) }));
+    setSession((s) => ({ ...s, step: Math.min(total, Math.max(0, Math.min(total, s.step) + delta)) }));
   }
 
   function startTimer(id: string, seconds: number) {
@@ -187,9 +181,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                 swapped={(id) => Boolean(swaps[id])}
               />
             ) : null}
-            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">
-              {density === "expert" ? step.textShort : step.textBeginner}
-            </p>
+            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">{step.text}</p>
             {step.warning ? (
               <p className="flex items-start gap-2 text-lg font-bold text-danger">
                 <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}
@@ -198,6 +190,11 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             {step.sensoryCue ? (
               <p className="text-lg">
                 <strong className="font-display">Ponto certo:</strong> {step.sensoryCue}.
+              </p>
+            ) : null}
+            {step.commonMistake && density === "beginner" ? (
+              <p className="text-lg text-muted">
+                <strong className="font-display text-ink">Erro comum:</strong> {step.commonMistake}
               </p>
             ) : null}
             {step.timerSeconds ? (

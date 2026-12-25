@@ -49,30 +49,66 @@ export const ALMOCO = [
       "De ovo: ovos quebrados no molho, com a panela tampada.",
     ],
     steps: [
+      passo("Tempere o peixe com limão, alho e sal. Geladeira por 20 min.", "peixe-branco limao alho sal", {
+        timer: 1200,
+      }),
       passo(
-        "Tempere o peixe com limão, alho e sal. Geladeira por 20 min.",
-        "Confira se não há espinhas soltas. Passe os temperos nos dois lados e leve à geladeira, coberto.",
+        "Monte em camadas: azeite, metade dos legumes, peixe, o resto dos legumes e metade do coentro.",
+        "azeite cebola pimentao-vermelho pimentao-verde tomate coentro",
+      ),
+      passo("Tampe e cozinhe em fogo médio por 10 min, sem mexer.", "", {
+        cue: "caldo borbulhando até metade do peixe",
+        timer: 600,
+        mistake: "Mexer com a colher: o peixe se desfaz.",
+      }),
+      passo(
+        "Junte leite de coco e dendê. Mais 8 a 10 min, semitampada, em fogo baixo.",
+        "leite-de-coco azeite-de-dende",
+        { cue: "peixe opaco, que se abre em lascas com o garfo", timer: 540, technique: "ponto-peixe" },
+      ),
+      passo("Prove o caldo, acerte o sal e finalize com coentro.", "coentro"),
+    ],
+    beginner: [
+      passo(
+        "Passe os dedos no peixe para achar espinhas soltas e tire. Seque as postas com papel-toalha. Esprema o limão e amasse o alho.",
+        "peixe-branco limao alho",
+      ),
+      passo(
+        "Passe o limão, o alho e o sal nos dois lados das postas. Cubra e leve à geladeira por 20 minutos. Não deixe mais que isso: o limão cozinha o peixe.",
         "peixe-branco limao alho sal",
         { timer: 1200 },
       ),
       passo(
-        "Monte em camadas: azeite, metade dos legumes, peixe, o resto dos legumes e metade do coentro.",
-        "Regue o fundo da panela com azeite. Faça uma cama com metade da cebola, dos pimentões e do tomate. Deite o peixe e cubra com o resto.",
+        "Corte a cebola e o tomate em rodelas. Corte a tampa dos pimentões, tire as sementes e faça rodelas também. Pique o coentro.",
+        "cebola tomate pimentao-vermelho pimentao-verde coentro",
+      ),
+      passo(
+        "Com o fogo desligado, regue o fundo da panela com o azeite. Faça uma cama com metade da cebola, dos pimentões e do tomate.",
         "azeite cebola pimentao-vermelho pimentao-verde tomate coentro",
       ),
       passo(
-        "Tampe e cozinhe em fogo médio por 10 min, sem mexer.",
-        "Os legumes soltam água e formam o caldo. Se quiser mexer, balance a panela pelas alças.",
+        "Deite as postas numa camada só, com o tempero que sobrou no prato. Cubra com o resto dos legumes e metade do coentro.",
+        "peixe-branco cebola pimentao-vermelho pimentao-verde tomate coentro",
+      ),
+      passo(
+        "Tampe e ligue o fogo médio. Conte 10 minutos. Não precisa pôr água: os legumes soltam a deles. Não use a colher; se quiser mexer, balance a panela pelas alças.",
         "",
         { cue: "caldo borbulhando até metade do peixe", timer: 600, mistake: "Mexer com a colher: o peixe se desfaz." },
       ),
       passo(
-        "Junte leite de coco e dendê. Mais 8 a 10 min, semitampada, em fogo baixo.",
-        "Regue por cima. Mantenha borbulhando de leve: fervura forte talha o leite de coco.",
+        "Regue com o leite de coco e o dendê. Baixe o fogo, deixe a tampa com uma fresta e cozinhe de 8 a 10 minutos, borbulhando de leve.",
         "leite-de-coco azeite-de-dende",
         { cue: "peixe opaco, que se abre em lascas com o garfo", timer: 540, technique: "ponto-peixe" },
       ),
-      passo("Prove o caldo, acerte o sal e finalize com coentro.", "Sirva na própria panela.", "coentro"),
+      passo(
+        "Enfie um garfo na posta mais grossa e gire de leve: ela deve se abrir em lascas brancas. Se o centro estiver transparente, espere mais 2 minutos.",
+        "",
+        { cue: "peixe branco e opaco até o centro" },
+      ),
+      passo(
+        "Prove o caldo, acerte o sal e espalhe o resto do coentro. Sirva na própria panela, com arroz e farofa.",
+        "coentro sal",
+      ),
     ],
     plating: "Leve a panela à mesa ainda borbulhando, com arroz e farofa.",
     leftovers: "Desfie o peixe no caldo e engrosse com farinha de mandioca: pirão.",
@@ -129,24 +165,65 @@ export const ALMOCO = [
     steps: [
       passo(
         "Frite o bacon em fogo médio-baixo até soltar a gordura, 6 min. Junte a linguiça e doure, 8 min.",
-        "Comece com a panela fria, sem óleo. Quando o bacon dourar, ponha a linguiça. Se juntar muita gordura, deixe só umas 3 colheres.",
         "bacon linguica-de-porco",
         { cue: "linguiça dourada e sem rosa no centro", timer: 840 },
       ),
-      passo("Refogue cebola e alho.", "Cebola por 3 minutos, depois o alho por 1.", "cebola alho", {
+      passo("Refogue cebola e alho.", "cebola alho", {
+        cue: "cebola transparente e alho cheirando, sem escurecer",
+        timer: 240,
+        technique: "dourar-cebola",
+      }),
+      passo("Abra espaço, quebre os ovos e mexa em pedaços grandes.", "ovo", {
+        cue: "ovo firme, em pedaços",
+        timer: 120,
+      }),
+      passo("Junte o feijão e a farinha aos poucos. Misture 2 min.", "feijao-carioca-cozido farinha-de-mandioca", {
+        cue: "farinha úmida, sem pó no fundo",
+        timer: 120,
+        technique: "farofa-umida",
+        mistake: "Feijão com caldo: vira tutu.",
+      }),
+      passo("Desligue, misture a couve e a cebolinha. Prove o sal.", "couve cebolinha sal"),
+    ],
+    beginner: [
+      passo(
+        "Corte o bacon em cubos e a linguiça em rodelas. Lave as mãos, a faca e a tábua com água e sabão antes de seguir.",
+        "bacon linguica-de-porco",
+      ),
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Lave a couve, tire o talo grosso, enrole as folhas como um charuto e corte em tiras bem finas. Pique a cebolinha.",
+        "couve cebolinha",
+      ),
+      passo(
+        "Escorra o feijão até parar de pingar. Aqueça por 1 minuto no micro-ondas, para não esfriar a panela depois.",
+        "feijao-carioca-cozido",
+      ),
+      passo(
+        "Ponha o bacon na panela fria, sem óleo, e ligue o fogo médio-baixo. Mexa de vez em quando por 6 minutos, até soltar a gordura e dourar.",
+        "bacon",
+        { cue: "bacon dourado, com gordura no fundo", timer: 360 },
+      ),
+      passo(
+        "Junte a linguiça e doure por 8 minutos, virando as rodelas. Se juntar muita gordura, tire e deixe umas 3 colheres.",
+        "linguica-de-porco",
+        { cue: "linguiça dourada e sem rosa no centro", timer: 480 },
+      ),
+      passo("Junte a cebola e mexa por 3 minutos. Depois o alho, por 1 minuto.", "cebola alho", {
         cue: "cebola transparente e alho cheirando, sem escurecer",
         timer: 240,
         technique: "dourar-cebola",
       }),
       passo(
-        "Abra espaço, quebre os ovos e mexa em pedaços grandes.",
-        "Empurre tudo para um lado. Espere a clara começar a firmar e só então mexa.",
+        "Empurre tudo para um lado da panela. Quebre os ovos no espaço vazio e espere a clara começar a ficar branca. Só então mexa, em pedaços grandes, e misture com o resto.",
         "ovo",
         { cue: "ovo firme, em pedaços", timer: 120 },
       ),
       passo(
-        "Junte o feijão e a farinha aos poucos. Misture 2 min.",
-        "Aqueça o feijão primeiro. Polvilhe a farinha e pare quando estiver úmido e solto.",
+        "Junte o feijão e misture com cuidado para não amassar. Polvilhe a farinha aos poucos, mexendo, por 2 minutos. Pare quando estiver úmido e solto.",
         "feijao-carioca-cozido farinha-de-mandioca",
         {
           cue: "farinha úmida, sem pó no fundo",
@@ -156,8 +233,7 @@ export const ALMOCO = [
         },
       ),
       passo(
-        "Desligue, misture a couve e a cebolinha. Prove o sal.",
-        "O calor da panela murcha a couve e mantém o verde.",
+        "Desligue o fogo e misture a couve e a cebolinha: o calor da panela já murcha. Prove antes de pôr o sal, porque o bacon e a linguiça salgam.",
         "couve cebolinha sal",
       ),
     ],
@@ -213,27 +289,57 @@ export const ALMOCO = [
       "Na airfryer: em forma pequena, 180 °C por 10 minutos.",
     ],
     steps: [
-      passo(
-        "Refogue cebola e alho no óleo. Junte frango e tomate, 5 min.",
-        "Ligue o forno a 200 °C. Refogue a cebola por 4 minutos, o alho por 1, e junte o frango e o tomate.",
-        "oleo cebola alho frango-cozido tomate",
-        { cue: "tomate desmanchando e quase sem água", timer: 300, technique: "dourar-cebola" },
-      ),
+      passo("Refogue cebola e alho no óleo. Junte frango e tomate, 5 min.", "oleo cebola alho frango-cozido tomate", {
+        cue: "tomate desmanchando e quase sem água",
+        timer: 300,
+        technique: "dourar-cebola",
+      }),
       passo(
         "Fora do fogo, misture milho, creme de leite, requeijão, salsinha e sal.",
-        "Prove: precisa estar um pouco mais temperado do que você gosta, porque o arroz dilui.",
+        "milho-verde creme-de-leite requeijao salsinha sal",
+      ),
+      passo("Envolva o arroz no molho e passe para o refratário. Cubra com queijo.", "arroz-cozido mucarela", {
+        mistake: "Arroz seco demais: pingue um pouco de leite se o molho não cobrir.",
+      }),
+      passo("Asse 20 min a 200 °C.", "", { cue: "queijo dourado e molho borbulhando nas bordas", timer: 1200 }),
+    ],
+    beginner: [
+      passo(
+        "Ligue o forno a 200 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Desfie o frango com dois garfos. Corte o tomate em cubos, escorra o milho, rale a muçarela e pique a salsinha.",
+        "frango-cozido tomate milho-verde mucarela salsinha",
+      ),
+      passo(
+        "Aqueça o óleo na panela larga em fogo médio. Refogue a cebola por 4 minutos e o alho por 1.",
+        "oleo cebola alho",
+        { cue: "cebola transparente e macia", timer: 300, technique: "dourar-cebola" },
+      ),
+      passo(
+        "Junte o frango e o tomate e cozinhe por 5 minutos, mexendo, até o tomate desmanchar.",
+        "frango-cozido tomate",
+        { cue: "tomate desmanchando e quase sem água", timer: 300 },
+      ),
+      passo(
+        "Desligue o fogo. Misture o milho, o creme de leite, o requeijão, a salsinha e o sal. Prove: tem que estar um pouco mais temperado do que você gosta, porque o arroz dilui.",
         "milho-verde creme-de-leite requeijao salsinha sal",
       ),
       passo(
-        "Envolva o arroz no molho e passe para o refratário. Cubra com queijo.",
-        "Solte o arroz com as mãos, para não ir em blocos, e misture com delicadeza.",
-        "arroz-cozido mucarela",
+        "Solte o arroz com as mãos úmidas e junte ao molho, virando de baixo para cima até cobrir todos os grãos. Se parecer seco, ponha umas colheres de leite.",
+        "arroz-cozido",
         { mistake: "Arroz seco demais: pingue um pouco de leite se o molho não cobrir." },
       ),
-      passo("Asse 20 min a 200 °C.", "Asse até gratinar.", "", {
+      passo("Passe para o refratário, alise com a colher e cubra com a muçarela.", "mucarela"),
+      passo("Asse por 20 minutos, até o queijo dourar.", "", {
         cue: "queijo dourado e molho borbulhando nas bordas",
         timer: 1200,
       }),
+      passo("Tire com luvas e espere 5 minutos antes de servir. Ele firma e não queima a boca.", "", { timer: 300 }),
     ],
     plating: "No refratário, com salsinha fresca.",
     leftovers: "Vira bolinho: modele, empane e asse.",
@@ -287,27 +393,19 @@ export const ALMOCO = [
       "Com purê de abóbora ou de batata-doce.",
     ],
     steps: [
-      passo(
-        "Na véspera, deixe a carne de molho na geladeira por 12 h e troque a água 3 ou 4 vezes.",
-        "Cubra a carne com água fria e guarde na geladeira. Antes de cozinhar, ferva um pedacinho e prove: deve estar salgado como comida normal.",
-        "carne-seca",
-        { technique: "dessalgar", mistake: "Pular o molho: não há purê que salve." },
-      ),
-      passo(
-        "Cozinhe a carne na pressão por 30 min. Escorra e desfie.",
-        "Cubra com água nova e conte 30 minutos depois que a válvula chiar. Espere a pressão sair sozinha. Tire a gordura dura e desfie.",
-        "",
-        {
-          cue: "a carne se abre com o garfo, sem esforço",
-          timer: 1800,
-          technique: "panela-de-pressao",
-          warning: "Só abra a panela sem pressão nenhuma.",
-        },
-      ),
+      passo("Na véspera, deixe a carne de molho na geladeira por 12 h e troque a água 3 ou 4 vezes.", "carne-seca", {
+        technique: "dessalgar",
+        mistake: "Pular o molho: não há purê que salve.",
+      }),
+      passo("Cozinhe a carne na pressão por 30 min. Escorra e desfie.", "", {
+        cue: "a carne se abre com o garfo, sem esforço",
+        timer: 1800,
+        technique: "panela-de-pressao",
+        warning: "Só abra a panela sem pressão nenhuma.",
+      }),
       passo(
         "Cozinhe a mandioca na pressão por 20 min e amasse quente com leite, manteiga e sal.",
-        "Lave a panela, cubra a mandioca com água e conte 20 minutos. Escorra, tire o fio do centro e amasse na hora.",
-        "mandioca leite manteiga sal",
+        "mandioca leite manteiga#2 sal",
         {
           cue: "mandioca abrindo em flor",
           timer: 1200,
@@ -316,16 +414,78 @@ export const ALMOCO = [
       ),
       passo(
         "Doure a cebola na manteiga por 10 min, junte alho, carne e tomate, mais 5 min.",
-        "Em fogo médio, espere a cebola ficar caramelo. Junte o alho, depois a carne e o tomate. Desligue e misture o coentro.",
-        "cebola-roxa alho tomate coentro",
+        "cebola-roxa alho tomate coentro manteiga carne-seca",
         { cue: "cebola dourada e carne com pontas crocantes", timer: 900, technique: "dourar-cebola" },
       ),
+      passo("Monte: purê fino, carne, purê, queijo. Forno a 200 °C por 20 min.", "queijo-coalho", {
+        cue: "queijo com manchas douradas",
+        timer: 1200,
+      }),
+    ],
+    beginner: [
       passo(
-        "Monte: purê fino, carne, purê, queijo. Forno a 200 °C por 20 min.",
-        "Unte o refratário, espalhe um terço do purê, toda a carne e o resto do purê. Cubra com o queijo e asse.",
+        "Na véspera, corte a carne em cubos, cubra com água fria e guarde na geladeira por 12 horas. Troque a água 3 ou 4 vezes.",
+        "carne-seca",
+        { technique: "dessalgar", mistake: "Pular o molho: não há purê que salve." },
+      ),
+      passo(
+        "No dia, ferva um pedacinho por 5 minutos e prove. Deve estar salgado como comida normal. Se ainda estiver salgado demais, ferva a carne por 10 minutos e jogue fora essa água.",
+        "carne-seca",
+        { cue: "salgado agradável, que não arde", timer: 300 },
+      ),
+      passo(
+        "Escorra a carne, ponha na panela de pressão e cubra com água nova, dois dedos acima. Não passe de dois terços da panela. Feche e leve ao fogo alto. Quando chiar, baixe o fogo e conte 30 minutos.",
+        "carne-seca",
+        {
+          cue: "a carne se abre com o garfo, sem esforço",
+          timer: 1800,
+          technique: "panela-de-pressao",
+          warning: "Só abra a panela sem pressão nenhuma.",
+        },
+      ),
+      passo(
+        "Desligue o fogo e espere a pressão sair sozinha, uns 10 a 15 minutos. Só abra quando o pino baixar e não sair mais vapor.",
+        "",
+        { warning: "Nunca force a tampa nem ponha a panela debaixo da torneira para apressar." },
+      ),
+      passo("Escorra a carne, tire a gordura dura e desfie com dois garfos ainda morna.", "carne-seca"),
+      passo(
+        "Corte as cebolas em fatias, pique o alho e o coentro, corte o tomate em cubos e rale o queijo.",
+        "cebola-roxa alho coentro tomate queijo-coalho",
+      ),
+      passo(
+        "Lave a panela de pressão, ponha a mandioca e cubra com água. Feche e, quando chiar, conte 20 minutos. Espere a pressão sair sozinha antes de abrir.",
+        "mandioca",
+        {
+          cue: "mandioca abrindo em flor",
+          timer: 1200,
+          warning: "Mandioca nunca se come crua: cozinhe até ficar bem macia.",
+        },
+      ),
+      passo(
+        "Escorra a mandioca e tire o fio duro do centro. Amasse ainda quente com o leite quente, as 2 colheres de manteiga e o sal, até virar um purê macio.",
+        "mandioca leite manteiga#2 sal",
+        { mistake: "Deixar esfriar para amassar: ela endurece e empelota." },
+      ),
+      passo(
+        "Na panela larga, derreta a colher de manteiga em fogo médio. Cozinhe a cebola por 10 minutos, mexendo, até ficar cor de caramelo.",
+        "manteiga cebola-roxa",
+        { cue: "cebola murcha e cor de caramelo", timer: 600, technique: "dourar-cebola" },
+      ),
+      passo(
+        "Junte o alho por 1 minuto, depois a carne e o tomate, por 5 minutos. Desligue e misture o coentro. Prove antes de pensar em sal.",
+        "alho carne-seca tomate coentro",
+        { cue: "carne com as pontas crocantes", timer: 360 },
+      ),
+      passo(
+        "Ligue o forno a 200 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
+      ),
+      passo(
+        "Unte o refratário com um pouco de manteiga. Espalhe um terço do purê, toda a carne e o resto do purê. Alise, cubra com o queijo e asse por 20 minutos.",
         "queijo-coalho",
         { cue: "queijo com manchas douradas", timer: 1200 },
       ),
+      passo("Tire com luvas e espere 10 minutos antes de servir, para as camadas firmarem.", "", { timer: 600 }),
     ],
     plating: "Em cumbucas individuais, com coentro por cima.",
     leftovers: "Modele o que sobrou em bolinhos e asse.",
@@ -381,9 +541,49 @@ export const ALMOCO = [
       "Mais leve: metade do leite de coco por água do cozimento.",
     ],
     steps: [
+      passo("Cozinhe a mandioca na pressão, 20 min. Guarde 1 xícara da água.", "mandioca", {
+        cue: "desmanchando no garfo",
+        timer: 1200,
+        technique: "panela-de-pressao",
+        warning: "Mandioca precisa cozinhar por completo.",
+      }),
+      passo("Bata a mandioca quente com o leite de coco até ficar liso.", "leite-de-coco", {
+        warning: "Líquido quente no copo fechado explode: encha só até a metade.",
+      }),
       passo(
-        "Cozinhe a mandioca na pressão, 20 min. Guarde 1 xícara da água.",
-        "Cubra de água e conte depois que chiar. Espere a pressão sair, escorra e tire o fio do centro.",
+        "Tempere o camarão com limão e sal. Doure no azeite, 1 min por lado. Reserve.",
+        "camarao limao sal azeite",
+        { cue: "rosado por fora, formando um C", timer: 120, technique: "ponto-camarao" },
+      ),
+      passo("Refogue cebola, alho, pimentão e tomate na mesma panela, 8 min.", "cebola alho pimentao-vermelho tomate", {
+        cue: "tomate desfeito e quase seco",
+        timer: 480,
+      }),
+      passo(
+        "Junte o creme e o dendê, 5 min em fogo baixo. Volte o camarão por 2 min e finalize com coentro.",
+        "azeite-de-dende coentro camarao",
+        {
+          cue: "creme borbulhando devagar, que escorre da colher",
+          timer: 420,
+          mistake: "Ferver o camarão no creme: encolhe e endurece.",
+        },
+      ),
+    ],
+    beginner: [
+      passo(
+        "Seque os camarões com papel-toalha. Se ainda tiverem o fio escuro nas costas, faça um corte raso e puxe com a ponta da faca. Volte para a geladeira.",
+        "camarao",
+      ),
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Pique o pimentão sem as sementes, os tomates e o coentro. Esprema o limão.",
+        "pimentao-vermelho tomate coentro limao",
+      ),
+      passo(
+        "Ponha a mandioca na panela de pressão e cubra com água, dois dedos acima. Feche, leve ao fogo alto e, quando chiar, baixe o fogo e conte 20 minutos.",
         "mandioca",
         {
           cue: "desmanchando no garfo",
@@ -393,32 +593,39 @@ export const ALMOCO = [
         },
       ),
       passo(
-        "Bata a mandioca quente com o leite de coco até ficar liso.",
-        "Bata em duas levas, com a tampa entreaberta coberta por um pano. Ajuste com a água do cozimento.",
-        "leite-de-coco",
+        "Desligue o fogo e espere a pressão sair sozinha, uns 10 a 15 minutos. Só abra quando o pino baixar e não sair mais vapor.",
+        "",
+        { warning: "Nunca force a tampa nem ponha a panela debaixo da torneira para apressar." },
+      ),
+      passo("Guarde 1 xícara da água do cozimento. Escorra a mandioca e tire o fio duro do centro.", "mandioca"),
+      passo(
+        "Bata a mandioca quente com o leite de coco em duas levas, enchendo o copo só até a metade. Deixe a tampa entreaberta, coberta com um pano dobrado. Bata até ficar liso.",
+        "mandioca leite-de-coco",
         { warning: "Líquido quente no copo fechado explode: encha só até a metade." },
       ),
       passo(
-        "Tempere o camarão com limão e sal. Doure no azeite, 1 min por lado. Reserve.",
-        "Frigideira ou panela larga bem quente, sem amontoar.",
+        "Tempere o camarão com o limão e metade do sal só na hora de ir para a panela. Aqueça o azeite em fogo alto e doure os camarões por 1 minuto de cada lado, em duas levas. Passe para um prato.",
         "camarao limao sal azeite",
         { cue: "rosado por fora, formando um C", timer: 120, technique: "ponto-camarao" },
       ),
       passo(
-        "Refogue cebola, alho, pimentão e tomate na mesma panela, 8 min.",
-        "O fundo do camarão tempera o refogado.",
+        "Na mesma panela, em fogo médio, refogue a cebola, o alho, o pimentão e o tomate com o resto do sal por 8 minutos. Raspe o fundo com a colher.",
         "cebola alho pimentao-vermelho tomate",
         { cue: "tomate desfeito e quase seco", timer: 480 },
       ),
       passo(
-        "Junte o creme e o dendê, 5 min em fogo baixo. Volte o camarão por 2 min e finalize com coentro.",
-        "Mexa sempre: o creme gruda. Se engrossar demais, ponha água do cozimento.",
-        "azeite-de-dende coentro",
+        "Junte o creme de mandioca e o dendê e cozinhe por 5 minutos em fogo baixo, mexendo sempre. Se engrossar demais, solte com a água guardada.",
+        "azeite-de-dende",
         {
           cue: "creme borbulhando devagar, que escorre da colher",
-          timer: 420,
+          timer: 300,
           mistake: "Ferver o camarão no creme: encolhe e endurece.",
         },
+      ),
+      passo(
+        "Volte o camarão com o caldinho do prato e cozinhe só 2 minutos. Desligue, misture o coentro, prove e acerte o sal.",
+        "camarao coentro sal",
+        { cue: "camarão rosado e opaco, em forma de C", timer: 120 },
       ),
     ],
     plating: "Prato fundo, com os camarões mais bonitos por cima.",
@@ -470,25 +677,65 @@ export const ALMOCO = [
       "Com nata, mais cremoso.",
     ],
     steps: [
-      passo(
-        "Doure o bacon. Refogue cebola e alho na gordura.",
-        "Comece com a panela fria. Bacon por 6 minutos, cebola por 4 e alho por 1.",
-        "bacon cebola alho",
-        { cue: "bacon dourado e cebola transparente", timer: 660 },
-      ),
+      passo("Doure o bacon. Refogue cebola e alho na gordura.", "bacon cebola alho", {
+        cue: "bacon dourado e cebola transparente",
+        timer: 660,
+      }),
       passo(
         "Junte o arroz e refogue 2 min. Some o feijão, a água quente e o sal.",
-        "Mexa para envolver o arroz na gordura. Depois da água, mexa uma vez só.",
         "arroz-branco feijao-fradinho-cozido agua sal",
         { cue: "arroz brilhante antes da água", timer: 120, technique: "arroz-soltinho" },
       ),
-      passo("Tampe e cozinhe em fogo baixo por 15 min.", "Deixe a tampa com uma fresta e não mexa.", "", {
+      passo("Tampe e cozinhe em fogo baixo por 15 min.", "", {
         cue: "furinhos na superfície e nenhuma água no fundo",
         timer: 900,
       }),
       passo(
         "Desligue, misture queijo, creme de leite e coentro. Tampe 5 min.",
-        "Solte com o garfo, com delicadeza.",
+        "queijo-coalho creme-de-leite coentro",
+        { timer: 300 },
+      ),
+    ],
+    beginner: [
+      passo(
+        "Corte o bacon e o queijo em cubos, separados. Pique o coentro. Escorra o feijão.",
+        "bacon queijo-coalho coentro feijao-fradinho-cozido",
+      ),
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Ponha a água para esquentar numa chaleira ou panelinha. Água fria interrompe o cozimento do arroz.",
+        "agua",
+      ),
+      passo(
+        "Ponha o bacon na panela fria e ligue o fogo médio. Deixe 6 minutos, mexendo de vez em quando, até dourar.",
+        "bacon",
+        { cue: "bacon dourado, com gordura no fundo", timer: 360 },
+      ),
+      passo("Na gordura do bacon, refogue a cebola por 4 minutos e o alho por 1.", "cebola alho", {
+        cue: "cebola transparente",
+        timer: 300,
+      }),
+      passo("Junte o arroz seco e mexa por 2 minutos, até os grãos brilharem.", "arroz-branco", {
+        cue: "arroz brilhante antes da água",
+        timer: 120,
+        technique: "arroz-soltinho",
+      }),
+      passo(
+        "Junte o feijão, a água quente e o sal. Mexa uma vez só e espere ferver. Prove a água: deve estar levemente salgada.",
+        "feijao-fradinho-cozido agua sal",
+      ),
+      passo("Baixe o fogo, tampe deixando uma fresta e conte 15 minutos. Não mexa mais.", "", {
+        cue: "furinhos na superfície e nenhuma água no fundo",
+        timer: 900,
+      }),
+      passo("Incline a panela para conferir: se ainda correr água no fundo, deixe mais 2 minutos.", "", {
+        cue: "nenhuma água no fundo e grão macio",
+      }),
+      passo(
+        "Desligue. Junte o queijo, o creme de leite e o coentro, misturando com o garfo de baixo para cima. Tampe por 5 minutos, para o queijo amolecer, e sirva.",
         "queijo-coalho creme-de-leite coentro",
         { timer: 300 },
       ),
@@ -545,33 +792,61 @@ export const ALMOCO = [
       "Vegetariana: grão-de-bico e cogumelos no lugar do frango.",
     ],
     steps: [
+      passo("Tempere o frango e espere 10 min.", "sobrecoxa-de-frango limao alho curcuma sal", { timer: 600 }),
+      passo("Doure o frango no óleo em fogo médio-alto, 4 min por lado.", "oleo", {
+        cue: "crosta dourada que solta sozinha",
+        timer: 480,
+        technique: "selar-frango",
+      }),
       passo(
-        "Tempere o frango e espere 10 min.",
-        "Misture limão, alho, açafrão e sal e envolva os pedaços.",
+        "Junte cebola, pimentão e tomate, 5 min. Some o arroz e mexa 1 min.",
+        "cebola pimentao-vermelho tomate arroz-branco",
+        { cue: "tomate desfeito e arroz amarelo por igual", timer: 360 },
+      ),
+      passo("Cubra com a água quente, tampe e cozinhe 16 min em fogo baixo.", "agua", {
+        cue: "água seca e furinhos no arroz",
+        timer: 960,
+        technique: "arroz-soltinho",
+      }),
+      passo("Desligue, junte milho e cebolinha e descanse 5 min.", "milho-verde cebolinha", { timer: 300 }),
+    ],
+    beginner: [
+      passo(
+        "Seque o frango com papel. Numa tigela, misture o limão, o alho picado, o açafrão e o sal, e envolva os pedaços. Espere 10 minutos.",
         "sobrecoxa-de-frango limao alho curcuma sal",
-        { timer: 600 },
+        { timer: 600, warning: "Açafrão mancha: use colher, não a mão." },
       ),
       passo(
-        "Doure o frango no óleo em fogo médio-alto, 4 min por lado.",
-        "Deite sem amontoar e não mexa até soltar do fundo.",
+        "Enquanto isso, pique a cebola e o tomate, corte o pimentão em cubos, escorra o milho e pique a cebolinha.",
+        "cebola tomate pimentao-vermelho milho-verde cebolinha",
+      ),
+      passo("Ponha a água para esquentar numa chaleira.", "agua"),
+      passo(
+        "Aqueça o óleo na panela larga em fogo médio-alto por 2 minutos. Deite os pedaços sem amontoar e não mexa por 4 minutos. Vire com o pegador e doure mais 4. Se não couber, faça em duas levas.",
         "oleo",
         { cue: "crosta dourada que solta sozinha", timer: 480, technique: "selar-frango" },
       ),
       passo(
-        "Junte cebola, pimentão e tomate, 5 min. Some o arroz e mexa 1 min.",
-        "Raspe o fundo com a água do tomate.",
-        "cebola pimentao-vermelho tomate arroz-branco",
-        { cue: "tomate desfeito e arroz amarelo por igual", timer: 360 },
+        "Junte a cebola, o pimentão e o tomate, sem tirar o frango. Mexa por 5 minutos, raspando o fundo com a colher.",
+        "cebola pimentao-vermelho tomate",
+        { cue: "tomate desfeito e fundo da panela limpo", timer: 300 },
       ),
+      passo("Junte o arroz seco e mexa por 1 minuto, até ficar amarelo por igual.", "arroz-branco", {
+        cue: "arroz amarelo e brilhante",
+        timer: 60,
+      }),
       passo(
-        "Cubra com a água quente, tampe e cozinhe 16 min em fogo baixo.",
-        "Mexa uma vez, acerte o sal do caldo e não mexa mais.",
+        "Cubra com a água quente e mexa uma vez. Prove a água e acerte o sal. Quando ferver, baixe o fogo, tampe e conte 16 minutos, sem mexer.",
         "agua",
         { cue: "água seca e furinhos no arroz", timer: 960, technique: "arroz-soltinho" },
       ),
       passo(
-        "Desligue, junte milho e cebolinha e descanse 5 min.",
-        "O milho aquece no vapor.",
+        "Corte o pedaço maior até o osso. Se ainda houver rosa, tampe e deixe mais 3 minutos com umas colheres de água quente.",
+        "sobrecoxa-de-frango",
+        { cue: "carne branca e caldo transparente" },
+      ),
+      passo(
+        "Desligue. Espalhe o milho e a cebolinha por cima e tampe por 5 minutos: o vapor aquece o milho. Solte o arroz com um garfo e sirva.",
         "milho-verde cebolinha",
         { timer: 300 },
       ),
@@ -627,27 +902,56 @@ export const ALMOCO = [
       "Vegano: proteína de soja graúda hidratada.",
     ],
     steps: [
+      passo("Seque a carne e doure em 3 levas, fogo alto, 2 min cada.", "patinho oleo", {
+        cue: "marrom em pelo menos um lado, sem água na panela",
+        timer: 360,
+        technique: "selar-carne",
+      }),
+      passo("Refogue cebola e alho. Junte o extrato e frite 1 min.", "cebola alho extrato-de-tomate", {
+        cue: "extrato mais escuro, grudando de leve",
+        timer: 360,
+      }),
       passo(
-        "Seque a carne e doure em 3 levas, fogo alto, 2 min cada.",
-        "Seque com papel. Aqueça o óleo até quase soltar fumaça e deite um terço da carne sem mexer. Tire e repita.",
-        "patinho oleo",
-        { cue: "marrom em pelo menos um lado, sem água na panela", timer: 360, technique: "selar-carne" },
+        "Volte a carne com tomate, shoyu, louro e água. 20 min em fogo baixo, semitampada.",
+        "tomate shoyu louro agua",
+        { cue: "carne macia e molho que cobre a colher", timer: 1200 },
+      ),
+      passo("Acerte sal e pimenta. Finalize com salsinha.", "sal pimenta-do-reino salsinha"),
+    ],
+    beginner: [
+      passo(
+        "Seque a carne com papel-toalha e corte em cubos de 1 cm. Carne molhada cozinha cinza, em vez de dourar.",
+        "patinho",
       ),
       passo(
-        "Refogue cebola e alho. Junte o extrato e frite 1 min.",
-        "Baixe para fogo médio. Raspe o fundo enquanto mexe.",
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo("Pique o tomate e a salsinha. Deixe a água quente.", "tomate salsinha agua"),
+      passo(
+        "Aqueça o óleo em fogo alto até quase soltar fumaça. Espalhe um terço da carne e não mexa por 1 minuto. Vire, doure mais 1 e passe para um prato.",
+        "patinho oleo",
+        { cue: "marrom em pelo menos um lado, sem água na panela", timer: 120, technique: "selar-carne" },
+      ),
+      passo("Repita com o resto da carne, em mais duas levas. Se amontoar, ela solta água.", "patinho", {
+        cue: "cubos marrons e fundo da panela dourado",
+        timer: 240,
+      }),
+      passo(
+        "Baixe para fogo médio. Refogue a cebola por 4 minutos, raspando o fundo, e o alho por 1. Junte o extrato e frite por 1 minuto, mexendo.",
         "cebola alho extrato-de-tomate",
         { cue: "extrato mais escuro, grudando de leve", timer: 360 },
       ),
       passo(
-        "Volte a carne com tomate, shoyu, louro e água. 20 min em fogo baixo, semitampada.",
-        "Mexa de vez em quando. Se secar antes de amaciar, ponha mais um pouco de água.",
-        "tomate shoyu louro agua",
+        "Volte a carne com o caldo do prato. Junte o tomate, o shoyu, o louro e a água quente. Quando ferver, baixe o fogo, deixe a tampa com uma fresta e cozinhe por 20 minutos.",
+        "patinho tomate shoyu louro agua",
         { cue: "carne macia e molho que cobre a colher", timer: 1200 },
       ),
+      passo("Prove um cubo. Se ainda estiver duro, junte meia xícara de água quente e cozinhe mais 10 minutos.", "", {
+        cue: "carne macia, que se parte com o garfo",
+      }),
       passo(
-        "Acerte sal e pimenta. Finalize com salsinha.",
-        "Prove antes: o shoyu já salga.",
+        "Tire o louro. Prove e só então ponha o sal e a pimenta, porque o shoyu já salga. Desligue, espalhe a salsinha e sirva.",
         "sal pimenta-do-reino salsinha",
       ),
     ],
@@ -701,16 +1005,37 @@ export const ALMOCO = [
       "Tutu: bata e engrosse com farinha de mandioca.",
     ],
     steps: [
+      passo("Deixe o feijão de molho por 8 a 12 h. Descarte a água.", "feijao-carioca", { timer: 28800 }),
+      passo("Cozinhe com água nova e louro, 20 a 25 min de pressão.", "agua louro", {
+        cue: "grão macio ao apertar entre os dedos, ainda inteiro",
+        timer: 1320,
+        technique: "panela-de-pressao",
+        warning: "Nunca force a tampa. Espere o pino baixar.",
+      }),
+      passo("Frite o bacon no óleo, depois cebola e alho.", "oleo bacon cebola alho", {
+        cue: "alho levemente dourado",
+        timer: 600,
+      }),
+      passo("Junte 2 conchas de feijão ao refogado, amasse e devolva à panela. Sal e 10 min de fervura.", "sal", {
+        cue: "caldo que cobre as costas da colher",
+        timer: 600,
+        mistake: "Pôr o sal só no prato: o grão fica sem gosto.",
+      }),
+    ],
+    beginner: [
       passo(
-        "Deixe o feijão de molho por 8 a 12 h. Descarte a água.",
-        "Cate os grãos feios, lave e cubra com o dobro de água. Em dia quente, deixe na geladeira.",
+        "Na véspera, espalhe o feijão na mesa e tire pedrinhas e grãos quebrados ou escuros. Lave na peneira.",
+        "feijao-carioca",
+      ),
+      passo(
+        "Ponha o feijão numa tigela com o dobro de água e deixe de molho de 8 a 12 horas. Em dia quente, na geladeira.",
         "feijao-carioca",
         { timer: 28800 },
       ),
+      passo("Jogue fora a água do molho e lave os grãos. Ela leva embora o que causa gases."),
       passo(
-        "Cozinhe com água nova e louro, 20 a 25 min de pressão.",
-        "A água deve passar 3 dedos acima do feijão, sem ultrapassar dois terços da panela. Conte depois que chiar.",
-        "agua louro",
+        "Ponha o feijão, a água nova e o louro na panela de pressão. A água fica 3 dedos acima do feijão, sem passar de dois terços da panela. Feche, leve ao fogo alto e, quando chiar, baixe o fogo e conte de 20 a 25 minutos.",
+        "feijao-carioca agua louro",
         {
           cue: "grão macio ao apertar entre os dedos, ainda inteiro",
           timer: 1320,
@@ -719,14 +1044,29 @@ export const ALMOCO = [
         },
       ),
       passo(
-        "Frite o bacon no óleo, depois cebola e alho.",
-        "Doure o bacon por 4 minutos, a cebola por 5 e o alho por 1.",
+        "Desligue o fogo e espere a pressão sair sozinha, uns 10 a 15 minutos. Só abra quando o pino baixar e não sair mais vapor.",
+        "",
+        { warning: "Nunca force a tampa nem ponha a panela debaixo da torneira para apressar." },
+      ),
+      passo("Aperte um grão entre os dedos. Se ainda estiver duro, feche e cozinhe mais 5 minutos de pressão.", "", {
+        cue: "grão que amassa fácil e continua inteiro",
+      }),
+      passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
+      ),
+      passo(
+        "Na frigideira, aqueça o óleo em fogo médio. Doure o bacon por 4 minutos, a cebola por 5 e o alho por 1, nessa ordem.",
         "oleo bacon cebola alho",
         { cue: "alho levemente dourado", timer: 600 },
       ),
       passo(
-        "Junte 2 conchas de feijão ao refogado, amasse e devolva à panela. Sal e 10 min de fervura.",
-        "Amasse com as costas da concha até virar creme. Volte tudo para a panela e ferva aberto.",
+        "Junte 2 conchas de feijão com caldo ao refogado e amasse com as costas da concha até virar um creme.",
+        "sal",
+        { cue: "creme grosso, sem grãos inteiros", warning: "Caldo na gordura quente espirra: despeje devagar." },
+      ),
+      passo(
+        "Devolva tudo à panela de pressão, junte o sal e ferva sem tampa por 10 minutos, mexendo de vez em quando.",
         "sal",
         {
           cue: "caldo que cobre as costas da colher",
@@ -734,6 +1074,7 @@ export const ALMOCO = [
           mistake: "Pôr o sal só no prato: o grão fica sem gosto.",
         },
       ),
+      passo("Tire o louro, prove e sirva. Guarde o que sobrar em potes, na geladeira ou no congelador."),
     ],
     plating: "Em cumbuca, com cheiro-verde.",
     leftovers: "Escorrido, vira tropeiro; batido, vira sopa com macarrão.",
@@ -779,18 +1120,36 @@ export const ALMOCO = [
       "Integral: 2,5 medidas de água e 35 a 40 minutos.",
     ],
     steps: [
-      passo("Refogue cebola e alho no óleo, 3 min.", "Fogo médio. Alho só no último minuto.", "oleo cebola alho", {
-        cue: "cebola transparente",
-        timer: 180,
-      }),
-      passo("Junte o arroz seco e mexa 2 min.", "Se lavou o arroz, escorra por 10 minutos antes.", "arroz-branco", {
+      passo("Refogue cebola e alho no óleo, 3 min.", "oleo cebola alho", { cue: "cebola transparente", timer: 180 }),
+      passo("Junte o arroz seco e mexa 2 min.", "arroz-branco", {
         cue: "grãos brilhantes e fazendo barulho de areia",
         timer: 120,
         technique: "arroz-soltinho",
       }),
+      passo("Ponha a água fervendo e o sal. Fogo baixo, tampa com fresta, 15 min.", "agua sal", {
+        cue: "furinhos na superfície; ao inclinar, não corre água",
+        timer: 900,
+        mistake: "Mexer durante o cozimento: solta amido e vira papa.",
+      }),
+      passo("Desligue, tampe e descanse 5 min. Solte com garfo.", "", { timer: 300 }),
+    ],
+    beginner: [
       passo(
-        "Ponha a água fervendo e o sal. Fogo baixo, tampa com fresta, 15 min.",
-        "Mexa uma vez e esqueça a colher.",
+        "Se quiser lavar o arroz, faça isso agora e deixe escorrer na peneira por 10 minutos. Molhado ele gruda.",
+        "arroz-branco",
+      ),
+      passo("Pique a cebola e o alho bem miudinhos. Ponha a água para ferver numa chaleira.", "cebola alho agua"),
+      passo("Aqueça o óleo em fogo médio. Refogue a cebola por 2 minutos e o alho por 1.", "oleo cebola alho", {
+        cue: "cebola transparente",
+        timer: 180,
+      }),
+      passo(
+        "Junte o arroz e mexa por 2 minutos. Os grãos ficam brilhantes e fazem barulho de areia na panela.",
+        "arroz-branco",
+        { cue: "grãos brilhantes e fazendo barulho de areia", timer: 120, technique: "arroz-soltinho" },
+      ),
+      passo(
+        "Junte a água fervendo e o sal e mexa uma única vez. Prove a água: ela deve estar levemente salgada. Quando voltar a ferver, baixe o fogo ao mínimo, deixe a tampa com uma fresta e conte 15 minutos.",
         "agua sal",
         {
           cue: "furinhos na superfície; ao inclinar, não corre água",
@@ -798,9 +1157,13 @@ export const ALMOCO = [
           mistake: "Mexer durante o cozimento: solta amido e vira papa.",
         },
       ),
-      passo("Desligue, tampe e descanse 5 min. Solte com garfo.", "O vapor termina o grão de cima.", "", {
-        timer: 300,
-      }),
+      passo(
+        "Incline a panela. Se correr água, deixe mais 2 minutos. Se secou e o grão está duro, junte 3 colheres de água quente e tampe por mais 3.",
+        "",
+        { cue: "furinhos na superfície e nenhuma água no fundo" },
+      ),
+      passo("Desligue, tampe por completo e espere 5 minutos.", "", { timer: 300 }),
+      passo("Solte os grãos com um garfo, de baixo para cima, e sirva. A colher amassa.", "arroz-branco"),
     ],
     plating: "Molde numa xícara e vire no prato.",
     leftovers: "Arroz frito, bolinho ou arroz de forno.",
@@ -853,21 +1216,46 @@ export const ALMOCO = [
     steps: [
       passo(
         "Cozinhe a lentilha em água com louro, sem sal, 18 a 22 min. Cenoura nos 4 min finais.",
-        "Cubra com 3 dedos de água. Em fervura leve, prove a partir dos 18 minutos.",
         "lentilha louro cenoura",
         { cue: "macia e inteira, sem abrir", timer: 1200, mistake: "Passar do ponto: vira purê." },
       ),
+      passo("Emulsione o vinagrete.", "azeite vinagre-de-vinho mostarda sal pimenta-do-reino", {
+        technique: "vinagrete",
+      }),
+      passo("Escorra e tempere quente. Espere 10 min e junte o resto.", "tomate cebola-roxa salsinha", { timer: 600 }),
+    ],
+    beginner: [
       passo(
-        "Emulsione o vinagrete.",
-        "Bata vinagre, mostarda, sal e pimenta com o garfo e junte o azeite em fio.",
+        "Espalhe a lentilha num prato, tire pedrinhas e lave na peneira. Ela não precisa ficar de molho.",
+        "lentilha",
+      ),
+      passo("Descasque a cenoura e corte em cubinhos de meio centímetro.", "cenoura"),
+      passo(
+        "Ponha a lentilha e o louro na panela, cubra com 3 dedos de água e não ponha sal. Leve ao fogo alto; quando ferver, baixe e cozinhe por 15 minutos em fervura leve.",
+        "lentilha louro",
+        { cue: "macia e inteira, sem abrir", timer: 900, mistake: "Passar do ponto: vira purê." },
+      ),
+      passo("Junte a cenoura e cozinhe mais 4 a 7 minutos. Prove um grão a cada 2 minutos.", "cenoura", {
+        cue: "lentilha macia e inteira, sem abrir",
+        timer: 240,
+      }),
+      passo(
+        "Enquanto cozinha, corte os tomates em cubos e pique a cebola roxa e a salsinha.",
+        "tomate cebola-roxa salsinha",
+      ),
+      passo(
+        "Na tigela grande, bata com o garfo o vinagre, a mostarda, o sal e a pimenta. Junte o azeite em fio, sem parar de bater, até o molho ficar grosso.",
         "azeite vinagre-de-vinho mostarda sal pimenta-do-reino",
         { technique: "vinagrete" },
       ),
       passo(
-        "Escorra e tempere quente. Espere 10 min e junte o resto.",
-        "Escorra bem. Envolva no vinagrete e espere amornar antes de pôr tomate, cebola e salsinha.",
-        "tomate cebola-roxa salsinha",
+        "Escorra bem a lentilha, tire o louro e ponha ainda quente na tigela do molho. Misture com cuidado e espere 10 minutos.",
+        "lentilha",
         { timer: 600 },
+      ),
+      passo(
+        "Quando estiver morna, junte o tomate, a cebola e a salsinha. Prove, acerte o sal e sirva.",
+        "tomate cebola-roxa salsinha",
       ),
     ],
     plating: "Sobre folhas verdes, com um fio de azeite.",
@@ -916,15 +1304,38 @@ export const ALMOCO = [
       "Sem glúten: amido de milho ou nada no lugar da farinha.",
     ],
     steps: [
+      passo("Seque bem os filés. Tempere e passe pouca farinha.", "tilapia sal pimenta-do-reino farinha-de-trigo"),
+      passo("Azeite em fogo médio-alto. Doure 3 min sem mexer, vire e mais 2 min.", "azeite", {
+        cue: "borda opaca subindo até a metade; depois, lascas que se abrem",
+        timer: 180,
+        technique: "ponto-peixe",
+        mistake: "Virar cedo: gruda e quebra.",
+      }),
       passo(
-        "Seque bem os filés. Tempere e passe pouca farinha.",
-        "Seque com papel dos dois lados: é o passo mais importante. Sal, pimenta, uma camada fina de farinha, e bata para tirar o excesso.",
-        "tilapia sal pimenta-do-reino farinha-de-trigo",
+        "Tire o peixe. Derreta a manteiga com o alho, 1 min. Desligue, junte limão e salsinha.",
+        "manteiga alho limao salsinha",
+        { cue: "manteiga espumando, sem ficar marrom", timer: 60 },
+      ),
+    ],
+    beginner: [
+      passo(
+        "Descasque o alho e corte em lâminas finas. Esprema o limão e pique a salsinha. O molho leva 1 minuto, então deixe tudo pronto.",
+        "alho limao salsinha",
       ),
       passo(
-        "Azeite em fogo médio-alto. Doure 3 min sem mexer, vire e mais 2 min.",
-        "Deite o filé para longe de você. Vire uma vez só, com a espátula larga.",
-        "azeite",
+        "Seque os filés com papel-toalha dos dois lados, apertando de leve. É o que faz dourar. Tempere com o sal e a pimenta.",
+        "tilapia sal pimenta-do-reino",
+      ),
+      passo(
+        "Ponha a farinha num prato, passe cada filé dos dois lados e bata para tirar o excesso. Faça isso só na hora de fritar.",
+        "farinha-de-trigo tilapia",
+      ),
+      passo("Aqueça o azeite na frigideira em fogo médio-alto por 2 minutos.", "azeite", {
+        cue: "o azeite corre fácil e brilha, sem fumaça",
+      }),
+      passo(
+        "Deite cada filé começando pela ponta perto de você e terminando para longe, para não espirrar em você. Não mexa por 3 minutos.",
+        "tilapia",
         {
           cue: "borda opaca subindo até a metade; depois, lascas que se abrem",
           timer: 180,
@@ -932,11 +1343,18 @@ export const ALMOCO = [
           mistake: "Virar cedo: gruda e quebra.",
         },
       ),
+      passo("Passe a espátula larga por baixo e vire uma vez só. Cozinhe mais 2 minutos.", "", {
+        cue: "peixe branco, que se abre em lascas",
+        timer: 120,
+      }),
       passo(
-        "Tire o peixe. Derreta a manteiga com o alho, 1 min. Desligue, junte limão e salsinha.",
-        "Fogo baixo, só até o alho perfumar. O limão vai fora do fogo.",
-        "manteiga alho limao salsinha",
+        "Passe os filés para os pratos. Baixe o fogo, derreta a manteiga com o alho e mexa por 1 minuto, sem deixar escurecer.",
+        "manteiga alho",
         { cue: "manteiga espumando, sem ficar marrom", timer: 60 },
+      ),
+      passo(
+        "Desligue o fogo, junte o limão e a salsinha, mexa e despeje sobre o peixe. Sirva na hora.",
+        "limao salsinha",
       ),
     ],
     plating: "Molho por cima na hora e uma rodela de limão.",
@@ -994,27 +1412,63 @@ export const ALMOCO = [
       "Com peito em cubos: 12 minutos de molho.",
     ],
     steps: [
-      passo(
-        "Tempere o frango e espere 15 min.",
-        "Misture alho, limão, colorau e sal e passe nos pedaços.",
-        "coxa-de-frango alho limao colorau sal",
-        { timer: 900 },
-      ),
-      passo("Doure o frango no óleo, 5 min por lado.", "Fogo médio-alto, sem amontoar.", "oleo", {
+      passo("Tempere o frango e espere 15 min.", "coxa-de-frango alho limao colorau sal", { timer: 900 }),
+      passo("Doure o frango no óleo, 5 min por lado.", "oleo", {
         cue: "pele dourada que solta do fundo",
         timer: 600,
         technique: "selar-frango",
       }),
+      passo("Junte cebola e tomate, 5 min. Água quente e tampa, 25 min em fogo baixo.", "cebola tomate agua", {
+        cue: "carne soltando do osso, sem rosa",
+        timer: 1800,
+      }),
+      passo("Doure o quiabo em rodelas na frigideira quente, 6 a 8 min, mexendo pouco.", "quiabo oleo#2", {
+        cue: "dourado nas bordas e sem fio de baba",
+        timer: 420,
+        technique: "quiabo-sem-baba",
+        mistake: "Quiabo molhado ou panela cheia: a baba aparece.",
+      }),
+      passo("Junte o quiabo ao frango por 3 min e finalize com cebolinha.", "cebolinha", {
+        cue: "molho encorpado e quiabo ainda verde",
+        timer: 180,
+      }),
+    ],
+    beginner: [
       passo(
-        "Junte cebola e tomate, 5 min. Água quente e tampa, 25 min em fogo baixo.",
-        "Raspe o fundo com o tomate. Vire os pedaços na metade.",
-        "cebola tomate agua",
-        { cue: "carne soltando do osso, sem rosa", timer: 1800 },
+        "Lave os quiabos inteiros e seque um por um com o pano. Deixe espalhados para terminar de secar. Água é o que solta a baba.",
+        "quiabo",
       ),
       passo(
-        "Doure o quiabo em rodelas na frigideira quente, 6 a 8 min, mexendo pouco.",
-        "Corte só na hora, com a faca seca. Espalhe em uma camada e deixe dourar.",
+        "Numa tigela, misture o alho amassado, o limão, o colorau e o sal. Passe em todos os pedaços de frango e espere 15 minutos.",
+        "coxa-de-frango alho limao colorau sal",
+        {
+          timer: 900,
+          warning:
+            "Depois de cortar frango cru, lave as mãos, a faca e a tábua com água e sabão antes de tocar em outro alimento.",
+        },
+      ),
+      passo("Pique a cebola, os tomates e a cebolinha. Ponha a água para esquentar.", "cebola tomate cebolinha agua"),
+      passo(
+        "Aqueça as 2 colheres de óleo na panela larga em fogo médio-alto. Doure o frango por 5 minutos de cada lado, sem amontoar. Vire só quando soltar do fundo.",
+        "coxa-de-frango oleo",
+        { cue: "pele dourada que solta do fundo", timer: 600, technique: "selar-frango" },
+      ),
+      passo("Junte a cebola e o tomate e mexa por 5 minutos, raspando o fundo.", "cebola tomate", {
+        cue: "tomate desmanchando e fundo limpo",
+        timer: 300,
+      }),
+      passo(
+        "Junte a água quente, tampe e cozinhe por 25 minutos em fogo baixo. Vire os pedaços na metade do tempo.",
+        "agua",
+        { cue: "carne soltando do osso, sem rosa", timer: 1500 },
+      ),
+      passo(
+        "Enquanto o frango cozinha, corte as pontas do quiabo e fatie em rodelas de 1 cm, com a faca e a tábua secas.",
         "quiabo",
+      ),
+      passo(
+        "Aqueça a colher de óleo na frigideira grande em fogo médio-alto. Espalhe o quiabo numa camada só e mexa pouco, por 6 a 8 minutos.",
+        "quiabo oleo#2",
         {
           cue: "dourado nas bordas e sem fio de baba",
           timer: 420,
@@ -1022,10 +1476,12 @@ export const ALMOCO = [
           mistake: "Quiabo molhado ou panela cheia: a baba aparece.",
         },
       ),
-      passo("Junte o quiabo ao frango por 3 min e finalize com cebolinha.", "Não tampe.", "cebolinha", {
-        cue: "molho encorpado e quiabo ainda verde",
-        timer: 180,
-      }),
+      passo(
+        "Junte o quiabo ao frango, sem tampar, e cozinhe por 3 minutos. Prove o caldo e acerte o sal.",
+        "quiabo sal",
+        { cue: "molho encorpado e quiabo ainda verde", timer: 180 },
+      ),
+      passo("Desligue, espalhe a cebolinha e sirva com arroz ou angu.", "cebolinha"),
     ],
     plating: "Prato fundo com angu cremoso no fundo.",
     leftovers: "Desfie o frango no molho e sirva com macarrão.",
@@ -1080,31 +1536,83 @@ export const ALMOCO = [
       "No forno, com muçarela por cima.",
     ],
     steps: [
-      passo(
-        "Refogue cebola e cenoura no azeite, 8 min em fogo médio. Alho por 1 min.",
-        "Sem pressa: é daqui que vem o doce.",
-        "azeite cebola cenoura alho",
-        { cue: "cebola macia e dourada nas pontas", timer: 540, technique: "dourar-cebola" },
-      ),
-      passo(
-        "Fogo alto, junte a carne e deixe dourar sem mexer, 4 min. Desmanche e termine.",
-        "Espalhe a carne no fundo e espere. Só depois quebre com a colher.",
-        "carne-moida",
-        { cue: "sem água na panela e carne marrom", timer: 480, technique: "selar-carne" },
-      ),
+      passo("Refogue cebola e cenoura no azeite, 8 min em fogo médio. Alho por 1 min.", "azeite cebola cenoura alho", {
+        cue: "cebola macia e dourada nas pontas",
+        timer: 540,
+        technique: "dourar-cebola",
+      }),
+      passo("Fogo alto, junte a carne e deixe dourar sem mexer, 4 min. Desmanche e termine.", "carne-moida", {
+        cue: "sem água na panela e carne marrom",
+        timer: 480,
+        technique: "selar-carne",
+      }),
       passo(
         "Extrato, 1 min. Vinho até secar. Tomate, louro e sal: 30 min em fogo baixo.",
-        "Mexa de vez em quando, com a panela semitampada. Se secar, ponha água.",
         "extrato-de-tomate vinho-tinto tomate-pelado louro sal",
         { cue: "molho grosso, com pontos de gordura na superfície", timer: 1800 },
       ),
+      passo("Cozinhe a massa e termine no molho por 1 min, com um pouco da água.", "espaguete", {
+        cue: "al dente, com o molho grudado",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo("Finalize com parmesão e manjericão.", "parmesao manjericao"),
+    ],
+    beginner: [
       passo(
-        "Cozinhe a massa e termine no molho por 1 min, com um pouco da água.",
-        "Escorra 1 minuto antes do tempo do pacote e guarde uma xícara da água.",
-        "espaguete",
-        { cue: "al dente, com o molho grudado", timer: 480, technique: "massa-al-dente" },
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "cebola alho",
       ),
-      passo("Finalize com parmesão e manjericão.", "Queijo fora do fogo.", "parmesao manjericao"),
+      passo("Descasque a cenoura e rale no ralo fino. Amasse o tomate com a mão.", "cenoura tomate-pelado"),
+      passo(
+        "Aqueça o azeite na panela larga em fogo médio. Refogue a cebola e a cenoura por 8 minutos, mexendo de vez em quando, e junte o alho no último minuto.",
+        "azeite cebola cenoura alho",
+        { cue: "cebola macia e dourada nas pontas", timer: 540, technique: "dourar-cebola" },
+      ),
+      passo("Aumente o fogo e espalhe a carne no fundo da panela. Não mexa por 4 minutos.", "carne-moida", {
+        cue: "sem água na panela e carne marrom",
+        timer: 480,
+        technique: "selar-carne",
+      }),
+      passo(
+        "Quebre a carne com a colher em pedacinhos e continue mexendo até toda a água secar e ela começar a chiar.",
+        "carne-moida",
+        { cue: "carne marrom, sem água e chiando", timer: 240 },
+      ),
+      passo(
+        "Junte o extrato e mexa por 1 minuto. Ponha o vinho e espere secar, até sumir o cheiro de álcool.",
+        "extrato-de-tomate vinho-tinto",
+        { cue: "fundo quase seco e sem cheiro de álcool", timer: 120 },
+      ),
+      passo(
+        "Junte o tomate, o louro e o sal. Quando borbulhar, baixe o fogo, deixe a tampa com uma fresta e cozinhe por 30 minutos. Mexa a cada 5 e, se secar, ponha um pouco de água.",
+        "tomate-pelado louro sal",
+        { cue: "molho grosso, com pontos de gordura na superfície", timer: 1800 },
+      ),
+      passo(
+        "Quando faltarem 15 minutos, ponha 5 litros de água para ferver na panela grande. Quando ferver com bolhas grandes, junte 1 colher de sopa cheia de sal.",
+        "",
+        { cue: "bolhas grandes que não param" },
+      ),
+      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 1 minuto antes do tempo do pacote.", "espaguete", {
+        cue: "al dente, com o molho grudado",
+        timer: 480,
+        technique: "massa-al-dente",
+      }),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+      passo(
+        "Tire o louro do molho. Junte a massa e mexa por 1 minuto em fogo médio, com um pouco da água guardada.",
+        "espaguete",
+        { cue: "molho grudado no fio, sem escorrer", timer: 60 },
+      ),
+      passo(
+        "Desligue, misture metade do parmesão e sirva com o resto do queijo e o manjericão por cima.",
+        "parmesao manjericao",
+      ),
     ],
     plating: "Enrole a massa com pegador e concha e ponha mais molho por cima.",
     leftovers: "O molho recheia panqueca, batata e lasanha.",

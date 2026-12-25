@@ -33,7 +33,7 @@ describe("recipeJsonLd", () => {
           ],
         },
       ],
-      steps: [{ textBeginner: "Lave e cozinhe." }],
+      steps: { beginner: [{ text: "Lave e cozinhe." }] },
       nutrition: { kcal: 260.4, protein: 5.2 },
     });
     expect(r).toMatchObject({

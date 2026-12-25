@@ -30,14 +30,14 @@ Todo dia a mesma pergunta: _“o que eu faço hoje?”_. Apps de receita entrega
 indecisão), quantidades que não batem e passos que assumem que você já sabe cozinhar. O DecideYou aposta no
 contrário:
 
-| Problema comum                      | Como o DecideYou resolve                                                         |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| Catálogo infinito, paralisia        | **3 sugestões** por vez e o botão **“Decide pra mim”** (decisão em 1 toque)      |
-| Falta um ingrediente, receita morre | **Motor de faltas e trocas** com hierarquia: opcional nunca derruba o prato      |
-| Passo a passo para quem já sabe     | **Duas densidades** de leitura (Iniciante / Já cozinho) com técnicas em acordeão |
-| Mudei as porções, o resto não mudou | **Porções que se propagam**: receita, lista de compras e nutrição juntas         |
-| Nutrição “de cabeça”                | **Nutrição com fonte** (TACO/TBCA), sinalizada como estimativa                   |
-| Receitas sem padrão                 | **87 receitas no mesmo formato**, com selo honesto enquanto ninguém cozinhou     |
+| Problema comum                      | Como o DecideYou resolve                                                             |
+| ----------------------------------- | ------------------------------------------------------------------------------------ |
+| Catálogo infinito, paralisia        | **3 sugestões** por vez e o botão **“Decide pra mim”** (decisão em 1 toque)          |
+| Falta um ingrediente, receita morre | **Motor de faltas e trocas** com hierarquia: opcional nunca derruba o prato          |
+| Passo a passo para quem já sabe     | **Duas listas de passos** (Iniciante completo / Já cozinho) com técnicas em acordeão |
+| Mudei as porções, o resto não mudou | **Porções que se propagam**: receita, lista de compras e nutrição juntas             |
+| Nutrição “de cabeça”                | **Nutrição com fonte** (TACO/TBCA), sinalizada como estimativa                       |
+| Receitas sem padrão                 | **87 receitas no mesmo formato**, com selo honesto enquanto ninguém cozinhou         |
 
 ## Telas
 

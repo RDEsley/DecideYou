@@ -36,6 +36,20 @@
       "when": 1797699473150,
       "tag": "0004_planejamento",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798229682377,
+      "tag": "0005_passos_por_modo",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798229684263,
+      "tag": "0006_passos_limpeza",
+      "breakpoints": true
     }
   ]
 }

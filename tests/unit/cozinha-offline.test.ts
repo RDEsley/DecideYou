@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cookReportSchema, type CookReport } from "@/lib/kitchen/cook-report";
-import { clearSession, formatClock, loadSession, saveSession } from "@/lib/kitchen/cook-session";
+import { clearSession, formatClock, loadSession, saveSession, stepInOtherMode } from "@/lib/kitchen/cook-session";
 import { flushOutbox, readOutbox, sendReport } from "@/lib/kitchen/outbox";
 
 const ANA = "0198f0a0-0000-7000-8000-000000000001";
@@ -95,5 +95,17 @@ describe("cookReportSchema", () => {
     expect(cookReportSchema.safeParse(report(1)).success).toBe(true);
     expect(cookReportSchema.safeParse({ ...report(1), rating: 6 }).success).toBe(false);
     expect(cookReportSchema.safeParse({ ...report(1), servings: 0 }).success).toBe(false);
+  });
+});
+
+describe("trocar de modo no meio da receita", () => {
+  it("volta para o ponto equivalente, sem pular passo", () => {
+    expect(stepInOtherMode(0, 4, 10)).toBe(0);
+    expect(stepInOtherMode(2, 4, 10)).toBe(5);
+    expect(stepInOtherMode(9, 10, 4)).toBe(3);
+  });
+  it("quem já terminou continua no fim", () => {
+    expect(stepInOtherMode(4, 4, 10)).toBe(10);
+    expect(stepInOtherMode(12, 10, 10)).toBe(10);
   });
 });
