@@ -7,6 +7,13 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: BRAND.name,
     description: BRAND.description,
     lang: "pt-BR",
+    id: "/hoje",
+    categories: ["food", "lifestyle"],
+    shortcuts: [
+      { name: "O que cozinhar hoje", url: "/hoje" },
+      { name: "Lista de compras", url: "/compras" },
+      { name: "Receitas", url: "/receitas" },
+    ],
     start_url: "/hoje",
     display: "standalone",
     background_color: "#f6ede1",

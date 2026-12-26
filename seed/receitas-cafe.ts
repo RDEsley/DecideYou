@@ -280,10 +280,10 @@ export const CAFE = [
         "queijo-meia-cura",
       ),
       passo(
-        "Unte as mãos com óleo e enrole bolinhas do tamanho de uma bola de pingue-pongue. Saem umas 28. Deixe dois dedos de distância entre elas.",
+        "Unte as mãos com óleo e enrole bolinhas do tamanho de uma bola de pingue-pongue. Saem umas {28 bolinhas}. Deixe dois dedos de distância entre elas.",
       ),
       passo(
-        "Leve ao forno já quente por 20 a 25 minutos. Não abra a porta nos primeiros 15, para não murchar. Se não couberem todas, asse em duas levas.",
+        "Leve ao forno já quente por 20 a 25 minutos. Não abra a porta nos primeiros 15, para não murchar. Se não couberem todas, asse em duas vezes.",
         "",
         { cue: "crescidos, rachadinhos e dourados embaixo", timer: 1320 },
       ),
@@ -463,7 +463,7 @@ export const CAFE = [
       passo(
         "Com o fogo desligado, misture na panela a aveia, o leite, o sal e a canela. Leve ao fogo médio-baixo e mexa sempre, raspando o fundo, de 6 a 8 minutos.",
         "aveia-em-flocos leite sal canela",
-        { cue: "a colher deixa um rastro que fecha devagar", timer: 420 },
+        { cue: "a colher abre um caminho que fecha devagar", timer: 420 },
       ),
       passo(
         "Desligue quando o mingau estiver um pouco mais mole do que você gosta, porque ele engrossa parado. Tampe.",
@@ -482,7 +482,7 @@ export const CAFE = [
         },
       ),
       passo(
-        "Divida o mingau em duas tigelas. Ponha a banana por cima, regue com a calda, espalhe a castanha e sirva quente.",
+        "Divida o mingau em {2 tigelas}. Ponha a banana por cima, regue com a calda, espalhe a castanha e sirva quente.",
         "castanha-de-caju",
       ),
     ],
@@ -553,7 +553,7 @@ export const CAFE = [
         "morango limao",
       ),
       passo(
-        "Nos dois potes, faça camadas: um pouco de creme, um pouco de morango amassado, e repita. Tampe e leve à geladeira por pelo menos 6 horas, ou a noite toda.",
+        "Em {2 potes}, faça camadas: um pouco de creme, um pouco de morango amassado, e repita. Tampe e leve à geladeira por pelo menos 6 horas, ou a noite toda.",
         "",
         { timer: 21600 },
       ),
@@ -832,7 +832,7 @@ export const CAFE = [
         { cue: "dourada dos dois lados e firme no centro", timer: 60 },
       ),
       passo(
-        "Repita com o resto da massa, untando de novo a cada leva. Sirva quente, com fruta ou mel, se quiser.",
+        "Repita com o resto da massa, untando de novo a cada vez. Sirva quente, com fruta ou mel, se quiser.",
         "oleo",
       ),
     ],
@@ -913,7 +913,7 @@ export const CAFE = [
         { timer: 180 },
       ),
       passo(
-        "Junte o fermento e pulse 3 vezes, só para misturar. A massa fica rala como leite grosso. Está certo: é isso que forma a camada de creme.",
+        "Junte o fermento e dê 3 toques curtos no botão, só para misturar. A massa fica rala como leite grosso. Está certo: é isso que forma a camada de creme.",
         "fermento-quimico",
         { mistake: "Achar que errou e pôr mais fubá: o creme não se forma." },
       ),

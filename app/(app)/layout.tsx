@@ -1,5 +1,6 @@
 import { GuestBanner } from "@/components/auth/guest-banner";
 import { AppHeader } from "@/components/app-header";
+import { InstallInvite } from "@/components/pwa/install-app";
 import { Pwa } from "@/components/pwa/pwa";
 import { Suspense } from "react";
 import { ThemeSync } from "@/components/preferences/theme-sync";
@@ -15,6 +16,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <GuestNotice />
       </Suspense>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-24 sm:pb-8">{children}</main>
+      <Suspense fallback={null}>
+        <InstallInvite />
+      </Suspense>
       <Suspense fallback={null}>
         <UserSync />
       </Suspense>

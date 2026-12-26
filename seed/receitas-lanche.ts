@@ -50,7 +50,7 @@ export const LANCHE = [
       passo("Forno a 180 °C. Unte e enfarinhe a forma."),
       passo("Bata cenoura, ovos, óleo e açúcar por 4 min.", "cenoura ovo oleo acucar", {
         timer: 240,
-        mistake: "Pôr cenoura demais: o bolo pesa e sola. Pese se puder.",
+        mistake: "Pôr cenoura demais: o bolo fica baixo e pesado. Pese se puder.",
       }),
       passo("Misture a farinha e o sal à mão, depois o fermento.", "farinha-de-trigo sal fermento-quimico"),
       passo("Asse 35 a 45 min.", "", {
@@ -69,13 +69,13 @@ export const LANCHE = [
         "Ligue o forno a 180 °C. Passe óleo na forma com um papel, inclusive nos cantos. Polvilhe farinha, gire para cobrir tudo e bata na pia para tirar o excesso.",
       ),
       passo(
-        "Descasque as cenouras e corte em rodelas finas. Pese, se puder: 250 g são umas 2 médias. Peneire a farinha numa tigela.",
+        "Descasque as cenouras e corte em rodelas finas. Pese, se puder. Peneire a farinha numa tigela.",
         "cenoura farinha-de-trigo",
       ),
       passo(
         "Ponha os ovos e o óleo no liquidificador. Junte a cenoura aos poucos e depois o açúcar. Bata por 4 minutos, até não sobrar pedacinho.",
         "cenoura ovo oleo acucar",
-        { timer: 240, mistake: "Pôr cenoura demais: o bolo pesa e sola. Pese se puder." },
+        { timer: 240, mistake: "Pôr cenoura demais: o bolo fica baixo e pesado. Pese se puder." },
       ),
       passo(
         "Passe o creme para uma tigela grande. Junte a farinha e o sal em duas vezes, mexendo com a colher só até sumir.",
@@ -167,7 +167,7 @@ export const LANCHE = [
     ],
     beginner: [
       passo(
-        "Lave a alface e seque folha por folha. Rale a cenoura, corte o pepino em tiras finas e pique a cebola roxa bem miúda.",
+        "Lave a alface e seque folha por folha. Rale a cenoura e corte o pepino em tiras finas. Pique a cebola roxa bem miúda e esprema o limão.",
         "alface cenoura pepino cebola-roxa",
       ),
       passo(
@@ -256,7 +256,7 @@ export const LANCHE = [
         "pernil-suino alho limao sal paprica-doce cominho",
         { timer: 900 },
       ),
-      passo("Doure a carne no óleo em duas levas, 4 min por leva.", "oleo", {
+      passo("Doure a carne no óleo em duas vezes, 4 min por leva.", "oleo", {
         cue: "crosta marrom em pelo menos dois lados",
         timer: 240,
         technique: "selar-carne",
@@ -434,7 +434,7 @@ export const LANCHE = [
         "canela acucar#2",
       ),
       passo(
-        "Repita até acabar a massa, esperando o óleo esquentar de novo entre as levas. Desligue o fogo e só guarde o óleo depois de frio. Sirva os bolinhos mornos.",
+        "Repita até acabar a massa, esperando o óleo esquentar de novo entre uma fritada e outra. Desligue o fogo e só guarde o óleo depois de frio. Sirva os bolinhos mornos.",
       ),
     ],
     plating: "Numa tigela funda, com mais canela por cima.",
@@ -504,7 +504,7 @@ export const LANCHE = [
       ),
       passo("Para um homus mais liso, esfregue os grãos entre as mãos e tire as cascas que soltarem. É opcional."),
       passo(
-        "Bata no liquidificador o tahine, o limão, o alho e o sal por 1 minuto. A mistura engrossa e parece ter dado errado. Junte a água gelada e bata de novo: ela clareia e alisa.",
+        "Esprema o limão e descasque o alho. Bata no liquidificador o tahine, o limão, o alho e o sal por 1 minuto. A mistura engrossa e parece ter dado errado. Junte a água gelada e bata de novo: ela clareia e alisa.",
         "tahine limao alho sal agua",
         { technique: "homus-liso" },
       ),
@@ -596,18 +596,18 @@ export const LANCHE = [
         "azeite paprica-defumada alho-em-po",
       ),
       passo("Ligue a airfryer vazia a 190 °C por 3 minutos.", "", { timer: 180 }),
+      passo("Espalhe os palitos no cesto, sem empilhar. Se não couber, faça em duas vezes. Asse por 8 minutos.", "", {
+        cue: "palitos começando a amolecer",
+        timer: 480,
+        technique: "airfryer-sem-lotar",
+        mistake: "Encher o cesto: cozinha no vapor e murcha.",
+      }),
+      passo("Sacuda o cesto para virar os palitos e asse mais 7 a 10 minutos.", "", {
+        cue: "bordas escuras e crocantes, centro macio no garfo",
+        timer: 480,
+      }),
       passo(
-        "Espalhe os palitos no cesto, sem empilhar. Se não couber, faça em duas levas. Asse por 8 minutos, sacuda o cesto e asse mais 7 a 10.",
-        "",
-        {
-          cue: "bordas escuras e crocantes, centro macio no garfo",
-          timer: 960,
-          technique: "airfryer-sem-lotar",
-          mistake: "Encher o cesto: cozinha no vapor e murcha.",
-        },
-      ),
-      passo(
-        "Enquanto assa, misture o iogurte, o limão e a salsinha picada. Prove o molho e ponha uma pitada de sal.",
+        "Enquanto assa, esprema o limão e pique a salsinha. Misture os dois com o iogurte. Prove o molho e ponha uma pitada de sal.",
         "iogurte-natural limao salsinha",
       ),
       passo(
@@ -671,15 +671,12 @@ export const LANCHE = [
     ],
     beginner: [
       passo(
-        "Ligue o forno a 200 °C. Descasque e pique o alho bem miúdo. Na panela, em fogo baixo, derreta a manteiga com o alho e mexa por 2 minutos.",
+        "Ligue o forno a 200 °C. Descasque e pique o alho bem miúdo. Pique a salsinha e rale o parmesão. Na panela, em fogo baixo, derreta a manteiga com o alho e mexa por 2 minutos.",
         "manteiga alho",
         { cue: "cheiro de alho e nenhuma cor marrom", timer: 120, technique: "pao-tostado-alho" },
       ),
       passo("Desligue e espere 3 minutos. Quente, a manteiga faz a maionese separar.", "", { timer: 180 }),
-      passo(
-        "Junte a maionese, o parmesão e a salsinha picada e misture até virar um creme.",
-        "maionese parmesao salsinha",
-      ),
+      passo("Junte a maionese, o parmesão e a salsinha e misture até virar um creme.", "maionese parmesao salsinha"),
       passo(
         "Com a faca de pão, faça cortes de 2 em 2 cm, sem ir até o fundo: as fatias ficam presas pela base.",
         "pao-frances",
@@ -815,7 +812,7 @@ export const LANCHE = [
         sal; 0.5 cc; I seasoning
         pimenta-do-reino; gosto; O seasoning`,
       Finalização: `
-        mucarela; 60 g; O fat; em 12 cubinhos
+        mucarela; 60 g; O fat; em {12 cubinhos}
         farinha-de-rosca; 6 cs; I base
         oleo; 1 cs; I fat`,
     },
@@ -846,7 +843,7 @@ export const LANCHE = [
     ],
     beginner: [
       passo(
-        "Rale a cenoura no ralo fino e aperte com a mão para tirar a água. Pique a salsinha. Corte a muçarela em 12 cubinhos.",
+        "Rale a cenoura no ralo fino e aperte com a mão para tirar a água. Pique a salsinha. Rale o parmesão. Corte a muçarela em {12 cubinhos}.",
         "cenoura salsinha mucarela",
       ),
       passo(
@@ -862,13 +859,20 @@ export const LANCHE = [
         "mucarela",
         { technique: "empanar" },
       ),
-      passo("Role cada bolinho na farinha de rosca e aperte de leve para grudar. Faça os 12.", "farinha-de-rosca"),
-      passo("Ligue a airfryer vazia a 200 °C por 3 minutos. Pincele óleo nos bolinhos.", "oleo", { timer: 180 }),
       passo(
-        "Arrume os bolinhos no cesto sem encostar um no outro. Asse por 7 minutos, vire com cuidado e asse mais 5 a 7.",
-        "",
-        { cue: "casca dourada e firme", timer: 780, warning: "O queijo de dentro sai muito quente: espere 2 minutos." },
+        "Role cada bolinho na farinha de rosca e aperte de leve para grudar. Saem {12 bolinhos}.",
+        "farinha-de-rosca",
       ),
+      passo("Ligue a airfryer vazia a 200 °C por 3 minutos. Pincele óleo nos bolinhos.", "oleo", { timer: 180 }),
+      passo("Arrume os bolinhos no cesto sem encostar um no outro. Asse por 7 minutos.", "", {
+        cue: "casca começando a dourar",
+        timer: 420,
+      }),
+      passo("Vire cada um com cuidado, usando o pegador, e asse mais 5 a 7 minutos.", "", {
+        cue: "casca dourada e firme",
+        timer: 360,
+        warning: "O queijo de dentro sai muito quente: espere 2 minutos.",
+      }),
       passo("Espere 2 minutos antes de morder e sirva.", "", { timer: 120 }),
     ],
     plating: "Com gomos de limão e um molho de iogurte.",

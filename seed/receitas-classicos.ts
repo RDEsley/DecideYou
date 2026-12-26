@@ -22,7 +22,7 @@ export const CLASSICOS = [
     imageAlt: "Filé de frango empanado com molho de tomate, muçarela derretida dourada e manjericão.",
     groups: {
       Frango: `
-        peito-de-frango; 600 g; E protein; em 4 filés de 1,5 cm
+        peito-de-frango; 600 g; E protein; em {4 filés} de 1,5 cm
         farinha-de-trigo; 80 g; E binder
         ovo; 2 un; E binder; batidos
         farinha-de-rosca; 150 g; E base
@@ -78,12 +78,12 @@ export const CLASSICOS = [
         },
       ),
       passo(
-        "Faça o molho: doure o alho picado no azeite por 1 minuto em fogo médio. Junte o tomate amassado e uma pitada de sal e cozinhe por 15 minutos, sem tampa, até ficar grosso.",
+        "Faça o molho. Descasque e pique o alho e amasse o tomate com a mão. Doure o alho no azeite por 1 minuto em fogo médio. Junte o tomate e uma pitada de sal e cozinhe por 15 minutos, sem tampa, até ficar grosso.",
         "azeite alho tomate-pelado",
-        { cue: "a colher deixa rastro no fundo", timer: 960 },
+        { cue: "a colher abre um caminho no fundo da panela", timer: 960 },
       ),
       passo(
-        "Tempere os filés com o sal. Arrume três pratos: farinha de trigo; ovos batidos; farinha de rosca misturada com o parmesão.",
+        "Tempere os filés com o sal. Rale o parmesão e bata os ovos. Arrume três pratos: no primeiro, a farinha de trigo; no segundo, os ovos; no terceiro, a farinha de rosca misturada com o parmesão.",
         "peito-de-frango sal farinha-de-trigo ovo farinha-de-rosca parmesao",
       ),
       passo(
@@ -164,7 +164,7 @@ export const CLASSICOS = [
     ],
     variations: ["Com cebola caramelizada.", "Com bacon.", "Com ovo frito."],
     steps: [
-      passo("Divida em 4 e molde sem apertar, maior que o pão. Faça uma covinha no centro.", "carne-moida", {
+      passo("Divida em {4 partes} e molde sem apertar, maior que o pão. Faça uma covinha no centro.", "carne-moida", {
         mistake: "Amassar demais deixa o hambúrguer duro.",
       }),
       passo("Toste os pães na manteiga por 1 min.", "pao-de-hamburguer manteiga", {
@@ -191,7 +191,7 @@ export const CLASSICOS = [
         "alface tomate cebola-roxa",
       ),
       passo(
-        "Divida a carne em 4 partes iguais. Forme discos de 2 cm de altura e um pouco maiores que o pão, apertando o mínimo. Faça uma covinha no centro com o polegar.",
+        "Divida a carne em {4 partes} iguais. Forme discos de 2 cm de altura e um pouco maiores que o pão, apertando o mínimo. Faça uma covinha no centro com o polegar.",
         "carne-moida",
         { mistake: "Amassar demais deixa o hambúrguer duro." },
       ),
@@ -268,7 +268,7 @@ export const CLASSICOS = [
         "Misture a massa até ficar lisa. Descanse 10 min, coberta.",
         "farinha-de-trigo fermento-quimico sal iogurte-natural azeite",
       ),
-      passo("Divida em 2 e abra discos finos, do tamanho da frigideira."),
+      passo("Divida em {2 partes} e abra discos finos, do tamanho da frigideira."),
       passo("Frigideira seca, fogo médio: 2 min até dourar embaixo.", "", {
         cue: "bolhas em cima e manchas douradas embaixo",
         timer: 120,
@@ -300,7 +300,7 @@ export const CLASSICOS = [
         "tomate-pelado mucarela tomate",
       ),
       passo(
-        "Divida a massa em 2. Abra cada parte com o rolo, do centro para fora, girando, até uns 3 mm. Se ela encolher, espere 2 minutos e continue.",
+        "Divida a massa em {2 partes}. Abra cada parte com o rolo, do centro para fora, girando, até uns 3 mm. Se ela encolher, espere 2 minutos e continue.",
       ),
       passo(
         "Aqueça a frigideira seca em fogo médio por 2 minutos. Ponha um disco e espere 2 minutos. Levante a borda para espiar.",
@@ -318,7 +318,7 @@ export const CLASSICOS = [
       ),
       passo("Passe para uma tábua, ponha metade do manjericão e um fio de azeite e corte.", "manjericao"),
       passo(
-        "Repita com o outro disco: frigideira seca, vire, cubra e tampe.",
+        "Repita com o resto da massa: asse um lado na frigideira seca por 2 minutos, vire, cubra, tampe e espere mais 5.",
         "tomate-pelado mucarela tomate oregano",
         { cue: "queijo derretido e fundo crocante", timer: 420 },
       ),

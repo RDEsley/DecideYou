@@ -304,3 +304,22 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 
 - **Decisão:** o cabeçalho já mostra o Dedê. Ele não se repete na saudação do Hoje nem na foto da página inicial; fica
   para telas sem cabeçalho e para momentos próprios (prato pronto, boas-vindas, avisos).
+
+## D-045 — Quantidades dentro dos passos acompanham as porções
+
+- **Contexto:** ao mudar as porções, a lista de ingredientes mudava, mas o texto do passo seguia dizendo "2 litros".
+- **Decisão:** no seed, toda quantidade que depende das porções fica entre chaves: `{2 litros}`, `{0,5 xícara}`.
+  `scaleText` recalcula na tela. Tempo, temperatura e tamanho de corte ficam sem chaves, porque não mudam.
+- **Ordem de publicação:** primeiro o código, depois o seed. Código antigo mostraria as chaves.
+
+## D-046 — Medida de casa ao lado do peso
+
+- **Contexto:** "400 g de espaguete" não ajuda quem não tem balança.
+- **Decisão:** `lib/kitchen/medidas.ts` traduz o peso para algo visível (punhados, xícaras, fatias), sempre com "mais ou
+  menos". `lib/kitchen/glossario.ts` explica os termos de cozinha que aparecem na receita.
+
+## D-047 — Convite para instalar e compartilhar
+
+- **Decisão:** no celular, o convite para instalar aparece uma vez e some por 14 dias depois do "Agora não". No iPhone,
+  que não permite instalar por botão, ele mostra o caminho. O compartilhar abre o menu do aparelho no celular e, no PC,
+  uma janela com WhatsApp, Telegram e copiar link.

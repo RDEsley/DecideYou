@@ -1,5 +1,5 @@
 import { MEALS } from "@/lib/preferences/options";
-import { scaleItem } from "@/lib/engine/porcoes";
+import { scaleItem, scaleText } from "@/lib/engine/porcoes";
 import type { getRecipe, RecipeIngredientView } from "./queries";
 
 type Recipe = NonNullable<Awaited<ReturnType<typeof getRecipe>>>;
@@ -28,7 +28,7 @@ export function recipeJsonLd(r: Input) {
     recipeYield: `${r.baseServings} ${r.baseServings > 1 ? "porções" : "porção"}`,
     recipeCategory: meals.length ? meals : undefined,
     recipeIngredient: r.groups.flatMap((g) => g.items.map((i) => `${scaleItem(i, 1).amount} ${i.name}`.trim())),
-    recipeInstructions: r.steps.beginner.map((s) => ({ "@type": "HowToStep", text: s.text })),
+    recipeInstructions: r.steps.beginner.map((s) => ({ "@type": "HowToStep", text: scaleText(s.text, 1) })),
     nutrition: {
       "@type": "NutritionInformation",
       calories: `${Math.round(r.nutrition.kcal)} kcal`,

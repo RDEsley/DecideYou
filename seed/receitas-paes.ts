@@ -115,12 +115,15 @@ export const PAES = [
         { cue: "dobrou de tamanho", timer: 3600, technique: "massa-crescer" },
       ),
       passo(
-        "Enquanto cresce, faça o recheio: refogue a cebola e o alho picados no óleo por 3 minutos em fogo médio.",
-        "oleo#2 cebola alho",
-        { cue: "cebola transparente", timer: 180 },
+        "Enquanto cresce, prepare o recheio: pique a cebola, o alho e a salsinha bem miúdos. Tire as sementes do tomate e corte em cubinhos. Desfie o frango com dois garfos e escorra o milho.",
+        "cebola alho salsinha tomate frango-cozido milho-verde",
       ),
+      passo("Refogue a cebola e o alho no óleo por 3 minutos em fogo médio.", "oleo#2 cebola alho", {
+        cue: "cebola transparente",
+        timer: 180,
+      }),
       passo(
-        "Junte o tomate, o frango desfiado, o sal e a pimenta e cozinhe por 5 minutos, até secar. Desligue, misture o milho e a salsinha e espalhe num prato para esfriar.",
+        "Junte o tomate, o frango, o sal e a pimenta e cozinhe por 5 minutos, até secar. Desligue, misture o milho e a salsinha e espalhe num prato para esfriar.",
         "tomate frango-cozido sal#2 pimenta-do-reino milho-verde salsinha",
         {
           cue: "sequinho, sem caldo no fundo da frigideira",
@@ -262,16 +265,16 @@ export const PAES = [
         { cue: "dobrou de tamanho", timer: 2400, technique: "massa-crescer" },
       ),
       passo(
-        "Enquanto cresce, desfie o frango bem fino. Pique a cebola miudinha, tire as sementes do tomate e corte em cubinhos. Pique a salsinha.",
+        "Enquanto cresce, desfie o frango bem fino. Pique a cebola miudinha, tire as sementes do tomate e corte em cubinhos. Pique a salsinha e esprema o limão.",
         "frango-cozido cebola tomate salsinha",
       ),
       passo(
-        "Misture o frango, a cebola, o tomate, o suco do limão, a salsinha, o azeite, a colher de chá de sal e a pimenta. Ponha na peneira e aperte com a colher até parar de pingar.",
+        "Misture o frango, a cebola, o tomate, o suco do limão, a salsinha, o azeite, {1 colher de chá} de sal e a pimenta. Ponha na peneira e aperte com a colher até parar de pingar.",
         "frango-cozido cebola tomate limao salsinha azeite sal#2 pimenta-do-reino",
         { technique: "escorrer-bem" },
       ),
       passo(
-        "Aperte a massa para tirar o ar. Divida em umas 20 bolinhas de 40 g, do tamanho de uma noz grande. Cubra e espere 10 minutos.",
+        "Aperte a massa para tirar o ar. Divida em umas {20 bolinhas} de 40 g, do tamanho de uma noz grande. Cubra e espere 10 minutos.",
         "",
         { cue: "bolinhas macias que não encolhem ao apertar", timer: 600 },
       ),

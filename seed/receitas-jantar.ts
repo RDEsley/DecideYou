@@ -57,7 +57,7 @@ export const JANTAR = [
         "peito-de-frango shoyu amido-de-milho agua acucar vinagre-de-vinho shoyu#2 amido-de-milho#2",
         { timer: 600 },
       ),
-      passo("Doure o frango em fogo alto, em duas levas, 4 min cada. Reserve.", "oleo", {
+      passo("Doure o frango em fogo alto, em duas vezes, 4 min cada. Reserve.", "oleo", {
         cue: "dourado e sem rosa ao cortar um cubo",
         timer: 480,
         technique: "fogo-alto-wok",
@@ -78,12 +78,12 @@ export const JANTAR = [
           "Depois de cortar frango cru, lave as mãos, a faca e a tábua com água e sabão antes de tocar em outro alimento.",
       }),
       passo(
-        "Numa tigela, misture o frango com 1 colher de sopa de shoyu e 1 de amido. Deixe 10 minutos.",
+        "Numa tigela, misture o frango com {1 colher de sopa} de shoyu e {1 colher de sopa} de amido. Deixe 10 minutos.",
         "peito-de-frango shoyu amido-de-milho",
         { timer: 600 },
       ),
       passo(
-        "Na outra tigela, dissolva as 2 colheres de chá de amido na água fria. Junte o resto do shoyu, o açúcar e o vinagre e mexa.",
+        "Na outra tigela, dissolva {2 colheres de chá} de amido na água fria. Junte o resto do shoyu, o açúcar e o vinagre e mexa.",
         "shoyu#2 agua acucar vinagre-de-vinho amido-de-milho#2",
       ),
       passo(
@@ -96,9 +96,9 @@ export const JANTAR = [
         { cue: "dourado e sem rosa ao cortar um cubo", timer: 480, technique: "fogo-alto-wok" },
       ),
       passo(
-        "Ponha o resto do óleo. Salteie a cebola e os pimentões por 3 minutos, mexendo o tempo todo. Junte o alho e o gengibre por 30 segundos.",
+        "Ponha o resto do óleo. Frite, mexendo sempre, a cebola e os pimentões por 3 minutos, mexendo o tempo todo. Junte o alho e o gengibre por 30 segundos.",
         "oleo cebola pimentao-vermelho pimentao-verde alho gengibre",
-        { cue: "cores vivas e bordas chamuscadas, ainda crocantes", timer: 210 },
+        { cue: "cores vivas e bordas tostadas, ainda crocantes", timer: 210 },
       ),
       passo(
         "Volte o frango. Mexa o molho de novo, porque o amido desce, e despeje na panela. Ferva por 1 minuto, mexendo, até engrossar.",
@@ -186,12 +186,12 @@ export const JANTAR = [
         { technique: "massa-podre", mistake: "Usar a palma da mão: ela esquenta e derrete a manteiga." },
       ),
       passo(
-        "Junte 1 ovo e a água gelada e aperte só até formar uma bola. Embrulhe em plástico e leve à geladeira por 30 minutos.",
+        "Junte {1 ovo} e a água gelada e aperte só até formar uma bola. Embrulhe em plástico e leve à geladeira por 30 minutos.",
         "ovo agua",
         { timer: 1800, mistake: "Sovar: a massa encolhe no forno." },
       ),
       passo(
-        "Corte a raiz e a parte verde-escura do alho-poró. Abra ao meio no comprimento e lave entre as camadas, onde fica terra. Fatie fino.",
+        "Corte a raiz e a parte verde-escura do alho-poró. Abra ao meio no comprimento e lave entre as camadas, onde fica terra. Fatie fino. Rale o parmesão.",
         "alho-poro",
       ),
       passo(
@@ -205,20 +205,23 @@ export const JANTAR = [
       passo(
         "Abra a massa entre duas folhas de papel-manteiga, até uns 3 mm. Passe para a forma, aperte nos cantos, corte as sobras e fure o fundo com o garfo.",
       ),
+      passo("Cubra a massa com papel-manteiga e encha de feijão cru, que segura o formato. Asse por 15 minutos.", "", {
+        cue: "bordas firmes, ainda claras",
+        timer: 900,
+      }),
+      passo("Tire do forno, levante o papel com o feijão dentro e asse a massa vazia por mais 5 minutos.", "", {
+        cue: "fundo seco ao tocar, ainda claro",
+        timer: 300,
+        warning: "O feijão sai muito quente. Depois de usado ele não serve para comer.",
+      }),
       passo(
-        "Cubra a massa com papel-manteiga e encha de feijão cru, que segura o formato. Asse por 15 minutos. Tire o papel com o feijão e asse mais 5.",
-        "",
-        {
-          cue: "massa opaca e seca, ainda clara",
-          timer: 1200,
-          warning: "O feijão sai muito quente. Depois de usado ele não serve para comer.",
-        },
-      ),
-      passo(
-        "Baixe o forno para 180 °C. Bata os 3 ovos com o creme de leite. Junte o parmesão, a noz-moscada, o sal e o alho-poró frio. Despeje na massa até 1 cm da borda e asse por 30 minutos.",
+        "Baixe o forno para 180 °C. Numa tigela, bata {3 ovos} com o creme de leite. Junte o parmesão, a noz-moscada, o sal e o alho-poró já frio.",
         "ovo#2 creme-de-leite parmesao noz-moscada sal#2 alho-poro",
-        { cue: "centro que treme de leve, sem líquido, e topo dourado", timer: 1800 },
       ),
+      passo("Despeje o recheio na massa até 1 cm da borda e asse por 30 minutos.", "", {
+        cue: "centro que treme de leve, sem líquido, e topo dourado",
+        timer: 1800,
+      }),
       passo("Tire do forno e espere 15 minutos: o creme termina de firmar.", "", { timer: 900 }),
       passo("Apoie a forma sobre uma lata ou tigela e deixe o aro descer. Corte com faca de serra e sirva morna."),
     ],
@@ -308,7 +311,7 @@ export const JANTAR = [
         "couve linguica-calabresa",
       ),
       passo(
-        "Aqueça as 2 colheres de azeite na panela grande em fogo médio. Refogue a cebola por 4 minutos e o alho por 1, sem dourar.",
+        "Aqueça {2 colheres de sopa} de azeite na panela grande em fogo médio. Refogue a cebola por 4 minutos e o alho por 1, sem dourar.",
         "azeite cebola alho",
         { cue: "cebola transparente", timer: 300, technique: "dourar-cebola" },
       ),
@@ -323,7 +326,7 @@ export const JANTAR = [
         { cue: "rodelas com bordas crocantes", timer: 360 },
       ),
       passo(
-        "Desligue o fogo. Bata o caldo com o mixer dentro da panela ou, em levas, no liquidificador: copo até a metade, tampa entreaberta e um pano por cima. Volte à panela e leve ao fogo.",
+        "Desligue o fogo. Bata o caldo com o mixer dentro da panela ou, em partes, no liquidificador: copo até a metade, tampa entreaberta e um pano por cima. Volte à panela e leve ao fogo.",
         "",
         {
           cue: "creme leve, que cobre a colher",
@@ -331,7 +334,10 @@ export const JANTAR = [
           warning: "Caldo quente no copo fechado espirra: encha só até a metade.",
         },
       ),
-      passo("Se ficou grosso demais, solte com um pouco de água quente. Prove e acerte o sal.", "sal"),
+      passo(
+        "Se ficou grosso demais, solte com um pouco de água quente. Prove e, se estiver sem graça, ponha mais uma pitada de sal.",
+        "sal",
+      ),
       passo("Com o caldo fervendo, junte a couve e cozinhe por 2 minutos, sem tampar.", "couve", {
         cue: "couve verde-viva e macia",
         timer: 120,
@@ -364,13 +370,13 @@ export const JANTAR = [
     imageAlt: "Filé de salmão com crosta de gergelim claro e preto, sobre brócolis tostados.",
     groups: {
       Salmão: `
-        salmao; 360 g; E protein; 2 filés com pele
+        salmao; 360 g; E protein; {2 filés} com pele
         shoyu; 1 cs; I seasoning
         mel; 2 cc; I sweetener
         gengibre; 5 g; O aromatic; ralado
         gergelim; 3 cs; I garnish`,
       Legumes: `
-        brocolis; 250 g; I base; em floretes
+        brocolis; 250 g; I base; em buquezinhos
         azeite; 1 cs; I fat
         sal; 0.25 cc; I seasoning
         limao; 0.5 un; I acid; em gomos`,
@@ -405,7 +411,10 @@ export const JANTAR = [
       passo("Sirva com limão.", "limao"),
     ],
     beginner: [
-      passo("Lave o brócolis e corte em floretes do mesmo tamanho. Seque bem. Rale o gengibre.", "brocolis gengibre"),
+      passo(
+        "Lave o brócolis e corte em buquezinhos do mesmo tamanho. Seque bem. Rale o gengibre.",
+        "brocolis gengibre",
+      ),
       passo(
         "Seque o salmão com papel e passe os dedos para achar espinhas. Misture o shoyu, o mel e o gengibre e pincele a parte de cima dos filés.",
         "salmao shoyu mel gengibre",
@@ -468,7 +477,7 @@ export const JANTAR = [
         alho; 6 dente; E aromatic; em lâminas finas
         pimenta-calabresa; 0.5 cc=1; I seasoning
         salsinha; 4 cs; I garnish; picada
-        sal; 1 cs=3; I seasoning; para 2 litros de água
+        sal; 1 cs=3; I seasoning; para {2 litros} de água
         parmesao; 20 g; O garnish; ralado`,
     },
     seasonings: [
@@ -483,18 +492,18 @@ export const JANTAR = [
       "Com raspas de limão e rúcula.",
     ],
     steps: [
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "espaguete sal", {
         cue: "ainda firme no centro",
         timer: 420,
         technique: "massa-al-dente",
       }),
       passo("Com azeite frio, leve o alho ao fogo baixo por 4 min. Junte a pimenta.", "azeite alho pimenta-calabresa", {
-        cue: "alho cor de palha",
+        cue: "alho amarelo-claro",
         timer: 240,
         technique: "pao-tostado-alho",
         mistake: "Alho marrom amarga tudo. Se queimou, recomece.",
       }),
-      passo("Massa na frigideira com meia xícara da água. Fogo alto, 2 min, mexendo.", "", {
+      passo("Massa na frigideira com {0,5 xícara} da água. Fogo alto, 2 min, mexendo.", "", {
         cue: "molho cremoso que gruda no fio",
         timer: 120,
       }),
@@ -502,36 +511,40 @@ export const JANTAR = [
     ],
     beginner: [
       passo(
-        "Descasque o alho e corte em lâminas finas, todas parecidas: as mais finas queimam antes. Pique a salsinha.",
+        "Descasque o alho e corte em lâminas finas, todas parecidas: as mais finas queimam antes. Pique a salsinha e rale o parmesão.",
         "alho salsinha",
       ),
       passo(
-        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {2 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
-      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "espaguete", {
-        cue: "ainda firme no centro",
-        timer: 420,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Enquanto a massa cozinha, ponha o azeite e o alho na frigideira ainda fria. Ligue o fogo baixo e mexa sempre, por uns 4 minutos. Junte a pimenta e desligue assim que o alho ficar cor de palha.",
+        "Ponha o espaguete e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
+        "espaguete",
+        {
+          cue: "ainda firme no centro",
+          timer: 420,
+          technique: "massa-al-dente",
+        },
+      ),
+      passo(
+        "Enquanto a massa cozinha, ponha o azeite e o alho na frigideira ainda fria. Ligue o fogo baixo e mexa sempre, por uns 4 minutos. Junte a pimenta e desligue assim que o alho ficar amarelo-claro.",
         "azeite alho pimenta-calabresa",
         {
-          cue: "alho cor de palha",
+          cue: "alho amarelo-claro",
           timer: 240,
           technique: "pao-tostado-alho",
           mistake: "Alho marrom amarga tudo. Se queimou, recomece.",
         },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Junte a massa e meia xícara da água guardada à frigideira. Ligue o fogo alto e mexa sem parar por 2 minutos, até o líquido virar um molho.",
+        "Junte a massa e {0,5 xícara} da água guardada à frigideira. Ligue o fogo alto e mexa sem parar por 2 minutos, até o líquido virar um molho.",
         "espaguete",
         { cue: "molho cremoso que gruda no fio", timer: 120 },
       ),
@@ -618,11 +631,15 @@ export const JANTAR = [
         "abobora cebola alho azeite sal",
         { cue: "pontas caramelizadas e centro macio", timer: 2100, technique: "legumes-assados" },
       ),
-      passo("Fure um cubo com o garfo: se resistir, asse mais 5 minutos. Ponha a água para esquentar.", "agua", {
-        cue: "garfo entra sem esforço",
-      }),
       passo(
-        "Aperte os dentes de alho para fora da casca. Bata os legumes com a água quente e o gengibre, em levas: copo até a metade, tampa entreaberta e um pano por cima.",
+        "Fure um cubo com o garfo: se resistir, asse mais 5 minutos. Descasque e rale o gengibre. Ponha a água para esquentar.",
+        "agua",
+        {
+          cue: "garfo entra sem esforço",
+        },
+      ),
+      passo(
+        "Aperte os dentes de alho para fora da casca. Bata os legumes com a água quente e o gengibre, em partes: copo até a metade, tampa entreaberta e um pano por cima.",
         "abobora cebola alho agua gengibre",
         { technique: "sopa-lisa", warning: "Encha o copo só até a metade." },
       ),
@@ -808,17 +825,21 @@ export const JANTAR = [
         "Ligue o forno a 220 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
       ),
       passo(
-        "Bata os ovos num prato fundo. Em outro, misture a farinha de rosca e o parmesão. Passe cada fatia no ovo, deixe escorrer e aperte na farinha dos dois lados.",
+        "Rale o parmesão e corte a muçarela em fatias. Bata os ovos num prato fundo. Em outro, misture a farinha de rosca e o parmesão. Passe cada fatia no ovo, deixe escorrer e aperte na farinha dos dois lados.",
         "berinjela ovo farinha-de-rosca parmesao",
         { technique: "empanar" },
       ),
       passo(
-        "Unte as assadeiras com as 2 colheres de azeite e arrume as fatias sem sobrepor. Asse por 15 minutos, vire e asse mais 10.",
+        "Espalhe {2 colheres de sopa} de azeite nas assadeiras e arrume as fatias sem pôr uma em cima da outra. Asse por 15 minutos.",
         "azeite",
-        { cue: "crosta dourada dos dois lados e centro macio", timer: 1500 },
+        { cue: "parte de baixo dourada", timer: 900 },
       ),
+      passo("Vire as fatias com a espátula e asse mais 10 minutos.", "", {
+        cue: "crosta dourada dos dois lados e centro macio",
+        timer: 600,
+      }),
       passo(
-        "Enquanto assa, faça o molho: doure o alho picado no azeite por 1 minuto em fogo médio. Junte o tomate amassado e uma pitada de sal e cozinhe por 12 minutos, sem tampa. Desligue e ponha o manjericão.",
+        "Enquanto assa, faça o molho. Descasque e pique o alho e amasse o tomate com a mão. Doure o alho no azeite por 1 minuto em fogo médio. Junte o tomate e uma pitada de sal e cozinhe por 12 minutos, sem tampa. Desligue e ponha o manjericão.",
         "azeite#2 alho tomate-pelado manjericao",
         { cue: "molho grosso, que não escorre da colher", timer: 780 },
       ),
@@ -911,7 +932,7 @@ export const JANTAR = [
         "cebola alho",
       ),
       passo(
-        "Corte o pimentão em cubos, sem as sementes. Misture num potinho o cominho, a páprica, a pimenta e o cacau.",
+        "Corte o pimentão em cubos, sem as sementes. Pique o coentro, esprema o limão e escorra o feijão. Misture num potinho o cominho, a páprica, a pimenta e o cacau.",
         "pimentao-vermelho cominho paprica-defumada pimenta-calabresa cacau-em-po",
       ),
       passo(
@@ -930,17 +951,17 @@ export const JANTAR = [
         { cue: "cheiro forte e tostado", timer: 60, technique: "tostar-especiarias" },
       ),
       passo(
-        "Junte o tomate, amassando com a colher, o feijão escorrido, a água e o sal. Quando ferver, baixe o fogo, deixe a tampa com uma fresta e cozinhe por 25 minutos. Mexa de vez em quando.",
+        "Junte o tomate, amassando com a colher, o feijão, a água e o sal. Quando ferver, baixe o fogo, deixe a tampa com uma fresta e cozinhe por 25 minutos. Mexa de vez em quando.",
         "tomate-pelado feijao-preto-cozido agua sal",
-        { cue: "grosso: a colher deixa rastro", timer: 1500 },
+        { cue: "grosso: a colher abre um caminho no fundo", timer: 1500 },
       ),
       passo(
-        "Amasse uns feijões contra a lateral da panela, para engrossar. Se ficar seco, ponha um pouco de água. Prove e acerte o sal.",
+        "Amasse uns feijões contra a lateral da panela, para engrossar. Se ficar seco, ponha um pouco de água. Prove e, se estiver sem graça, ponha mais uma pitada de sal.",
         "sal",
-        { cue: "grosso, com a colher deixando rastro" },
+        { cue: "grosso: a colher abre um caminho no fundo" },
       ),
       passo(
-        "Desligue e misture o limão. Sirva em tigelas, com uma colher de iogurte e o coentro picado por cima.",
+        "Desligue e misture o limão. Sirva em tigelas, com uma colher de iogurte e o coentro por cima.",
         "limao coentro iogurte-natural",
       ),
     ],
@@ -1042,7 +1063,7 @@ export const JANTAR = [
       passo(
         "Na frigideira pequena, aqueça o óleo em fogo médio. Frite a cebola por 5 minutos e o alho por 1.",
         "oleo cebola alho",
-        { cue: "cebola dourada e alho cor de palha", timer: 360 },
+        { cue: "cebola dourada e alho amarelo-claro", timer: 360 },
       ),
       passo("Junte o cominho e a pimenta, mexa por 20 segundos e desligue na hora.", "cominho pimenta-calabresa", {
         cue: "cominho chiando e cheiro tostado",
@@ -1078,7 +1099,7 @@ export const JANTAR = [
     imageAlt: "Batata assada aberta com requeijão derretido, bacon crocante e cebolinha.",
     groups: {
       Batata: `
-        batata; 600 g; E base; 2 grandes, bem lavadas
+        batata; 600 g; E base; {2 batatas} grandes, bem lavadas
         azeite; 1 cs; I fat
         sal; 0.5 cc; I seasoning`,
       Recheio: `
@@ -1112,7 +1133,7 @@ export const JANTAR = [
     ],
     beginner: [
       passo(
-        "Escove as batatas debaixo da torneira, porque a casca vai ser comida, e seque. Corte o bacon em cubos e pique a cebolinha.",
+        "Escove as batatas debaixo da torneira, porque a casca vai ser comida, e seque. Corte o bacon em cubos, rale a muçarela e pique a cebolinha.",
         "batata bacon cebolinha",
       ),
       passo(
@@ -1130,10 +1151,14 @@ export const JANTAR = [
         warning: "A batata sai muito quente: use um pano.",
       }),
       passo(
-        "Ligue a airfryer a 200 °C. Esfregue o azeite e o sal na casca e ponha as batatas no cesto, com o bacon num canto. Asse por 7 minutos, tire o bacon e asse as batatas mais 5.",
+        "Ligue a airfryer a 200 °C. Esfregue o azeite e o sal na casca e ponha as batatas no cesto, com o bacon num canto. Asse por 7 minutos.",
         "batata azeite sal bacon",
-        { cue: "casca firme e enrugada; bacon crocante", timer: 720 },
+        { cue: "bacon crocante", timer: 420 },
       ),
+      passo("Tire o bacon e deixe num papel-toalha. Asse as batatas por mais 5 minutos.", "bacon batata", {
+        cue: "casca firme e enrugada",
+        timer: 300,
+      }),
       passo(
         "Corte uma cruz em cima de cada batata e aperte as pontas com um pano, para ela abrir. Solte a polpa com o garfo.",
         "batata",
@@ -1202,7 +1227,7 @@ export const JANTAR = [
         "pao-frances leite carne-moida ovo parmesao salsinha alho sal",
         { timer: 300, mistake: "Amassar demais: endurece." },
       ),
-      passo("Modele 20 bolinhas e doure no azeite, 6 min, virando.", "azeite", {
+      passo("Modele {20 bolinhas} e doure no azeite, 6 min, virando.", "azeite", {
         cue: "douradas em volta, firmes ao tocar",
         timer: 360,
         technique: "selar-carne",
@@ -1218,25 +1243,40 @@ export const JANTAR = [
     ],
     beginner: [
       passo(
+        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Descasque e amasse o alho. Pique a salsinha, rale o parmesão e amasse o tomate com a mão.",
+        "cebola alho salsinha parmesao tomate-pelado",
+      ),
+      passo(
         "Tire a casca do pão e pique o miolo. Molhe com o leite numa tigela, espere 5 minutos e amasse com o garfo até virar papa.",
         "pao-frances leite",
         { timer: 300 },
       ),
       passo(
-        "Junte à papa a carne, o ovo, o parmesão, a salsinha, o alho e a colher de chá de sal. Misture com as pontas dos dedos, só até unir.",
+        "Junte à papa a carne, o ovo, o parmesão, a salsinha, o alho e {1 colher de chá} de sal. Misture com as pontas dos dedos, só até unir.",
         "carne-moida ovo parmesao salsinha alho sal",
         { mistake: "Amassar demais: a almôndega fica dura." },
       ),
-      passo("Molhe as mãos e faça 20 bolinhas do tamanho de uma noz. Deixe num prato."),
+      passo("Molhe as mãos e faça {20 bolinhas} do tamanho de uma noz. Deixe num prato."),
       passo(
         "Aqueça o azeite na panela larga em fogo médio. Doure metade das bolinhas por 6 minutos, girando para pegar cor em volta. Tire e repita com o resto.",
         "azeite",
         { cue: "douradas em volta e firmes ao tocar", timer: 360, technique: "selar-carne" },
       ),
       passo(
-        "Na mesma panela, refogue a cebola picada por 5 minutos, raspando o fundo. Junte o tomate e a meia colher de sal e cozinhe por 10 minutos.",
-        "cebola tomate-pelado sal#2",
-        { cue: "molho grosso e vermelho-escuro", timer: 900 },
+        "Na mesma panela, em fogo médio, refogue a cebola por 5 minutos, raspando o fundo com a colher.",
+        "cebola",
+        {
+          cue: "cebola transparente e macia",
+          timer: 300,
+        },
+      ),
+      passo(
+        "Junte o tomate e {0,5 colher de chá} de sal e cozinhe por 10 minutos, mexendo de vez em quando.",
+        "tomate-pelado sal#2",
+        {
+          cue: "molho grosso e vermelho-escuro",
+          timer: 600,
+        },
       ),
       passo(
         "Volte as almôndegas, tampe e cozinhe por 12 minutos em fogo baixo. Balance a panela em vez de mexer.",
@@ -1320,7 +1360,7 @@ export const JANTAR = [
         "cenoura abobrinha pimentao-vermelho cebola-roxa",
       ),
       passo(
-        "Numa tigela, misture tudo, menos a abobrinha, com 2 colheres do azeite, a páprica, o cominho e quase todo o sal.",
+        "Numa tigela, misture tudo, menos a abobrinha, com {2 colheres de sopa} do azeite, a páprica, o cominho e quase todo o sal.",
         "azeite paprica-defumada cominho sal cenoura pimentao-vermelho cebola-roxa grao-de-bico-cozido",
       ),
       passo("Espalhe na assadeira numa camada só, com espaço entre os pedaços. Asse por 15 minutos.", "", {
@@ -1335,7 +1375,7 @@ export const JANTAR = [
         { cue: "bordas escuras e grão-de-bico crocante", timer: 1200 },
       ),
       passo(
-        "Enquanto assa, bata o tahine, o limão e a água com o garfo. Ele engrossa e depois alisa. Se continuar grosso, ponha mais água.",
+        "Enquanto assa, esprema o limão e pique a salsinha. Bata o tahine, o limão e a água com o garfo. Ele engrossa e depois alisa. Se continuar grosso, ponha mais água.",
         "tahine limao agua",
       ),
       passo("Passe os legumes para uma travessa, regue com o molho e espalhe a salsinha picada.", "salsinha"),
@@ -1368,7 +1408,7 @@ export const JANTAR = [
         tofu; 400 g; E protein; firme
         amido-de-milho; 3 cs; I binder
         oleo; 3 cs; I fat
-        brocolis; 250 g; I base; em floretes pequenos`,
+        brocolis; 250 g; I base; em buquezinhos pequenos`,
       Molho: `
         shoyu; 3 cs; E seasoning
         agua; 3 cs; I liquid
@@ -1415,7 +1455,7 @@ export const JANTAR = [
         { timer: 900, technique: "prensar-tofu" },
       ),
       passo(
-        "Enquanto isso, misture o shoyu, a água, o açúcar e o vinagre. Rale o gengibre, pique o alho e corte o brócolis em floretes pequenos.",
+        "Enquanto isso, misture o shoyu, a água, o açúcar e o vinagre. Rale o gengibre, pique o alho e corte o brócolis em buquezinhos pequenos.",
         "shoyu agua acucar-mascavo vinagre-de-vinho gengibre alho brocolis",
       ),
       passo(
@@ -1428,7 +1468,7 @@ export const JANTAR = [
         { cue: "crosta dourada em pelo menos três lados", timer: 480 },
       ),
       passo(
-        "Passe o tofu para um prato com papel. Na mesma frigideira, ponha o brócolis e 3 colheres de água, tampe e cozinhe por 3 minutos.",
+        "Passe o tofu para um prato com papel. Na mesma frigideira, ponha o brócolis e {3 colheres de sopa} de água, tampe e cozinhe por 3 minutos.",
         "brocolis",
         { cue: "verde-vivo e firme", timer: 180 },
       ),
@@ -1490,7 +1530,7 @@ export const JANTAR = [
       "Com frango grelhado ou tomate-cereja.",
     ],
     steps: [
-      passo("Cozinhe a massa em água salgada. Guarde 1 xícara da água.", "macarrao-curto", {
+      passo("Cozinhe a massa em água salgada. Guarde {1 xícara} da água.", "macarrao-curto", {
         cue: "al dente: fiozinho firme no centro",
         timer: 540,
         technique: "massa-al-dente",
@@ -1508,17 +1548,21 @@ export const JANTAR = [
         "manjericao",
       ),
       passo(
-        "Ponha 4 litros de água para ferver na panela grande. Quando ferver com bolhas grandes, junte 1 colher de sopa de sal.",
+        "Ponha {4 litros} de água para ferver na panela grande. Quando ferver com bolhas grandes, junte {1 colher de sopa} de sal.",
         "",
         { cue: "bolhas grandes que não param" },
       ),
-      passo("Ponha a massa e mexa no primeiro minuto. Tire 1 minuto antes do tempo do pacote.", "macarrao-curto", {
-        cue: "al dente: fiozinho firme no centro",
-        timer: 540,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Enquanto cozinha, pulse no liquidificador a castanha, o alho e o parmesão. Junte o manjericão, o limão, o sal e metade do azeite. Pulse, raspe as laterais e junte o resto do azeite aos poucos.",
+        "Ponha a massa e mexa no primeiro minuto. Cozinhe 1 minuto a menos que o tempo do pacote: se ele diz 10, conte 9.",
+        "macarrao-curto",
+        {
+          cue: "macia por fora, com um fiozinho firme no centro",
+          timer: 540,
+          technique: "massa-al-dente",
+        },
+      ),
+      passo(
+        "Enquanto cozinha, bata no liquidificador, em toques curtos, a castanha, o alho e o parmesão. Junte o manjericão, o limão, o sal e metade do azeite. Bata de novo em toques curtos, raspe as laterais e junte o resto do azeite aos poucos.",
         "castanha-de-caju alho parmesao manjericao azeite limao sal",
         { technique: "pesto-verde", mistake: "Folha molhada: o pesto fica aguado e escuro." },
       ),
@@ -1526,12 +1570,12 @@ export const JANTAR = [
         cue: "verde-vivo, com pedacinhos",
       }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Devolva a massa à panela com o fogo desligado. Junte o pesto e 4 colheres da água guardada e mexa até ficar cremoso. Se secar, ponha mais água.",
+        "Devolva a massa à panela com o fogo desligado. Junte o pesto e {4 colheres de sopa} da água guardada e mexa até ficar cremoso. Se secar, ponha mais água.",
         "macarrao-curto",
       ),
       passo("Sirva na hora. O pesto não vai ao fogo: o calor escurece a folha e tira o perfume."),

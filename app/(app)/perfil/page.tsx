@@ -4,7 +4,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ProfileForm } from "@/components/preferences/profile-form";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { InstallButton } from "@/components/pwa/install-app";
+import { ShareButton } from "@/components/recipe/share-button";
 import { PageHeader } from "@/components/ui/page-header";
+import { BRAND, SHARE_APP } from "@/lib/brand";
 import { requireUser } from "@/lib/auth/session";
 import { getPreferences } from "@/lib/preferences/repo";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -51,6 +54,17 @@ async function Profile() {
           </Link>
         ))}
       </nav>
+      <div className="flex flex-wrap gap-3">
+        <InstallButton className="max-sm:grow" />
+        <ShareButton
+          title={BRAND.name}
+          text={SHARE_APP}
+          path="/"
+          label="Compartilhar o app"
+          size="md"
+          className="max-sm:grow"
+        />
+      </div>
       <ProfileForm initial={prefs} />
       <div className="text-center sm:hidden">
         <SignOutButton />

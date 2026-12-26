@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Suspense } from "react";
+import { InstallButton, InstallInvite } from "@/components/pwa/install-app";
+import { ShareButton } from "@/components/recipe/share-button";
 import { AppNavSpacer, GuestHeader, SiteHeader } from "@/components/marketing/site-header";
-import { BRAND } from "@/lib/brand";
+import { BRAND, SHARE_APP } from "@/lib/brand";
 
 export default function MarketingLayout({ children }: LayoutProps<"/">) {
   return (
@@ -18,6 +20,10 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
             <span>
               <strong className="text-ink">{BRAND.name}</strong> — {BRAND.tagline}
             </span>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 text-ink">
+            <InstallButton size="sm" />
+            <ShareButton title={BRAND.name} text={SHARE_APP} path="/" label="Compartilhar o app" size="sm" />
           </div>
           <nav aria-label="Rodapé" className="flex gap-2">
             <Link
@@ -37,6 +43,9 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
       </footer>
       <Suspense fallback={null}>
         <AppNavSpacer />
+      </Suspense>
+      <Suspense fallback={null}>
+        <InstallInvite />
       </Suspense>
     </div>
   );

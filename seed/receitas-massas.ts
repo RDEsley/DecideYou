@@ -29,7 +29,7 @@ export const MASSAS = [
         sal; 1 cc; I seasoning`,
       Massa: `
         espaguete; 400 g; E base
-        sal; 1 cs=3; I seasoning; para 4 litros de água
+        sal; 1 cs=3; I seasoning; para {4 litros} de água
         parmesao; 40 g; O garnish; ralado`,
     },
     seasonings: [
@@ -52,7 +52,7 @@ export const MASSAS = [
         cue: "o azeite volta à superfície e a colher deixa rastro no fundo",
         timer: 1500,
       }),
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal#2", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "espaguete sal#2", {
         cue: "firme, com um pontinho branco no centro",
         timer: 480,
         technique: "massa-al-dente",
@@ -70,7 +70,7 @@ export const MASSAS = [
         "tomate-pelado alho",
       ),
       passo(
-        "Lave o manjericão e separe os talos das folhas. Os talos cozinham no molho; as folhas entram no fim.",
+        "Lave o manjericão e separe os talos das folhas. Os talos cozinham no molho; as folhas entram no fim. Rale o parmesão.",
         "manjericao",
       ),
       passo(
@@ -79,28 +79,28 @@ export const MASSAS = [
         { cue: "alho dourado-claro e cheiro doce", timer: 180, mistake: "Fogo alto queima o alho e amarga o molho." },
       ),
       passo(
-        "Junte o tomate com cuidado, porque espirra, os talos de manjericão e a colher de chá de sal. Quando borbulhar, deixe em fogo baixo por 25 minutos, com a tampa pela metade. Mexa a cada 5 minutos.",
+        "Junte o tomate com cuidado, porque espirra, os talos de manjericão e {1 colher de chá} de sal. Quando borbulhar, deixe em fogo baixo por 25 minutos, com a tampa pela metade. Mexa a cada 5 minutos.",
         "tomate-pelado manjericao sal",
-        { cue: "o azeite volta à superfície e a colher deixa rastro no fundo", timer: 1500 },
+        { cue: "o azeite volta à superfície e a colher abre um caminho no fundo", timer: 1500 },
       ),
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
         "sal#2",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
       passo(
-        "Quando faltarem 10 minutos para o molho, ponha o espaguete na água e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
+        "Quando faltarem 10 minutos para o molho, ponha o espaguete na água e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
         "espaguete",
         { cue: "firme, com um pontinho branco no centro", timer: 480, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
-      passo("Tire o alho e os talos do molho. Prove e acerte o sal.", "sal"),
+      passo("Tire o alho e os talos do molho. Prove e, se estiver sem graça, ponha mais uma pitada de sal.", "sal"),
       passo(
-        "Junte a massa ao molho e ligue o fogo médio. Regue com meia xícara da água guardada e mexa por 2 minutos.",
+        "Junte a massa ao molho e ligue o fogo médio. Regue com {0,5 xícara} da água guardada e mexa por 2 minutos.",
         "espaguete",
         { cue: "o molho abraça o fio e não escorre", timer: 120, technique: "agua-da-massa" },
       ),
@@ -140,7 +140,7 @@ export const MASSAS = [
         espaguete; 200 g; E base
         pecorino; 100 g; E protein; ralado bem fino
         pimenta-do-reino; 1.5 cc; E seasoning; moída grossa
-        sal; 1 cc=2; I seasoning; para 1,5 litro de água`,
+        sal; 1 cc=2; I seasoning; para {1,5 litro} de água`,
     },
     seasonings: [
       ["pimenta-do-reino", "Pimenta tostada", "O calor seco solta o perfume. Moída na hora faz toda a diferença."],
@@ -166,7 +166,7 @@ export const MASSAS = [
         technique: "queijo-sem-grumo",
         mistake: "Água fervendo empelota o queijo na hora.",
       }),
-      passo("Passe a massa para a frigideira com meia xícara da água. Fogo médio por 1 min.", "", {
+      passo("Passe a massa para a frigideira com {0,5 xícara} da água. Fogo médio por 1 min.", "", {
         cue: "líquido branco e levemente grosso",
         timer: 60,
       }),
@@ -180,7 +180,7 @@ export const MASSAS = [
         "pecorino",
       ),
       passo(
-        "Ponha 1,5 litro de água na panela grande e leve ao fogo alto. É pouca água de propósito: ela fica cheia de amido. Quando ferver, junte o sal.",
+        "Ponha {1,5 litro} de água na panela grande e leve ao fogo alto. É pouca água de propósito: ela fica cheia de amido. Quando ferver, junte o sal.",
         "sal",
         { cue: "bolhas grandes que não param" },
       ),
@@ -190,29 +190,29 @@ export const MASSAS = [
         { cue: "perfume forte, sem fumaça", timer: 60, technique: "tostar-especiarias" },
       ),
       passo(
-        "Ponha o espaguete na água e mexa no primeiro minuto e de vez em quando. Tire 2 minutos antes do tempo do pacote.",
+        "Ponha o espaguete na água e mexa no primeiro minuto e de vez em quando. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8. Não escorra na pia: ela vai direto para a frigideira.",
         "espaguete",
         { cue: "firme no centro e água bem turva", timer: 480, technique: "agua-da-massa" },
       ),
       passo(
-        "Um minuto antes de tirar a massa, guarde 2 xícaras da água numa tigela e espere amornar por 2 minutos.",
+        "Quando faltar 1 minuto para a massa ficar pronta, guarde {2 xícaras} da água numa tigela e deixe amornar.",
         "",
         { timer: 120 },
       ),
       passo(
-        "Junte 5 colheres da água morna ao queijo, uma de cada vez, mexendo até virar um creme grosso e liso.",
+        "Junte {5 colheres de sopa} da água morna ao queijo, uma de cada vez, mexendo até virar um creme grosso e liso.",
         "pecorino",
         { technique: "queijo-sem-grumo", mistake: "Água fervendo empelota o queijo na hora." },
       ),
       passo(
-        "Com o pegador, passe a massa da panela para a frigideira da pimenta. Junte meia xícara da água e mexa por 1 minuto em fogo médio.",
+        "Com o pegador, passe a massa da panela para a frigideira da pimenta. Junte {0,5 xícara} da água e mexa por 1 minuto em fogo médio.",
         "espaguete pimenta-do-reino",
         { cue: "líquido branco e levemente grosso", timer: 60 },
       ),
       passo(
         "Desligue o fogo e conte 30 segundos. Junte o creme de queijo e mexa rápido, sem parar, até cobrir os fios.",
         "pecorino",
-        { mistake: "Com o fogo ligado o queijo vira borracha." },
+        { mistake: "Com o fogo ligado o queijo vira uma bola borrachuda." },
       ),
       passo(
         "Se ficar grosso, pingue água morna; se ficar ralo, mexa mais um pouco. Sirva na hora, com a pimenta guardada.",
@@ -252,7 +252,7 @@ export const MASSAS = [
       Massa: `
         espaguete; 400 g; E base
         pecorino; 60 g; E garnish; ralado fino
-        sal; 1 cs=3; I seasoning; para 4 litros de água`,
+        sal; 1 cs=3; I seasoning; para {4 litros} de água`,
     },
     seasonings: [
       ["pimenta-calabresa", "Pimenta", "Corta a gordura do guanciale."],
@@ -277,7 +277,7 @@ export const MASSAS = [
         cue: "molho grosso, com gordura brilhando em volta",
         timer: 900,
       }),
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "espaguete sal", {
         cue: "firme no centro",
         timer: 480,
         technique: "massa-al-dente",
@@ -294,6 +294,11 @@ export const MASSAS = [
         "guanciale pecorino tomate-pelado",
       ),
       passo(
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal. Enquanto isso, comece o molho.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
         "Ponha o guanciale na frigideira fria, sem óleo, e ligue o fogo médio-baixo. Mexa de vez em quando por 8 minutos. Tire metade das tiras e reserve para o final.",
         "guanciale",
         { cue: "tiras douradas e crocantes nas bordas", timer: 480 },
@@ -308,18 +313,14 @@ export const MASSAS = [
         "tomate-pelado pimenta-calabresa",
         { cue: "molho grosso, com gordura brilhando em volta", timer: 900 },
       ),
+
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
-        "sal",
-        { cue: "bolhas grandes, que não param quando você mexe" },
-      ),
-      passo(
-        "Quando faltarem 10 minutos para o molho, ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
+        "Quando o molho estiver na metade do tempo, ponha o espaguete na água fervendo e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
         "espaguete",
         { cue: "firme no centro", timer: 480, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -366,7 +367,7 @@ export const MASSAS = [
         sal; 1 cc; I seasoning`,
       Massa: `
         macarrao-curto; 400 g; E base; tipo penne
-        sal; 1 cs=3; I seasoning; para 4 litros de água
+        sal; 1 cs=3; I seasoning; para {4 litros} de água
         salsinha; 4 cs; I garnish; picada`,
     },
     seasonings: [
@@ -389,7 +390,7 @@ export const MASSAS = [
         cue: "molho grosso, com azeite nas bordas",
         timer: 720,
       }),
-      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde {1 xícara} da água.", "macarrao-curto sal#2", {
         cue: "firme ao morder",
         timer: 540,
         technique: "massa-al-dente",
@@ -407,32 +408,33 @@ export const MASSAS = [
         "alho tomate-pelado salsinha",
       ),
       passo(
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal. Enquanto isso, comece o molho.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
         "Ponha o azeite e o alho na frigideira fria e ligue o fogo baixo por 3 minutos. Quando o alho ficar dourado-claro, junte a pimenta e mexa por 30 segundos.",
         "azeite alho pimenta-calabresa",
         { cue: "azeite alaranjado e perfumado", timer: 210, mistake: "Pimenta queimada amarga e faz tossir." },
       ),
       passo(
-        "Junte o tomate e a colher de chá de sal logo em seguida, para a pimenta não queimar. Cozinhe por 12 minutos em fogo médio, mexendo de vez em quando.",
+        "Junte o tomate e {1 colher de chá} de sal logo em seguida, para a pimenta não queimar. Cozinhe por 12 minutos em fogo médio, mexendo de vez em quando.",
         "tomate-pelado sal",
         { cue: "molho grosso, com azeite nas bordas", timer: 720 },
       ),
+
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
-        "sal#2",
-        { cue: "bolhas grandes, que não param quando você mexe" },
-      ),
-      passo(
-        "Enquanto o molho apura, ponha o penne e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.",
+        "Enquanto o molho cozinha, ponha o penne e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
         "macarrao-curto",
         { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Junte a massa ao molho com meia xícara da água guardada. Mexa por 2 minutos em fogo alto, até o molho entrar nos furos.",
+        "Junte a massa ao molho com {0,5 xícara} da água guardada. Mexa por 2 minutos em fogo alto, até o molho entrar nos furos.",
         "macarrao-curto",
         { cue: "penne brilhante e coberto", timer: 120, technique: "agua-da-massa" },
       ),
@@ -465,14 +467,14 @@ export const MASSAS = [
       Molho: `
         azeite; 4 cs; E fat
         alho; 3 dente; E aromatic; picado
-        anchova; 20 g; I protein; cerca de 5 filés
+        anchova; 20 g; I protein; cerca de {5 filés}
         pimenta-calabresa; 0.5 cc=1; I seasoning
         tomate-pelado; 600 g; E base; amassado
         azeitona-preta; 80 g; E base; sem caroço, rasgada
         alcaparra; 25 g; E seasoning; lavada`,
       Massa: `
         espaguete; 400 g; E base
-        sal; 1 cs=3; I seasoning; para 4 litros de água
+        sal; 1 cs=3; I seasoning; para {4 litros} de água
         salsinha; 3 cs; I garnish; picada`,
     },
     seasonings: [
@@ -491,7 +493,7 @@ export const MASSAS = [
         cue: "molho encorpado",
         timer: 720,
       }),
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "espaguete sal", {
         cue: "firme no centro",
         timer: 480,
         technique: "massa-al-dente",
@@ -508,6 +510,11 @@ export const MASSAS = [
         "alcaparra azeitona-preta alho salsinha tomate-pelado",
       ),
       passo(
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal. Enquanto isso, comece o molho.",
+        "sal",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
         "Ponha o azeite, o alho e a anchova na frigideira em fogo baixo. Amasse os filés com a colher por 3 minutos, até sumirem no azeite. Junte a pimenta.",
         "azeite alho anchova pimenta-calabresa",
         { cue: "anchova desmanchada e alho claro", timer: 180, mistake: "Alho escuro amarga o prato todo." },
@@ -517,18 +524,18 @@ export const MASSAS = [
         "tomate-pelado azeitona-preta alcaparra",
         { cue: "molho encorpado", timer: 720 },
       ),
+
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
-        "sal",
-        { cue: "bolhas grandes, que não param quando você mexe" },
+        "Ponha o espaguete e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
+        "espaguete",
+        {
+          cue: "firme no centro",
+          timer: 480,
+          technique: "massa-al-dente",
+        },
       ),
-      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "espaguete", {
-        cue: "firme no centro",
-        timer: 480,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -568,7 +575,7 @@ export const MASSAS = [
         manteiga; 60 g; E fat; em cubos, fria
         parmesao; 80 g; E protein; ralado bem fino
         pimenta-do-reino; 0.25 cc; O seasoning
-        sal; 1 cc=2; I seasoning; para 2 litros de água`,
+        sal; 1 cc=2; I seasoning; para {2 litros} de água`,
     },
     seasonings: [
       ["parmesao", "Parmesão de peça", "O ralado de pacote tem antiaglutinante e não derrete bem."],
@@ -581,12 +588,12 @@ export const MASSAS = [
       "Com ervilha e raspas de limão.",
     ],
     steps: [
-      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.", "fettuccine sal", {
+      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde {1 xícara} da água.", "fettuccine sal", {
         cue: "macia por fora, firme no centro",
         timer: 420,
         technique: "massa-al-dente",
       }),
-      passo("Na frigideira, em fogo baixo, derreta a manteiga com meia xícara da água.", "manteiga", {
+      passo("Na frigideira, em fogo baixo, derreta a manteiga com {0,5 xícara} da água.", "manteiga", {
         cue: "líquido amarelo-claro e uniforme",
         timer: 60,
       }),
@@ -599,22 +606,22 @@ export const MASSAS = [
     beginner: [
       passo("Rale o parmesão no ralo mais fino. Corte a manteiga em cubos e deixe na geladeira.", "parmesao manteiga"),
       passo(
-        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {2 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
       passo(
-        "Ponha o fettuccine e mexa bem no começo, porque ele gruda fácil. Tire 1 minuto antes do tempo do pacote.",
+        "Ponha o fettuccine e mexa bem no começo, porque ele gruda fácil. Cozinhe 1 minuto a menos que o tempo do pacote: se ele diz 10, conte 9.",
         "fettuccine",
         { cue: "macia por fora, firme no centro", timer: 420, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Na frigideira grande, em fogo baixo, ponha a manteiga e meia xícara da água guardada. Gire a frigideira até a mistura ficar leitosa, sem ferver forte.",
+        "Na frigideira grande, em fogo baixo, ponha a manteiga e {0,5 xícara} da água guardada. Gire a frigideira até a mistura ficar leitosa, sem ferver forte.",
         "manteiga",
         { cue: "líquido amarelo-claro e uniforme", timer: 60 },
       ),
@@ -669,7 +676,7 @@ export const MASSAS = [
         sal; 1 cc; I seasoning`,
       Massa: `
         macarrao-curto; 400 g; E base; tipo penne
-        sal; 1 cs=3; I seasoning; para 4 litros de água
+        sal; 1 cs=3; I seasoning; para {4 litros} de água
         parmesao; 50 g; I garnish; ralado
         manjericao; 10 g; O garnish`,
     },
@@ -689,7 +696,7 @@ export const MASSAS = [
         cue: "molho grosso e vermelho-escuro",
         timer: 660,
       }),
-      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+      passo("Cozinhe o penne 2 min a menos que o pacote. Guarde {1 xícara} da água.", "macarrao-curto sal#2", {
         cue: "firme ao morder",
         timer: 540,
         technique: "massa-al-dente",
@@ -703,8 +710,13 @@ export const MASSAS = [
     ],
     beginner: [
       passo(
-        "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
+        "Amasse o tomate com a mão e rale o parmesão. Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
         "cebola alho",
+      ),
+      passo(
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal. Enquanto isso, comece o molho.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
       ),
       passo(
         "Aqueça o azeite na frigideira em fogo médio. Refogue a cebola por 5 minutos, até ficar transparente, e o alho por 30 segundos.",
@@ -712,22 +724,22 @@ export const MASSAS = [
         { cue: "cebola macia e transparente", timer: 330, technique: "dourar-cebola" },
       ),
       passo(
-        "Junte o extrato e mexa por 1 minuto, até escurecer um pouco. Ponha o tomate amassado e a colher de chá de sal e cozinhe por 10 minutos, mexendo às vezes.",
+        "Junte o extrato e mexa por 1 minuto, até escurecer um pouco. Ponha o tomate e {1 colher de chá} de sal e cozinhe por 10 minutos, mexendo às vezes.",
         "extrato-de-tomate tomate-pelado sal",
         { cue: "molho grosso e vermelho-escuro", timer: 660 },
       ),
+
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
-        "sal#2",
-        { cue: "bolhas grandes, que não param quando você mexe" },
+        "Ponha o penne e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
+        "macarrao-curto",
+        {
+          cue: "firme ao morder",
+          timer: 540,
+          technique: "massa-al-dente",
+        },
       ),
-      passo("Ponha o penne e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "macarrao-curto", {
-        cue: "firme ao morder",
-        timer: 540,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -775,7 +787,7 @@ export const MASSAS = [
         tomate-pelado; 600 g; E base; amassado
         manjericao; 15 g; I garnish
         macarrao-curto; 400 g; E base
-        sal; 1 cs=3; I seasoning; para 4 litros de água
+        sal; 1 cs=3; I seasoning; para {4 litros} de água
         ricota; 150 g; I protein; esfarelada`,
     },
     seasonings: [
@@ -798,7 +810,7 @@ export const MASSAS = [
         cue: "molho grosso",
         timer: 960,
       }),
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal#2", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "macarrao-curto sal#2", {
         cue: "firme ao morder",
         timer: 540,
         technique: "massa-al-dente",
@@ -815,28 +827,33 @@ export const MASSAS = [
       ),
       passo("Lave a berinjela, corte as pontas e faça cubos de 2 cm, com a casca.", "berinjela"),
       passo(
-        "Na assadeira, misture a berinjela com as 4 colheres de azeite e a colher de chá de sal. Espalhe numa camada só, com espaço. Asse por 25 minutos, virando na metade.",
+        "Na assadeira, misture a berinjela com {4 colheres de sopa} de azeite e {1 colher de chá} de sal. Espalhe numa camada só, com espaço. Asse por 25 minutos, virando na metade.",
         "berinjela azeite sal",
         { cue: "bordas bem douradas e centro macio", timer: 1500, technique: "legumes-assados" },
       ),
       passo("Pique o alho, amasse o tomate com a mão e esfarele a ricota com o garfo.", "alho tomate-pelado ricota"),
       passo(
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal. Enquanto isso, comece o molho.",
+        "sal#2",
+        { cue: "bolhas grandes, que não param quando você mexe" },
+      ),
+      passo(
         "Na frigideira funda, aqueça o resto do azeite em fogo médio e mexa o alho por 1 minuto. Junte o tomate e uma pitada de sal e cozinhe por 15 minutos em fogo médio-baixo.",
         "azeite#2 alho tomate-pelado",
         { cue: "molho grosso", timer: 960 },
       ),
+
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
-        "sal#2",
-        { cue: "bolhas grandes, que não param quando você mexe" },
+        "Ponha a massa e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
+        "macarrao-curto",
+        {
+          cue: "firme ao morder",
+          timer: 540,
+          technique: "massa-al-dente",
+        },
       ),
-      passo("Ponha a massa e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "macarrao-curto", {
-        cue: "firme ao morder",
-        timer: 540,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -888,7 +905,7 @@ export const MASSAS = [
     ],
     variations: ["Com tomate-cereja estourado na frigideira.", "Com lula em anéis.", "Com aspargo ou ervilha."],
     steps: [
-      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde 1 xícara da água.", "espaguete sal", {
+      passo("Cozinhe a massa 2 min a menos que o pacote. Guarde {1 xícara} da água.", "espaguete sal", {
         cue: "firme no centro",
         timer: 480,
         technique: "massa-al-dente",
@@ -904,7 +921,7 @@ export const MASSAS = [
         "manteiga alho vinho-branco pimenta-calabresa",
         { cue: "sem cheiro de álcool", timer: 150 },
       ),
-      passo("Massa com meia xícara da água, 1 min em fogo alto.", "", {
+      passo("Massa com {0,5 xícara} da água, 1 min em fogo alto.", "", {
         cue: "molho brilhante que gruda no fio",
         timer: 60,
         technique: "agua-da-massa",
@@ -921,22 +938,21 @@ export const MASSAS = [
         "limao alho salsinha",
       ),
       passo(
-        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {2 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 10 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
-      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 2 minutos antes do tempo do pacote.", "espaguete", {
-        cue: "firme no centro",
-        timer: 480,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
-        "",
-        { warning: "O vapor queima: vire a panela para longe de você." },
+        "Ponha o espaguete e mexa no primeiro minuto. Cozinhe 2 minutos a menos que o tempo do pacote: se ele diz 10, conte 8.",
+        "espaguete",
+        {
+          cue: "firme no centro",
+          timer: 480,
+          technique: "massa-al-dente",
+        },
       ),
       passo(
-        "Tempere o camarão com uma pitada de sal. Aqueça o azeite na frigideira em fogo alto e doure por 1 minuto de cada lado, sem amontoar. Passe para um prato.",
+        "Enquanto a massa cozinha, tempere o camarão com uma pitada de sal. Aqueça o azeite na frigideira em fogo alto e doure por 1 minuto de cada lado, sem amontoar. Passe para um prato.",
         "camarao azeite sal",
         {
           cue: "rosado e curvado em C",
@@ -946,12 +962,18 @@ export const MASSAS = [
         },
       ),
       passo(
-        "Baixe o fogo. Derreta a manteiga com o alho e a pimenta por 1 minuto. Despeje o vinho, raspe o fundo e deixe ferver até reduzir à metade.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
+        "",
+        { warning: "O vapor queima: vire a panela para longe de você." },
+      ),
+
+      passo(
+        "Baixe o fogo. Derreta a manteiga com o alho e a pimenta por 1 minuto. Despeje o vinho, raspe o fundo e deixe ferver até sobrar metade do líquido.",
         "manteiga alho vinho-branco pimenta-calabresa",
         { cue: "sem cheiro de álcool", timer: 150 },
       ),
       passo(
-        "Junte a massa e meia xícara da água guardada. Mexa sem parar por 1 minuto em fogo alto, até o líquido engrossar.",
+        "Junte a massa e {0,5 xícara} da água guardada. Mexa sem parar por 1 minuto em fogo alto, até o líquido engrossar.",
         "espaguete",
         { cue: "molho brilhante que gruda no fio", timer: 60, technique: "agua-da-massa" },
       ),
@@ -999,7 +1021,7 @@ export const MASSAS = [
         pimenta-do-reino; 0.25 cc; O seasoning`,
       Massa: `
         macarrao-curto; 400 g; E base
-        sal; 1 cs=3; I seasoning; para 4 litros de água`,
+        sal; 1 cs=3; I seasoning; para {4 litros} de água`,
     },
     seasonings: [
       ["noz-moscada", "Noz-moscada", "Realça o leite e o queijo. Pouca: ela domina."],
@@ -1012,7 +1034,7 @@ export const MASSAS = [
       "Com bacon crocante.",
     ],
     steps: [
-      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde 1 xícara da água.", "macarrao-curto sal", {
+      passo("Cozinhe a massa 1 min a menos que o pacote. Guarde {1 xícara} da água.", "macarrao-curto sal", {
         cue: "firme ao morder",
         timer: 540,
         technique: "massa-al-dente",
@@ -1040,12 +1062,12 @@ export const MASSAS = [
         "mucarela parmesao gorgonzola leite",
       ),
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
       passo(
-        "Ponha a massa e mexa no primeiro minuto. Tire 1 minuto antes do tempo do pacote e já comece o molho enquanto ela cozinha.",
+        "Ponha a massa e mexa no primeiro minuto. Cozinhe 1 minuto a menos que o tempo do pacote: se ele diz 10, conte 9 e já comece o molho enquanto ela cozinha.",
         "macarrao-curto",
         { cue: "firme ao morder", timer: 540, technique: "massa-al-dente" },
       ),
@@ -1060,7 +1082,7 @@ export const MASSAS = [
         { cue: "cobre as costas da colher", timer: 300, mistake: "Leite de uma vez só forma grumos." },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -1204,14 +1226,15 @@ export const MASSAS = [
         "massa-de-lasanha mucarela parmesao",
       ),
       passo(
-        "Cubra com papel-alumínio, sem encostar no queijo, e ponha uma assadeira embaixo. Asse por 25 minutos. Tire o alumínio e asse mais 15.",
+        "Cubra com papel-alumínio, sem encostar no queijo, e ponha uma assadeira embaixo. Asse por 25 minutos.",
         "",
-        {
-          cue: "faca entra fácil e o topo está dourado",
-          timer: 2400,
-          warning: "Borbulha forte: use luvas e assadeira embaixo.",
-        },
+        { cue: "molho borbulhando nas bordas", timer: 1500, warning: "Borbulha forte: use luvas e assadeira embaixo." },
       ),
+      passo("Tire o papel-alumínio com cuidado e asse mais 15 minutos, para dourar.", "", {
+        cue: "queijo dourado em cima",
+        timer: 900,
+        warning: "Sai vapor quente quando você abre o papel: afaste o rosto.",
+      }),
       passo(
         "Enfie uma faca no centro: ela deve entrar fácil. Se a massa ainda resistir, cubra e asse mais 10 minutos.",
         "",
@@ -1287,7 +1310,7 @@ export const MASSAS = [
         mistake: "Sovar ou pôr farinha demais deixa o nhoque pesado.",
       }),
       passo("Faça rolinhos de 2 cm e corte em pedaços. Teste um na água antes."),
-      passo("Cozinhe em levas na água fervendo. Subiu, espere 20 s e tire.", "", {
+      passo("Cozinhe em partes na água fervendo. Subiu, espere 20 s e tire.", "", {
         cue: "nhoques boiando",
         timer: 120,
       }),
@@ -1304,7 +1327,7 @@ export const MASSAS = [
         { cue: "macias até o centro e casca seca", timer: 3600 },
       ),
       passo(
-        "Enquanto isso, faça o sugo: aqueça o azeite com o alho em fogo baixo por 2 minutos. Junte o tomate e uma pitada de sal e cozinhe por 20 minutos. Tire o alho.",
+        "Enquanto isso, rale o parmesão e faça o molho. Descasque e amasse o alho e amasse o tomate com a mão. Aqueça o azeite com o alho em fogo baixo por 2 minutos. Junte o tomate e uma pitada de sal e cozinhe por 20 minutos. Tire o alho.",
         "azeite alho tomate-pelado",
         { cue: "molho grosso e brilhante", timer: 1200 },
       ),
@@ -1314,12 +1337,12 @@ export const MASSAS = [
         { timer: 300, technique: "nhoque-leve", warning: "A batata sai muito quente: use um pano para segurar." },
       ),
       passo(
-        "Junte as gemas, o parmesão, 1 colher de chá do sal e metade da farinha. Aperte com as mãos. Ponha o resto da farinha aos poucos e pare quando a massa não grudar mais.",
+        "Junte as gemas, o parmesão, {1 colher de chá} do sal e metade da farinha. Aperte com as mãos. Ponha o resto da farinha aos poucos e pare quando a massa não grudar mais.",
         "gema parmesao sal farinha-de-trigo",
         { mistake: "Sovar ou pôr farinha demais deixa o nhoque pesado." },
       ),
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
@@ -1376,7 +1399,7 @@ export const MASSAS = [
         oregano; 1 cc; I seasoning`,
       Montagem: `
         macarrao-curto; 500 g; E base
-        sal; 1 cs=3; I seasoning; para 5 litros de água
+        sal; 1 cs=3; I seasoning; para {5 litros} de água
         presunto; 200 g; I protein; em cubos
         mucarela; 300 g; E protein; ralada
         parmesao; 40 g; I garnish; ralado`,
@@ -1412,14 +1435,17 @@ export const MASSAS = [
         "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
         "cebola alho",
       ),
-      passo("Corte o presunto em cubos, rale os queijos e escorra o milho.", "presunto mucarela parmesao milho-verde"),
+      passo(
+        "Corte o presunto em cubos, rale os queijos, escorra o milho e amasse o tomate com a mão.",
+        "presunto mucarela parmesao milho-verde",
+      ),
       passo(
         "Aqueça o óleo na panela média em fogo médio. Refogue a cebola por 5 minutos e o alho por 30 segundos.",
         "oleo cebola alho",
         { cue: "cebola transparente e macia", timer: 330, technique: "dourar-cebola" },
       ),
       passo(
-        "Junte o tomate amassado, a colher de chá de sal e o orégano. Cozinhe por 15 minutos em fogo baixo. O molho deve ficar um pouco líquido.",
+        "Junte o tomate, {1 colher de chá} de sal e o orégano. Cozinhe por 15 minutos em fogo baixo. O molho deve ficar um pouco líquido.",
         "tomate-pelado sal oregano",
         { cue: "molho saboroso, ainda solto", timer: 900 },
       ),
@@ -1427,7 +1453,7 @@ export const MASSAS = [
         "Ligue o forno a 200 °C agora, com a grade no meio. Ele leva de 10 a 15 minutos para esquentar, e o tempo da receita só vale com ele já quente.",
       ),
       passo(
-        "Ponha 5 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 18 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {5 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 18 minutos para ferver de verdade. Só então junte o sal.",
         "sal#2",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
@@ -1437,7 +1463,7 @@ export const MASSAS = [
         { cue: "flexível, mas ainda dura no meio", timer: 300, technique: "massa-al-dente" },
       ),
       passo(
-        "Na panela da massa, com o fogo desligado, misture a massa, o molho, o creme de leite, o milho, o presunto e metade da muçarela. Se parecer seco, junte meia xícara de água.",
+        "Na panela da massa, com o fogo desligado, misture a massa, o molho, o creme de leite, o milho, o presunto e metade da muçarela. Se parecer seco, junte {0,5 xícara} de água.",
         "macarrao-curto creme-de-leite milho-verde presunto mucarela",
       ),
       passo("Passe para o refratário, alise e cubra com o resto da muçarela e o parmesão.", "mucarela parmesao"),
@@ -1475,7 +1501,7 @@ export const MASSAS = [
         macarrao-yakisoba; 400 g; E base
         patinho; 350 g; E protein; em tiras finas
         amido-de-milho; 1 cs; I binder; para a carne
-        brocolis; 200 g; I base; em floretes pequenos
+        brocolis; 200 g; I base; em buquezinhos pequenos
         cenoura; 100 g; I base; em rodelas finas
         repolho; 200 g; I base; em pedaços
         cebola; 1 un; I aromatic; em gomos
@@ -1500,7 +1526,7 @@ export const MASSAS = [
         technique: "massa-al-dente",
       }),
       passo("Misture o molho. Passe a carne no amido.", "shoyu agua amido-de-milho acucar patinho amido-de-milho#2"),
-      passo("Fogo alto: carne em duas levas, 2 min cada. Reserve.", "patinho oleo", {
+      passo("Fogo alto: carne em duas vezes, 2 min cada. Reserve.", "patinho oleo", {
         cue: "dourada por fora",
         timer: 240,
         technique: "fogo-alto-wok",
@@ -1517,33 +1543,33 @@ export const MASSAS = [
     ],
     beginner: [
       passo(
-        "Corte a carne em tiras finas, atravessando as fibras. Meia hora de congelador antes facilita o corte.",
+        "Corte a carne em tiras finas. Olhe os risquinhos da carne (as fibras) e corte atravessado a eles, para ficar macia. Meia hora de congelador antes facilita o corte.",
         "patinho",
       ),
       passo(
-        "Lave e corte os legumes: brócolis em floretes pequenos, cenoura em rodelas finas, repolho em pedaços e cebola em gomos. Rale o gengibre.",
+        "Lave e corte os legumes: brócolis em buquezinhos pequenos, cenoura em rodelas finas, repolho em pedaços e cebola em gomos. Rale o gengibre.",
         "brocolis cenoura repolho cebola gengibre",
       ),
-      passo("Ponha 3 litros de água para ferver na panela grande, sem sal: o shoyu já salga.", "", {
+      passo("Ponha {3 litros} de água para ferver na panela grande, sem sal: o shoyu já salga.", "", {
         cue: "bolhas grandes que não param",
       }),
       passo(
-        "Cozinhe o macarrão 1 minuto a menos que o pacote. Escorra, misture 1 colher do óleo e espalhe num prato grande para secar.",
+        "Cozinhe o macarrão 1 minuto a menos que o pacote. Escorra, misture {1 colher de sopa} do óleo e espalhe num prato grande para secar.",
         "macarrao-yakisoba oleo",
         { cue: "solto e firme", timer: 180, technique: "massa-al-dente" },
       ),
       passo(
-        "Na tigela, dissolva as 2 colheres de sopa de amido na água fria e junte o shoyu e o açúcar.",
+        "Na tigela, dissolva {2 colheres de sopa} de amido na água fria e junte o shoyu e o açúcar.",
         "shoyu agua amido-de-milho#2 acucar",
       ),
-      passo("Seque a carne com papel e envolva na colher de amido.", "patinho amido-de-milho"),
+      passo("Seque a carne com papel e passe em {1 colher de sopa} de amido.", "patinho amido-de-milho"),
       passo(
-        "Aqueça uma colher de óleo em fogo alto até soltar uma fumaça leve. Espalhe metade da carne, não mexa no primeiro minuto e doure por 2 minutos. Passe para um prato limpo e repita.",
+        "Aqueça {1 colher de sopa} de óleo em fogo alto até soltar uma fumaça leve. Espalhe metade da carne, não mexa no primeiro minuto e doure por 2 minutos. Passe para um prato limpo e repita.",
         "patinho oleo",
         { cue: "dourada por fora", timer: 240, technique: "fogo-alto-wok" },
       ),
       passo(
-        "Ponha mais uma colher de óleo. Salteie a cenoura e o brócolis por 3 minutos. Junte a cebola, o repolho e o gengibre por 2 minutos. Se secar, pingue água.",
+        "Ponha mais {1 colher de sopa} de óleo. Frite, mexendo sempre, a cenoura e o brócolis por 3 minutos. Junte a cebola, o repolho e o gengibre por 2 minutos. Se secar, pingue água.",
         "cenoura brocolis cebola repolho gengibre",
         { cue: "cores vivas e ainda crocantes", timer: 300 },
       ),
@@ -1582,14 +1608,14 @@ export const MASSAS = [
     groups: {
       Prato: `
         macarrao-curto; 400 g; E base
-        brocolis; 350 g; E base; em floretes
+        brocolis; 350 g; E base; em buquezinhos
         linguica-calabresa; 250 g; E protein; em cubinhos
         alho; 4 dente; E aromatic; em lâminas
         azeite; 2 cs; E fat
         pimenta-calabresa; 0.5 cc=1; O seasoning
         parmesao; 50 g; I garnish; ralado
         limao; 0.5 un; O acid; raspas e gotas
-        sal; 1 cs=3; I seasoning; para 4 litros de água`,
+        sal; 1 cs=3; I seasoning; para {4 litros} de água`,
     },
     seasonings: [
       ["linguica-calabresa", "Calabresa", "A gordura que ela solta tempera o prato."],
@@ -1614,7 +1640,7 @@ export const MASSAS = [
         cue: "alho dourado-claro",
         timer: 60,
       }),
-      passo("Massa, brócolis e meia xícara da água. 2 min em fogo alto.", "", {
+      passo("Massa, brócolis e {0,5 xícara} da água. 2 min em fogo alto.", "", {
         cue: "molho verde e grudado na massa",
         timer: 120,
         technique: "agua-da-massa",
@@ -1623,12 +1649,12 @@ export const MASSAS = [
     ],
     beginner: [
       passo(
-        "Tire a pele da calabresa, se soltar fácil, e corte em cubinhos. Lave o brócolis e separe em floretes. Corte o alho em lâminas.",
+        "Tire a pele da calabresa, se soltar fácil, e corte em cubinhos. Lave o brócolis e separe em buquezinhos. Corte o alho em lâminas e rale o parmesão.",
         "linguica-calabresa brocolis alho",
       ),
       passo("Lave o limão, raspe a parte verde da casca e guarde uma metade para espremer.", "limao"),
       passo(
-        "Ponha 4 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {4 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 15 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
@@ -1643,7 +1669,7 @@ export const MASSAS = [
         { cue: "brócolis verde-vivo e macio", timer: 540, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
@@ -1653,7 +1679,7 @@ export const MASSAS = [
         { cue: "alho dourado-claro", timer: 60 },
       ),
       passo(
-        "Junte a massa, o brócolis e meia xícara da água guardada. Aumente o fogo e mexa por 2 minutos, amassando alguns floretes com a colher.",
+        "Junte a massa, o brócolis e {0,5 xícara} da água guardada. Aumente o fogo e mexa por 2 minutos, amassando alguns buquezinhos com a colher.",
         "macarrao-curto brocolis",
         { cue: "molho verde e grudado na massa", timer: 120, technique: "agua-da-massa" },
       ),
@@ -1662,7 +1688,7 @@ export const MASSAS = [
         "parmesao limao",
       ),
     ],
-    plating: "Calabresa e floretes inteiros por cima, parmesão.",
+    plating: "Calabresa e buquezinhos inteiros por cima, parmesão.",
     leftovers: "Boa fria, na marmita.",
     storage: "Geladeira por até 3 dias.",
     pairings: [{ kind: "side", text: "Tomate fatiado com azeite" }],
@@ -1752,7 +1778,7 @@ export const MASSAS = [
         { cue: "massa al dente e pouco líquido no fundo", timer: 660, technique: "agua-da-massa" },
       ),
       passo(
-        "Prove um pedaço. Se ainda estiver duro e a água tiver acabado, junte meia xícara de água quente e cozinhe mais 2 minutos.",
+        "Prove um pedaço. Se ainda estiver duro e a água tiver acabado, junte {0,5 xícara} de água quente e cozinhe mais 2 minutos.",
         "",
         { cue: "massa firme e pouco líquido no fundo" },
       ),
@@ -1797,7 +1823,7 @@ export const MASSAS = [
         azeitona-preta; 60 g; I base; fatiada
         cebola-roxa; 60 g; I aromatic; picada fina
         salsinha; 4 cs; I garnish; picada
-        sal; 1 cs=3; I seasoning; para 3 litros de água`,
+        sal; 1 cs=3; I seasoning; para {3 litros} de água`,
       Molho: `
         iogurte-natural; 170 g; E liquid
         maionese; 2 cs; I fat
@@ -1826,7 +1852,7 @@ export const MASSAS = [
     ],
     beginner: [
       passo(
-        "Ponha 3 litros de água na panela grande, tampe e leve ao fogo alto. Leva uns 12 minutos para ferver de verdade. Só então junte o sal.",
+        "Ponha {3 litros} de água na panela grande, tampe e leve ao fogo alto. Leva uns 12 minutos para ferver de verdade. Só então junte o sal.",
         "sal",
         { cue: "bolhas grandes, que não param quando você mexe" },
       ),
@@ -1841,14 +1867,14 @@ export const MASSAS = [
         { technique: "escorrer-bem" },
       ),
       passo(
-        "Tire as sementes do tomate e corte em cubos. Pique a cebola roxa e a salsinha, fatie as azeitonas e escorra o milho.",
+        "Tire as sementes do tomate e corte em cubos. Pique a cebola roxa e a salsinha, fatie as azeitonas, escorra o milho e esprema o limão.",
         "tomate cebola-roxa salsinha azeitona-preta milho-verde",
       ),
       passo("Abra o atum e escorra, apertando até parar de pingar.", "atum-em-conserva", {
         warning: "A borda da lata corta: cuidado com os dedos.",
       }),
       passo(
-        "Na tigela grande, misture o iogurte, a maionese, a mostarda, o limão, o azeite e a pimenta. Prove: o molho deve estar um pouco mais forte do que você quer no fim. Guarde 3 colheres.",
+        "Na tigela grande, misture o iogurte, a maionese, a mostarda, o limão, o azeite e a pimenta. Prove: o molho deve estar um pouco mais forte do que você quer no fim. Guarde {3 colheres de sopa}.",
         "iogurte-natural maionese mostarda limao azeite pimenta-do-reino",
       ),
       passo(

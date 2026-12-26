@@ -15,6 +15,8 @@ export type ScalableItem = {
   metric?: "g" | "ml";
   /** Ovos arredondam para inteiro e avisam. */
   isEgg?: boolean;
+  /** Não existe meia: gema, folha de louro, canela em pau. */
+  whole?: boolean;
 };
 
 export type ScaledItem = {
@@ -114,13 +116,15 @@ export function scaleItem(item: ScalableItem, factor: number): ScaledItem {
     const off = Math.abs(whole - qty);
     const note =
       off >= 0.25
-        ? `a conta dá ${kitchenFraction(qty)} ovo${qty > 1 ? "s" : ""}: use ${whole} médio${whole > 1 ? "s" : ""}; se quiser exato, troque um deles por 1 gema`
+        ? `a conta exata dá ${kitchenFraction(qty)}, mas ${whole} ${whole > 1 ? "funcionam" : "funciona"} bem`
         : fixedNote;
     return { amount: `${whole} ${plural(whole, "ovo", "ovos")}`, metric: null, note, grams };
   }
 
   let amountNumber: string;
-  if (item.unit === "colher_sopa" || item.unit === "colher_cha") {
+  if (item.whole) {
+    amountNumber = String(Math.max(1, Math.round(qty)));
+  } else if (item.unit === "colher_sopa" || item.unit === "colher_cha") {
     amountNumber = kitchenFraction(qty, [0, 1 / 2, 1]);
   } else if (item.unit === "xicara") {
     amountNumber = kitchenFraction(qty);
@@ -142,8 +146,31 @@ export function scaleItem(item: ScalableItem, factor: number): ScaledItem {
 /** Aviso de tempo/forma quando a receita muda muito de tamanho. */
 export function scaleWarning(factor: number): string | null {
   if (factor >= 2)
-    return "Com o dobro ou mais, use panela ou forma maior. O tempo não dobra: confira pelo ponto descrito em cada passo.";
+    return "Com o dobro ou mais, use panela ou forma maior, ou faça em duas vezes. O tempo não dobra: confira pelo ponto descrito em cada passo.";
   if (factor <= 0.5)
     return "Com menos da metade, use panela menor e comece a conferir o ponto um pouco antes do tempo indicado.";
   return null;
+}
+
+/** Medidas que aceitam metade no meio de um passo; o resto (bolinhas, filés, tigelas) é sempre inteiro. */
+const DIVISIBLE = /^(litro|xícara|colher|concha)$/;
+
+/**
+ * Quantidades dentro do texto de um passo vêm marcadas: "Ponha {2 litros} de água".
+ * Troca cada marca pelo valor da porção escolhida: "Ponha 4 litros de água".
+ */
+export function scaleText(text: string, factor: number): string {
+  return text.replace(/\{(\d+(?:,\d+)?) ([^}]+)\}/g, (_, raw: string, label: string) => {
+    const value = Number(raw.replace(",", ".")) * factor;
+    if (label === "g" || label === "ml") return formatMetric(value, label);
+    const [first = "", ...rest] = label.split(" ");
+    const one = first === "colheres" ? "colher" : first.replace(/s$/, "");
+    const many = one === "colher" ? "colheres" : `${one}s`;
+    const divisible = DIVISIBLE.test(one);
+    const amount = divisible
+      ? kitchenFraction(value, one === "xícara" ? undefined : [0, 1 / 2, 1])
+      : String(Math.max(1, Math.round(value)));
+    const count = divisible ? value : Math.round(value);
+    return [amount, count >= 1.75 ? many : one, ...rest].join(" ");
+  });
 }

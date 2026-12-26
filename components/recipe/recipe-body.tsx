@@ -14,15 +14,18 @@ import {
   Utensils,
 } from "lucide-react";
 import Link from "next/link";
-import { useId, useState, useSyncExternalStore } from "react";
+import { useId, useMemo, useState, useSyncExternalStore } from "react";
 import { setDensityAction } from "@/app/(app)/actions";
 import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries";
 import { loadSession, saveSession, stepInOtherMode } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
-import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleWarning } from "@/lib/engine/porcoes";
+import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleText, scaleWarning } from "@/lib/engine/porcoes";
+import { termsByStep } from "@/lib/kitchen/glossario";
+import { WHAT_IS } from "@/lib/kitchen/medidas";
 import { cn } from "@/lib/utils";
 import { RecipePlanning } from "@/components/planning/recipe-planning";
 import { buttonClasses } from "@/components/ui/button";
+import { MeasureGuide, TermsHelp } from "./beginner-help";
 import { FavoriteButton } from "./favorite-button";
 import { ShareButton } from "./share-button";
 import { ConflictNotice, ConflictReason, describeLine, LineText, MissingHint } from "./ingredient-line";
@@ -121,6 +124,9 @@ export function RecipeBody(p: RecipeBodyProps) {
   const factor = factorFor(servings, p.baseServings);
   const warning = scaleWarning(factor);
   const servingsId = useId();
+  const portions = servings > 1 ? `${servings} porções` : "1 porção";
+  const beginner = density === "beginner";
+  const terms = useMemo(() => termsByStep(p.steps.beginner.map((s) => s.text)), [p.steps.beginner]);
 
   function chooseDensity(d: Density) {
     setChosen(d);
@@ -145,17 +151,22 @@ export function RecipeBody(p: RecipeBodyProps) {
   return (
     <div className="space-y-6">
       <ConflictNotice items={allItems} conflicts={p.swapPlan.conflicts} swapped={(id) => accepted.has(id)} />
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         {/* <a> de propósito: o carregamento completo passa pelo service worker e funciona sem internet. */}
         <a
           href={`/cozinhar/${p.slug}`}
           onClick={handOff}
-          className={cn(buttonClasses({ size: "lg" }), "min-w-0 grow max-sm:px-3 sm:grow-0")}
+          className={cn(buttonClasses({ size: "lg" }), "min-w-0 max-sm:w-full max-sm:px-3")}
         >
           <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
         </a>
         {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} /> : null}
-        <ShareButton title={p.title} />
+        <ShareButton
+          title={p.title}
+          text={`Olha esta receita: ${p.title}, passo a passo no DecideYou.`}
+          path={`/receita/${p.slug}${servings === p.baseServings ? "" : `?porcoes=${servings}`}`}
+          className="max-sm:grow"
+        />
       </div>
 
       {p.canPlan ? (
@@ -164,9 +175,9 @@ export function RecipeBody(p: RecipeBodyProps) {
 
       {/* Controles */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4 cartoon">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 basis-72 flex-wrap items-center gap-x-3 gap-y-1">
           <span id={servingsId} className="font-display font-bold">
-            Porções
+            Para quantas porções?
           </span>
           <div className="flex items-center gap-1" role="group" aria-labelledby={servingsId}>
             <StepperButton
@@ -187,6 +198,18 @@ export function RecipeBody(p: RecipeBodyProps) {
               <Plus className="h-4 w-4" aria-hidden />
             </StepperButton>
           </div>
+          <p className="w-full text-sm text-muted">
+            1 porção serve 1 pessoa. Ingredientes e passos já estão na conta certa para {portions}.
+            {servings === p.baseServings ? null : (
+              <button
+                type="button"
+                onClick={() => setServings(p.baseServings)}
+                className="ml-1.5 min-h-9 font-bold text-ink underline underline-offset-4"
+              >
+                Voltar para {p.baseServings}
+              </button>
+            )}
+          </p>
         </div>
         <fieldset className="flex rounded-full border-2 border-line bg-surface-2 p-1">
           <legend className="sr-only">Modo de leitura</legend>
@@ -227,7 +250,7 @@ export function RecipeBody(p: RecipeBodyProps) {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className={COLUMN}>
           {/* Ingredientes */}
-          <Section title="Ingredientes">
+          <Section title={`Ingredientes para ${portions}`}>
             {accepted.size ? (
               <div className="mb-3 rounded-xl border-2 border-line bg-surface-2 p-3 text-sm" role="status">
                 <p className="font-display font-extrabold">Trocas feitas</p>
@@ -314,6 +337,14 @@ export function RecipeBody(p: RecipeBodyProps) {
                             {conflict && !swap ? <ConflictReason reason={conflict} /> : null}
                           </span>
                         </label>
+                        {beginner && WHAT_IS[item.slug] && !swap ? (
+                          <details className="ml-9 text-sm">
+                            <summary className="inline-flex min-h-9 cursor-pointer items-center font-bold text-muted underline underline-offset-4">
+                              O que é?<span className="sr-only"> {item.name}</span>
+                            </summary>
+                            <p className="pb-2 leading-relaxed">{WHAT_IS[item.slug]}</p>
+                          </details>
+                        ) : null}
                         {!have && outcome ? (
                           <MissingHint
                             outcome={outcome}
@@ -328,6 +359,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                 </ul>
               </div>
             ))}
+            {beginner ? <MeasureGuide /> : null}
           </Section>
 
           {p.utensils.length ? (
@@ -347,7 +379,9 @@ export function RecipeBody(p: RecipeBodyProps) {
                   <p className="font-display font-extrabold">
                     {s.upgrade ? <Sparkles className="mr-1 inline h-4 w-4 text-brand" aria-hidden /> : null}
                     {s.label}
-                    {s.upgrade ? <span className="ml-1 text-sm font-bold text-muted">(upgrade opcional)</span> : null}
+                    {s.upgrade ? (
+                      <span className="ml-1 text-sm font-bold text-muted">(toque especial, opcional)</span>
+                    ) : null}
                   </p>
                   <p className="text-sm">{s.why}</p>
                 </li>
@@ -381,7 +415,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                   <div className="min-w-0 flex-1 space-y-2">
                     <p className="text-[1.05rem] leading-relaxed">
                       <span className="sr-only">Passo {i + 1}: </span>
-                      {step.text}
+                      {scaleText(step.text, factor)}
                     </p>
                     <div className="flex flex-wrap gap-2 text-sm font-semibold">
                       {step.timerSeconds ? (
@@ -412,6 +446,7 @@ export function RecipeBody(p: RecipeBodyProps) {
                         <strong className="font-display text-ink">Erro comum:</strong> {step.commonMistake}
                       </p>
                     ) : null}
+                    {beginner ? <TermsHelp terms={terms[i] ?? []} /> : null}
                     {step.technique ? (
                       <details className="group rounded-2xl border-2 border-line bg-surface-2">
                         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-display text-sm font-bold">

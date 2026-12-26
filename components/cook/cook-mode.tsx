@@ -9,11 +9,13 @@ import {
   LineText,
   MissingHint,
 } from "@/components/recipe/ingredient-line";
+import { TermsHelp } from "@/components/recipe/beginner-help";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries";
-import { factorFor } from "@/lib/engine/porcoes";
+import { factorFor, scaleText } from "@/lib/engine/porcoes";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
+import { termsIn } from "@/lib/kitchen/glossario";
 import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
@@ -172,7 +174,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         ) : (
           <div className="space-y-5">
             <h1 ref={heading} tabIndex={-1} className="font-display text-lg font-extrabold text-muted outline-none">
-              Passo {index + 1} de {total}
+              Passo {index + 1} de {total} · {servings} {servings > 1 ? "porções" : "porção"}
             </h1>
             {index === 0 ? (
               <ConflictNotice
@@ -181,7 +183,9 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                 swapped={(id) => Boolean(swaps[id])}
               />
             ) : null}
-            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">{step.text}</p>
+            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">
+              {scaleText(step.text, factor)}
+            </p>
             {step.warning ? (
               <p className="flex items-start gap-2 text-lg font-bold text-danger">
                 <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}
@@ -264,6 +268,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
               </section>
             ) : null}
 
+            {density === "beginner" ? <TermsHelp key={`termos-${step.id}`} terms={termsIn(step.text)} large /> : null}
             {step.technique ? (
               <details key={step.id} className="group rounded-2xl border-2 border-line bg-surface-2">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 font-display font-bold">

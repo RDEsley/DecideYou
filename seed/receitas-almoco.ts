@@ -208,7 +208,7 @@ export const ALMOCO = [
         { cue: "bacon dourado, com gordura no fundo", timer: 360 },
       ),
       passo(
-        "Junte a linguiça e doure por 8 minutos, virando as rodelas. Se juntar muita gordura, tire e deixe umas 3 colheres.",
+        "Junte a linguiça e doure por 8 minutos, virando as rodelas. Se juntar muita gordura, tire e deixe umas {3 colheres de sopa}.",
         "linguica-de-porco",
         { cue: "linguiça dourada e sem rosa no centro", timer: 480 },
       ),
@@ -223,7 +223,7 @@ export const ALMOCO = [
         { cue: "ovo firme, em pedaços", timer: 120 },
       ),
       passo(
-        "Junte o feijão e misture com cuidado para não amassar. Polvilhe a farinha aos poucos, mexendo, por 2 minutos. Pare quando estiver úmido e solto.",
+        "Junte o feijão e misture com cuidado para não amassar. Polvilhe a farinha aos poucos, mexendo, por 2 minutos. Pare quando estiver úmido e solto, sem empelotar.",
         "feijao-carioca-cozido farinha-de-mandioca",
         {
           cue: "farinha úmida, sem pó no fundo",
@@ -426,7 +426,7 @@ export const ALMOCO = [
       passo(
         "Na véspera, corte a carne em cubos, cubra com água fria e guarde na geladeira por 12 horas. Troque a água 3 ou 4 vezes.",
         "carne-seca",
-        { technique: "dessalgar", mistake: "Pular o molho: não há purê que salve." },
+        { technique: "dessalgar", mistake: "Pular a água da véspera: a carne fica salgada demais." },
       ),
       passo(
         "No dia, ferva um pedacinho por 5 minutos e prove. Deve estar salgado como comida normal. Se ainda estiver salgado demais, ferva a carne por 10 minutos e jogue fora essa água.",
@@ -457,18 +457,18 @@ export const ALMOCO = [
         "Lave a panela de pressão, ponha a mandioca e cubra com água. Feche e, quando chiar, conte 20 minutos. Espere a pressão sair sozinha antes de abrir.",
         "mandioca",
         {
-          cue: "mandioca abrindo em flor",
+          cue: "mandioca se abrindo e desmanchando nas pontas",
           timer: 1200,
           warning: "Mandioca nunca se come crua: cozinhe até ficar bem macia.",
         },
       ),
       passo(
-        "Escorra a mandioca e tire o fio duro do centro. Amasse ainda quente com o leite quente, as 2 colheres de manteiga e o sal, até virar um purê macio.",
+        "Escorra a mandioca e tire o fio duro do centro. Amasse ainda quente com o leite quente, {2 colheres de sopa} de manteiga e o sal, até virar um purê macio.",
         "mandioca leite manteiga#2 sal",
         { mistake: "Deixar esfriar para amassar: ela endurece e empelota." },
       ),
       passo(
-        "Na panela larga, derreta a colher de manteiga em fogo médio. Cozinhe a cebola por 10 minutos, mexendo, até ficar cor de caramelo.",
+        "Na panela larga, derreta mais {1 colher de sopa} de manteiga em fogo médio. Cozinhe a cebola por 10 minutos, mexendo, até ficar cor de caramelo.",
         "manteiga cebola-roxa",
         { cue: "cebola murcha e cor de caramelo", timer: 600, technique: "dourar-cebola" },
       ),
@@ -541,7 +541,7 @@ export const ALMOCO = [
       "Mais leve: metade do leite de coco por água do cozimento.",
     ],
     steps: [
-      passo("Cozinhe a mandioca na pressão, 20 min. Guarde 1 xícara da água.", "mandioca", {
+      passo("Cozinhe a mandioca na pressão, 20 min. Guarde {1 xícara} da água.", "mandioca", {
         cue: "desmanchando no garfo",
         timer: 1200,
         technique: "panela-de-pressao",
@@ -597,14 +597,14 @@ export const ALMOCO = [
         "",
         { warning: "Nunca force a tampa nem ponha a panela debaixo da torneira para apressar." },
       ),
-      passo("Guarde 1 xícara da água do cozimento. Escorra a mandioca e tire o fio duro do centro.", "mandioca"),
+      passo("Guarde {1 xícara} da água do cozimento. Escorra a mandioca e tire o fio duro do centro.", "mandioca"),
       passo(
-        "Bata a mandioca quente com o leite de coco em duas levas, enchendo o copo só até a metade. Deixe a tampa entreaberta, coberta com um pano dobrado. Bata até ficar liso.",
+        "Bata a mandioca quente com o leite de coco em duas vezes, enchendo o copo só até a metade. Deixe a tampa entreaberta, coberta com um pano dobrado. Bata até ficar liso.",
         "mandioca leite-de-coco",
         { warning: "Líquido quente no copo fechado explode: encha só até a metade." },
       ),
       passo(
-        "Tempere o camarão com o limão e metade do sal só na hora de ir para a panela. Aqueça o azeite em fogo alto e doure os camarões por 1 minuto de cada lado, em duas levas. Passe para um prato.",
+        "Tempere o camarão com o limão e metade do sal só na hora de ir para a panela. Aqueça o azeite em fogo alto e doure os camarões por 1 minuto de cada lado, em duas vezes. Passe para um prato.",
         "camarao limao sal azeite",
         { cue: "rosado por fora, formando um C", timer: 120, technique: "ponto-camarao" },
       ),
@@ -812,7 +812,7 @@ export const ALMOCO = [
     ],
     beginner: [
       passo(
-        "Seque o frango com papel. Numa tigela, misture o limão, o alho picado, o açafrão e o sal, e envolva os pedaços. Espere 10 minutos.",
+        "Descasque e pique o alho e esprema o limão. Seque o frango com papel. Numa tigela, misture o limão, o alho, o açafrão e o sal, e envolva os pedaços. Espere 10 minutos.",
         "sobrecoxa-de-frango limao alho curcuma sal",
         { timer: 600, warning: "Açafrão mancha: use colher, não a mão." },
       ),
@@ -822,7 +822,7 @@ export const ALMOCO = [
       ),
       passo("Ponha a água para esquentar numa chaleira.", "agua"),
       passo(
-        "Aqueça o óleo na panela larga em fogo médio-alto por 2 minutos. Deite os pedaços sem amontoar e não mexa por 4 minutos. Vire com o pegador e doure mais 4. Se não couber, faça em duas levas.",
+        "Aqueça o óleo na panela larga em fogo médio-alto por 2 minutos. Deite os pedaços sem amontoar e não mexa por 4 minutos. Vire com o pegador e doure mais 4. Se não couber, faça em duas vezes.",
         "oleo",
         { cue: "crosta dourada que solta sozinha", timer: 480, technique: "selar-frango" },
       ),
@@ -863,7 +863,7 @@ export const ALMOCO = [
     subtitle: "Carne na ponta da faca, com molho encorpado",
     tier: "classic",
     origin: "Rio de Janeiro e São Paulo",
-    whyGood: "Dourar em levas, com panela bem quente, cria o molho: carne amontoada só cozinha.",
+    whyGood: "Dourar em partes, com panela bem quente, cria o molho: carne amontoada só cozinha.",
     meals: ["lunch", "dinner"],
     cuisine: "brasileira",
     difficulty: 1,
@@ -933,7 +933,7 @@ export const ALMOCO = [
         "patinho oleo",
         { cue: "marrom em pelo menos um lado, sem água na panela", timer: 120, technique: "selar-carne" },
       ),
-      passo("Repita com o resto da carne, em mais duas levas. Se amontoar, ela solta água.", "patinho", {
+      passo("Repita com o resto da carne, em mais duas vezes. Se amontoar, ela solta água.", "patinho", {
         cue: "cubos marrons e fundo da panela dourado",
         timer: 240,
       }),
@@ -947,7 +947,7 @@ export const ALMOCO = [
         "patinho tomate shoyu louro agua",
         { cue: "carne macia e molho que cobre a colher", timer: 1200 },
       ),
-      passo("Prove um cubo. Se ainda estiver duro, junte meia xícara de água quente e cozinhe mais 10 minutos.", "", {
+      passo("Prove um cubo. Se ainda estiver duro, junte {0,5 xícara} de água quente e cozinhe mais 10 minutos.", "", {
         cue: "carne macia, que se parte com o garfo",
       }),
       passo(
@@ -1061,7 +1061,7 @@ export const ALMOCO = [
         { cue: "alho levemente dourado", timer: 600 },
       ),
       passo(
-        "Junte 2 conchas de feijão com caldo ao refogado e amasse com as costas da concha até virar um creme.",
+        "Junte {2 conchas} de feijão com caldo ao refogado e amasse com as costas da concha até virar um creme.",
         "sal",
         { cue: "creme grosso, sem grãos inteiros", warning: "Caldo na gordura quente espirra: despeje devagar." },
       ),
@@ -1158,7 +1158,7 @@ export const ALMOCO = [
         },
       ),
       passo(
-        "Incline a panela. Se correr água, deixe mais 2 minutos. Se secou e o grão está duro, junte 3 colheres de água quente e tampe por mais 3.",
+        "Incline a panela. Se correr água, deixe mais 2 minutos. Se secou e o grão está duro, junte {3 colheres de sopa} de água quente e tampe por mais 3.",
         "",
         { cue: "furinhos na superfície e nenhuma água no fundo" },
       ),
@@ -1439,7 +1439,7 @@ export const ALMOCO = [
         "quiabo",
       ),
       passo(
-        "Numa tigela, misture o alho amassado, o limão, o colorau e o sal. Passe em todos os pedaços de frango e espere 15 minutos.",
+        "Descasque e amasse o alho e esprema o limão. Numa tigela, misture o alho, o limão, o colorau e o sal. Passe em todos os pedaços de frango e espere 15 minutos.",
         "coxa-de-frango alho limao colorau sal",
         {
           timer: 900,
@@ -1449,10 +1449,14 @@ export const ALMOCO = [
       ),
       passo("Pique a cebola, os tomates e a cebolinha. Ponha a água para esquentar.", "cebola tomate cebolinha agua"),
       passo(
-        "Aqueça as 2 colheres de óleo na panela larga em fogo médio-alto. Doure o frango por 5 minutos de cada lado, sem amontoar. Vire só quando soltar do fundo.",
+        "Aqueça {2 colheres de sopa} de óleo na panela larga em fogo médio-alto. Ponha o frango com a pele para baixo, sem amontoar, e não mexa por 5 minutos.",
         "coxa-de-frango oleo",
-        { cue: "pele dourada que solta do fundo", timer: 600, technique: "selar-frango" },
+        { cue: "pele dourada que solta do fundo", timer: 300, technique: "selar-frango" },
       ),
+      passo("Vire os pedaços com o pegador e doure o outro lado por mais 5 minutos.", "", {
+        cue: "dourado dos dois lados",
+        timer: 300,
+      }),
       passo("Junte a cebola e o tomate e mexa por 5 minutos, raspando o fundo.", "cebola tomate", {
         cue: "tomate desmanchando e fundo limpo",
         timer: 300,
@@ -1467,7 +1471,7 @@ export const ALMOCO = [
         "quiabo",
       ),
       passo(
-        "Aqueça a colher de óleo na frigideira grande em fogo médio-alto. Espalhe o quiabo numa camada só e mexa pouco, por 6 a 8 minutos.",
+        "Aqueça mais {1 colher de sopa} de óleo na frigideira grande em fogo médio-alto. Espalhe o quiabo numa camada só e mexa pouco, por 6 a 8 minutos.",
         "quiabo oleo#2",
         {
           cue: "dourado nas bordas e sem fio de baba",
@@ -1563,7 +1567,10 @@ export const ALMOCO = [
         "Pique a cebola: corte ao meio pela raiz, tire a casca, faça cortes finos no comprimento e depois atravessados, para saírem cubinhos. Aperte cada dente de alho com o lado da faca, puxe a casca e pique bem miúdo.",
         "cebola alho",
       ),
-      passo("Descasque a cenoura e rale no ralo fino. Amasse o tomate com a mão.", "cenoura tomate-pelado"),
+      passo(
+        "Descasque a cenoura e rale no ralo fino. Amasse o tomate com a mão. Rale o parmesão, se comprou em pedaço.",
+        "cenoura tomate-pelado",
+      ),
       passo(
         "Aqueça o azeite na panela larga em fogo médio. Refogue a cebola e a cenoura por 8 minutos, mexendo de vez em quando, e junte o alho no último minuto.",
         "azeite cebola cenoura alho",
@@ -1571,7 +1578,7 @@ export const ALMOCO = [
       ),
       passo("Aumente o fogo e espalhe a carne no fundo da panela. Não mexa por 4 minutos.", "carne-moida", {
         cue: "sem água na panela e carne marrom",
-        timer: 480,
+        timer: 240,
         technique: "selar-carne",
       }),
       passo(
@@ -1590,17 +1597,21 @@ export const ALMOCO = [
         { cue: "molho grosso, com pontos de gordura na superfície", timer: 1800 },
       ),
       passo(
-        "Quando faltarem 15 minutos, ponha 5 litros de água para ferver na panela grande. Quando ferver com bolhas grandes, junte 1 colher de sopa cheia de sal.",
+        "Quando faltarem 15 minutos, ponha {5 litros} de água para ferver na panela grande. Quando ferver com bolhas grandes, junte {1 colher de sopa} de sal.",
         "",
         { cue: "bolhas grandes que não param" },
       ),
-      passo("Ponha o espaguete e mexa no primeiro minuto. Tire 1 minuto antes do tempo do pacote.", "espaguete", {
-        cue: "al dente, com o molho grudado",
-        timer: 480,
-        technique: "massa-al-dente",
-      }),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Ponha o espaguete e mexa no primeiro minuto. Cozinhe 1 minuto a menos que o tempo do pacote: se ele diz 10, conte 9.",
+        "espaguete",
+        {
+          cue: "macia por fora e firme no centro ao morder",
+          timer: 480,
+          technique: "massa-al-dente",
+        },
+      ),
+      passo(
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),

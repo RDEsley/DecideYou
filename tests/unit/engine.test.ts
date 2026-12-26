@@ -68,7 +68,7 @@ describe("scaleItem nos fatores 0,5 · 1 · 1,5 · 2 · 3 · 4", () => {
   it("ovos viram inteiros e avisam quando a conta não fecha", () => {
     expect(scaleItem(eggs, 1)).toMatchObject({ amount: "3 ovos", note: null });
     expect(scaleItem(eggs, 0.5).amount).toBe("2 ovos");
-    expect(scaleItem(eggs, 0.5).note).toContain("1 gema");
+    expect(scaleItem(eggs, 0.5).note).toBe("a conta exata dá 1 ½, mas 2 funcionam bem");
     expect(scaleItem(eggs, 2)).toMatchObject({ amount: "6 ovos", grams: 300 });
     expect(scaleItem({ ...eggs, quantity: 1 }, 0.25).amount).toBe("1 ovo");
   });

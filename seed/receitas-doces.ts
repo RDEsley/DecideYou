@@ -258,11 +258,11 @@ export const DOCES = [
     ],
     beginner: [
       passo(
-        "Abra os maracujás e tire a polpa com uma colher. Separe umas 4 colheres com sementes para a calda.",
+        "Abra os maracujás e tire a polpa com uma colher. Separe umas {4 colheres de sopa} com sementes para a calda.",
         "maracuja maracuja#2",
       ),
       passo(
-        "Pulse o resto da polpa 3 vezes no liquidificador, sem bater direto: semente triturada amarga. Passe pela peneira, apertando com a colher. Deve dar uns 150 ml de suco.",
+        "Dê 3 toques curtos no liquidificador com o resto da polpa, sem bater direto: semente triturada amarga. Passe pela peneira, apertando com a colher. Deve dar uns {150 ml} de suco.",
         "maracuja",
       ),
       passo("Lave o copo do liquidificador, para não sobrar semente."),
@@ -571,7 +571,7 @@ export const DOCES = [
         { cue: "topo rachado; palito com migalhas úmidas, não massa líquida", timer: 1440, technique: "ponto-bolo" },
       ),
       passo("Deixe esfriar na forma por 30 minutos. Quente, ele desmancha.", "", { timer: 1800 }),
-      passo("Puxe pelo papel, passe para a tábua e corte em 12 pedaços com uma faca limpa e quente."),
+      passo("Puxe pelo papel, passe para a tábua e corte em {12 pedaços} com uma faca limpa e quente."),
     ],
     plating: "Morno, com sorvete de creme.",
     leftovers: "Esfarele sobre iogurte ou sorvete.",

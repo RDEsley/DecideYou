@@ -99,7 +99,7 @@ export const RECIPES_1: SeedRecipe[] = [
     ],
     beginner: [
       passo(
-        "Lave e seque a cebolinha. Junte os talos e corte em rodelinhas bem finas. Corte a manteiga em 6 cubinhos e volte com ela para a geladeira: gelada, ela segura o cozimento.",
+        "Lave e seque a cebolinha. Junte os talos e corte em rodelinhas bem finas. Corte a manteiga em {6 cubinhos} e volte com ela para a geladeira: gelada, ela segura o cozimento.",
         "cebolinha manteiga",
       ),
       passo(
@@ -115,7 +115,7 @@ export const RECIPES_1: SeedRecipe[] = [
         "Com a espátula, mexa devagar e sem parar, desenhando um oito e raspando o fundo e os cantos. A cada minuto, junte mais um cubinho de manteiga. Leva de 3 a 5 minutos. Se os ovos firmarem depressa demais, tire a frigideira do fogo por 10 segundos e continue mexendo.",
         "ovo manteiga",
         {
-          cue: "coalhos pequenos, brilhantes e ainda um pouco moles",
+          cue: "pedacinhos de ovo brilhantes e ainda um pouco moles",
           timer: 240,
           technique: "ovos-fogo-baixo",
           mistake: "Aumentar o fogo para ir mais rápido: o ovo endurece e solta água.",
@@ -361,7 +361,7 @@ export const RECIPES_1: SeedRecipe[] = [
         cue: "molho grosso, que deixa um rastro quando você passa a colher no fundo",
         timer: 600,
       }),
-      passo("Abra 4 covas, quebre os ovos, tampe e cozinhe 5 a 7 min.", "ovo", {
+      passo("Abra {4 covas}, quebre os ovos, tampe e cozinhe 5 a 7 min.", "ovo", {
         cue: "clara toda branca e firme, gema ainda balançando",
         timer: 360,
         warning: "Clara transparente ainda está crua: espere mais um minuto.",
@@ -393,13 +393,13 @@ export const RECIPES_1: SeedRecipe[] = [
         },
       ),
       passo(
-        "Despeje o tomate com o suco, a pitada de açúcar e duas pitadas de sal. Quando borbulhar, baixe o fogo e cozinhe por 10 minutos, mexendo de vez em quando.",
+        "Despeje o tomate com o suco, a pitada de açúcar e {2 pitadas} de sal. Quando borbulhar, baixe o fogo e cozinhe por 10 minutos, mexendo de vez em quando.",
         "tomate-pelado acucar sal",
-        { cue: "molho grosso, que deixa um rastro quando você passa a colher no fundo", timer: 600 },
+        { cue: "molho grosso, que deixa o fundo aparecendo por um instante quando você passa a colher", timer: 600 },
       ),
       passo("Prove o molho com uma colher limpa e acerte o sal agora: depois dos ovos não dá mais para mexer.", "sal"),
       passo(
-        "Com as costas da colher, abra 4 covas no molho. Quebre um ovo por vez numa xícara e escorregue cada um para dentro de uma cova. Tampe e deixe em fogo baixo de 5 a 7 minutos, sem mexer.",
+        "Com as costas da colher, abra {4 covas} no molho. Quebre um ovo por vez numa xícara e escorregue cada um para dentro de uma cova. Tampe e deixe em fogo baixo de 5 a 7 minutos, sem mexer.",
         "ovo",
         {
           cue: "clara toda branca e firme, gema ainda balançando",
@@ -506,7 +506,7 @@ export const RECIPES_1: SeedRecipe[] = [
     ],
     steps: [
       passo(
-        "Tempere o frango com sal e pimenta e sele em levas no óleo quente. Reserve.",
+        "Tempere o frango com sal e pimenta e sele em partes no óleo quente. Reserve.",
         "peito-de-frango sal pimenta-do-reino oleo",
         {
           cue: "dourado por fora, ainda um pouco rosado no meio (termina no molho)",
@@ -576,7 +576,7 @@ export const RECIPES_1: SeedRecipe[] = [
         { cue: "frango branco por dentro ao cortar um cubo maior", timer: 300 },
       ),
       passo(
-        "Desligue o fogo e só então misture o creme de leite. Prove e acerte o sal. Se esfriou, volte ao fogo mínimo por 1 minuto, sem deixar ferver.",
+        "Desligue o fogo e só então misture o creme de leite. Prove e, se estiver sem graça, ponha mais uma pitada de sal. Se esfriou, volte ao fogo mínimo por 1 minuto, sem deixar ferver.",
         "creme-de-leite",
         { cue: "molho rosado, liso e brilhante", mistake: "Ferver depois do creme de leite: ele pode talhar." },
       ),
@@ -667,7 +667,7 @@ export const RECIPES_1: SeedRecipe[] = [
           cue: "bordas bem douradas e líquido transparente ao furar a parte mais grossa",
           timer: 1260,
           technique: "airfryer-sem-lotar",
-          mistake: "Encher o cesto: o frango cozinha no vapor e não doura. Faça em duas levas.",
+          mistake: "Encher o cesto: o frango cozinha no vapor e não doura. Faça em duas vezes.",
         },
       ),
       passo("Descanse 5 min e finalize com coentro e limão.", "coentro", { timer: 300 }),
@@ -692,13 +692,13 @@ export const RECIPES_1: SeedRecipe[] = [
         { timer: 180 },
       ),
       passo(
-        "Tire o excesso de marinada com os dedos e arrume as sobrecoxas no cesto numa camada só, sem encostar uma na outra. Asse por 10 minutos.",
+        "Tire o excesso de marinada com os dedos e arrume as sobrecoxas no cesto numa camada só, sem encostar uma na outra. Asse o primeiro lado por 10 minutos.",
         "sobrecoxa-de-frango",
         {
-          cue: "bordas bem douradas e líquido transparente ao furar a parte mais grossa",
-          timer: 1260,
+          cue: "parte de cima começando a dourar",
+          timer: 600,
           technique: "airfryer-sem-lotar",
-          mistake: "Encher o cesto: o frango cozinha no vapor e não doura. Faça em duas levas.",
+          mistake: "Encher o cesto: o frango cozinha no vapor e não doura. Faça em duas vezes.",
         },
       ),
       passo(

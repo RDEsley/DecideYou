@@ -8,7 +8,7 @@ export const RECIPES_2: SeedRecipe[] = [
     subtitle: "Gema, queijo, guanciale e pimenta. Sem creme de leite.",
     tier: "classic",
     origin: "Clássico romano",
-    whyGood: "O molho é só gema, queijo e a água da massa, emulsionados fora do fogo: cremoso sem creme.",
+    whyGood: "O molho é só gema, queijo e a água da massa, misturados fora do fogo: cremoso sem creme.",
     meals: ["lunch", "dinner"],
     cuisine: "italiana",
     difficulty: 2,
@@ -28,13 +28,12 @@ export const RECIPES_2: SeedRecipe[] = [
           { i: "espaguete", qty: 200, unit: "g", g: 200, imp: "essential", role: "base" },
           {
             i: "sal",
-            qty: null,
-            unit: "a_gosto",
-            g: null,
+            qty: 1,
+            unit: "colher_sopa",
+            g: 3,
             imp: "important",
             role: "seasoning",
-            scales: false,
-            prep: "para a água (1 colher de sopa rasa a cada 2 litros)",
+            prep: "para {2 litros} de água",
           },
         ],
       },
@@ -84,7 +83,7 @@ export const RECIPES_2: SeedRecipe[] = [
       "Metade pecorino, metade parmesão, para um sabor mais suave.",
     ],
     steps: [
-      passo("Ferva água com sal e cozinhe a massa até al dente. Guarde 1 xícara da água.", "espaguete sal", {
+      passo("Ferva água com sal e cozinhe a massa até al dente. Guarde {1 xícara} da água.", "espaguete sal", {
         cue: "macia por fora, com um fio firme no centro ao morder",
         timer: 540,
         technique: "massa-al-dente",
@@ -111,11 +110,11 @@ export const RECIPES_2: SeedRecipe[] = [
         "guanciale pecorino pimenta-do-reino",
       ),
       passo(
-        "Separe as gemas: quebre o ovo, passe a gema de uma metade da casca para a outra e deixe a clara cair numa xícara. Guarde as claras na geladeira para outra receita.",
+        "Separe {3 gemas}, um ovo por vez: quebre o ovo sobre uma xícara, passe a gema de uma metade da casca para a outra e deixe a clara cair. Separe também {1 ovo} para usar com clara e tudo. Guarde as claras na geladeira para outra receita.",
         "gema",
       ),
       passo(
-        "Ponha 2 litros de água na panela grande, tampe e leve ao fogo alto. Espere ferver de verdade, com bolhas grandes, e junte 1 colher de sopa rasa de sal.",
+        "Ponha {2 litros} de água na panela grande, tampe e leve ao fogo alto. Espere ferver de verdade, com bolhas grandes, e junte {1 colher de sopa} de sal.",
         "sal",
         { cue: "bolhas grandes que não param quando você mexe" },
       ),
@@ -129,17 +128,17 @@ export const RECIPES_2: SeedRecipe[] = [
         "gema ovo pecorino pimenta-do-reino",
       ),
       passo(
-        "Ponha o espaguete na água fervendo e empurre com o pegador até afundar todo. Mexa no primeiro minuto. Olhe o tempo do pacote e tire 2 minutos antes.",
+        "Ponha o espaguete na água fervendo e empurre com o pegador até afundar todo. Mexa no primeiro minuto. Olhe o tempo no pacote e cozinhe 2 minutos a menos: se ele diz 10, conte 8.",
         "espaguete",
         { cue: "macia por fora, com um fio firme no centro ao morder", timer: 540, technique: "massa-al-dente" },
       ),
       passo(
-        "Antes de escorrer, mergulhe uma xícara na panela e guarde essa água: ela dá liga ao molho. Depois escorra a massa na pia, sem passar água fria.",
+        "Antes de escorrer, mergulhe uma xícara na panela e guarde {1 xícara} dessa água: ela ajuda o molho a grudar na massa. Depois escorra a massa na pia, sem passar água fria.",
         "",
         { warning: "O vapor queima: vire a panela para longe de você." },
       ),
       passo(
-        "Com o fogo DESLIGADO, junte a massa ao guanciale e mexa por 30 segundos, para esfriar um pouco. Misture 2 colheres da água guardada na tigela dos ovos.",
+        "Com o fogo DESLIGADO, junte a massa ao guanciale e mexa por 30 segundos, para esfriar um pouco. Misture {2 colheres de sopa} da água guardada na tigela dos ovos.",
         "espaguete guanciale gema ovo",
         {
           cue: "molho liso e brilhante que cobre os fios, sem pedacinhos de ovo",
@@ -209,7 +208,7 @@ export const RECIPES_2: SeedRecipe[] = [
         ],
       },
       {
-        title: "Mantecatura",
+        title: "Para dar cremosidade",
         items: [
           { i: "manteiga", qty: 2, unit: "colher_sopa", g: 30, imp: "important", role: "fat", prep: "gelada" },
           { i: "parmesao", qty: 60, unit: "g", g: 60, imp: "important", role: "seasoning", prep: "ralado" },
@@ -463,7 +462,7 @@ export const RECIPES_2: SeedRecipe[] = [
         { cue: "pasta perfumada, sem escurecer", timer: 60, technique: "tostar-especiarias" },
       ),
       passo(
-        "Junte o tomate e o grão-de-bico, com meia colher de chá de sal. Quando borbulhar, baixe o fogo e cozinhe por 10 minutos, mexendo às vezes para não grudar.",
+        "Junte o tomate e o grão-de-bico, com {0,5 colher de chá} de sal. Quando borbulhar, baixe o fogo e cozinhe por 10 minutos, mexendo às vezes para não grudar.",
         "tomate-pelado grao-de-bico-cozido sal",
         { cue: "molho engrossado, gordura começando a brilhar na superfície", timer: 600 },
       ),
@@ -472,7 +471,10 @@ export const RECIPES_2: SeedRecipe[] = [
         "leite-de-coco espinafre",
         { cue: "espinafre murcho e molho cremoso, cor laranja", timer: 180 },
       ),
-      passo("Desligue o fogo e esprema o limão, segurando as sementes com a mão. Prove e acerte o sal.", "limao sal"),
+      passo(
+        "Desligue o fogo e esprema o limão, segurando as sementes com a mão. Prove e, se estiver sem graça, ponha mais uma pitada de sal.",
+        "limao sal",
+      ),
       passo("Pique o coentro, espalhe por cima e sirva com arroz branco.", "coentro"),
     ],
     plating:
@@ -709,7 +711,7 @@ export const RECIPES_2: SeedRecipe[] = [
         "tomate manjericao",
       ),
       passo(
-        "Na tigela, misture o tomate, o sal, a pimenta, quase todo o manjericão e 2 colheres do azeite. Deixe parado por 10 minutos para soltar o suco.",
+        "Na tigela, misture o tomate, o sal, a pimenta, quase todo o manjericão e {2 colheres de sopa} do azeite. Deixe parado por 10 minutos para soltar o suco.",
         "tomate sal manjericao azeite pimenta-do-reino",
         { timer: 600 },
       ),

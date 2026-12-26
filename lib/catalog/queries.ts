@@ -59,7 +59,12 @@ export async function listPublishedRecipes(): Promise<ListedRecipe[]> {
     .orderBy(asc(s.recipe.title));
 }
 
+/** Inteiros por natureza: "½ gema" não ajuda ninguém. */
+const WHOLE = new Set(["gema", "louro", "canela-em-pau"]);
+
 export type RecipeIngredientView = {
+  slug: string;
+  whole: boolean;
   id: string;
   name: string;
   namePlural: string | null;
@@ -140,7 +145,9 @@ export async function loadRecipe(slug: string) {
     quantityG: ri.quantityG,
     scales: ri.scales,
     metric: ing.defaultUnit === "ml" ? "ml" : "g",
+    slug: ing.slug,
     isEgg: ing.slug === "ovo",
+    whole: WHOLE.has(ing.slug),
     prepNote: ri.prepNote,
     importance: ri.importance,
     ingredientId: ri.ingredientId,

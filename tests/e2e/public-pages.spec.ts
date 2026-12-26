@@ -172,3 +172,30 @@ test("no celular, nenhuma página pública rola para o lado", async ({ page }) =
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBe(0);
   }
 });
+
+test("rodapé: compartilhar o app mostra WhatsApp e copiar link no PC", async ({ page, isMobile }) => {
+  test.skip(isMobile, "no celular abre o menu do aparelho");
+  await page.goto("/termos", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Compartilhar o app" }).click();
+  const sheet = page.getByRole("dialog", { name: "Compartilhar o app" });
+  await expect(sheet.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=/);
+  await expect(sheet.getByRole("button", { name: "Copiar link" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+});
+
+test("celular: convite para instalar aparece uma vez e respeita o “Agora não”", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "o convite é só do celular");
+  await page.goto("/termos", { waitUntil: "networkidle" });
+  // O navegador de teste não oferece instalação: simula o aviso do Chrome.
+  const offer = () => page.evaluate(() => window.dispatchEvent(new Event("beforeinstallprompt", { cancelable: true })));
+  await offer();
+  const invite = page.getByRole("region", { name: "Instalar o app" });
+  await expect(invite).toBeVisible({ timeout: 10_000 });
+  await invite.getByRole("button", { name: "Agora não" }).click();
+  await expect(invite).toBeHidden();
+  await page.reload({ waitUntil: "networkidle" });
+  await offer();
+  await page.waitForTimeout(6500);
+  await expect(invite).toBeHidden();
+});

@@ -25,6 +25,8 @@ describe("recipeJsonLd", () => {
               scales: true,
               metric: "g",
               isEgg: false,
+              slug: "farinha-de-trigo",
+              whole: false,
               prepNote: null,
               importance: "essential",
               ingredientId: "a",

@@ -3,11 +3,22 @@
 import { ArrowRightLeft, TriangleAlert } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
 import type { RecipeIngredientView } from "@/lib/catalog/queries";
-import { scaleItem } from "@/lib/engine/porcoes";
+import { scaleItem, scaleText } from "@/lib/engine/porcoes";
+import { homeMeasure } from "@/lib/kitchen/medidas";
 import type { LineOutcome, SwapInfo } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
 
-export type DescribedLine = { amount: string; metric: string | null; name: string; prep: string; note: string | null };
+export type DescribedLine = {
+  amount: string;
+  metric: string | null;
+  name: string;
+  prep: string;
+  note: string | null;
+  /** "200 g de espaguete", mas "2 cebolas". */
+  of: boolean;
+  /** A mesma quantidade em medida de casa ("1 lata"), quando ajuda. */
+  home: string | null;
+};
 
 /** "2 xícaras de Arroz" lê mal: no meio da frase, só a primeira letra desce (Queijo Minas → queijo Minas). */
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -21,16 +32,46 @@ export function describeLine(item: RecipeIngredientView, factor: number, swap?: 
   else if (item.isEgg)
     name = ""; // "3 ovos" já diz o nome
   else if (item.unit === "un" && count >= 1.75 && item.namePlural) name = item.namePlural;
-  const prep = !item.prepNote ? "" : swap ? ` (mesmo preparo: ${item.prepNote})` : `, ${item.prepNote}`;
-  return { amount: scaled.amount, metric: scaled.metric, name: lowerFirst(name), prep, note: scaled.note };
+  const note = item.prepNote && scaleText(item.prepNote, item.scales ? factor : 1);
+  const prep = !note ? "" : swap ? ` (mesmo preparo: ${note})` : `, ${note}`;
+  // O peso da troca é outro ingrediente: a medida de casa não valeria.
+  const home = swap ? null : homeMeasure(item, { grams: scaled.grams, ml: item.unit === "ml" ? count : null });
+  return {
+    amount: scaled.amount,
+    // No sal da água da massa, o peso é só o que o macarrão absorve: mostrar confundiria.
+    metric: item.slug === "sal" && /água/.test(item.prepNote ?? "") ? null : scaled.metric,
+    name: lowerFirst(name),
+    prep,
+    note: scaled.note,
+    of: item.unit !== "un",
+    home,
+  };
 }
 
 export function LineText({ line }: { line: DescribedLine }) {
+  const toTaste = line.amount === "a gosto";
+  const exact = toTaste || line.amount === "1 pitada";
   return (
     <>
-      <strong className="font-bold">{line.amount}</strong>
-      {line.metric ? <span className="text-muted"> ({line.metric})</span> : null} {line.name}
+      {toTaste ? (
+        <>
+          <span className="inline-block first-letter:uppercase">{line.name}</span>{" "}
+          <strong className="font-bold">a gosto</strong>
+        </>
+      ) : (
+        <>
+          <strong className="font-bold">{line.amount}</strong>
+          {line.metric ? <span className="text-muted"> ({line.metric})</span> : null} {line.of ? "de " : ""}
+          {line.name}
+        </>
+      )}
       {line.prep ? <span className="text-muted">{line.prep}</span> : null}
+      {line.home ? (
+        <span className="block text-sm text-muted">
+          {exact ? "" : "Mais ou menos "}
+          {line.home}
+        </span>
+      ) : null}
     </>
   );
 }
