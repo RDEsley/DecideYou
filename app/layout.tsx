@@ -4,6 +4,7 @@ import { UpdateCheck } from "@/components/pwa/update-check";
 import { BRAND } from "@/lib/brand";
 import { INSTALL_SCRIPT } from "@/lib/install";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
+import { ACCOUNT_SCRIPT } from "@/lib/account-hint";
 import "./globals.css";
 
 const baloo = Baloo_2({
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${baloo.variable} ${nunito.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INSTALL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ACCOUNT_SCRIPT + INSTALL_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col">
         {children}

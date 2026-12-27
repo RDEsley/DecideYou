@@ -8,7 +8,7 @@ function open() {
     .map((i) => `<p data-step="${i}" ${i ? "hidden" : ""}></p>`)
     .join("")}<button data-go="-1" disabled></button><button data-go="1"><span></span></button></div>`;
   const root = document.getElementById("r")!;
-  const code = previewScript("carbonara", "beginner", { servings: 2, missing: ["sal"] });
+  const code = previewScript("carbonara", { servings: 2, missing: ["sal"] });
   new Function("root", code.replace("document.currentScript.parentElement", "root"))(root);
   return {
     hidden: root.hasAttribute("data-resume"),
@@ -51,6 +51,11 @@ describe("previewScript", () => {
 
   it.each([{ servings: 4 }, { density: "expert" as const }, { step: 3 }])("se esconde ao retomar %o", (change) => {
     saveSession("carbonara", { ...session, ...change });
+    expect(open().hidden).toBe(true);
+  });
+
+  it("se esconde quando o aparelho usa o modo Já cozinho", () => {
+    localStorage.setItem("decideyou:density", "expert");
     expect(open().hidden).toBe(true);
   });
 

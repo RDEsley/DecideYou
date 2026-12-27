@@ -17,6 +17,7 @@ const RATINGS = ["Ruim", "Mais ou menos", "Bom", "Muito bom", "Incrível"];
 
 export function CookFinish({
   recipe,
+  account,
   userId,
   diaryMeal,
   servings,
@@ -26,6 +27,8 @@ export function CookFinish({
   onDone,
 }: {
   recipe: { id: string; items: RecipeIngredientView[]; platingTip: string | null };
+  /** A sessão ainda está sendo lida, ou não deu para ler: convidar a criar conta seria engano. */
+  account: "checking" | "ready" | "failed";
   userId: string | null;
   diaryMeal: MealCode | null;
   servings: number;
@@ -89,6 +92,12 @@ export function CookFinish({
             Voltar para Hoje
           </ButtonLink>
         </div>
+      ) : account !== "ready" ? (
+        <Alert tone={account === "failed" ? "error" : "info"}>
+          {account === "failed"
+            ? "Não consegui abrir sua conta para salvar no histórico. Recarregue a página: seu preparo está guardado neste aparelho."
+            : "Abrindo sua conta para salvar no histórico…"}
+        </Alert>
       ) : !userId ? (
         <div className="space-y-4 rounded-card bg-surface p-5 text-center cartoon">
           <p className="text-lg">Crie uma conta para guardar seu histórico e receber sugestões do seu gosto.</p>

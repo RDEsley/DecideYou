@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
+import { markAccount, OWNER_KEY } from "@/lib/account-hint";
 import { clearAllSessions } from "@/lib/kitchen/cook-session";
 import { flushOutbox } from "@/lib/kitchen/outbox";
 import { flushChecks } from "@/lib/planning/check-queue";
 
-const OWNER_KEY = "decideyou:owner";
 const SAVE_DELAY_MS = 3000;
 
 /** Apaga o que este aparelho guardou da pessoa: receitas em andamento e páginas (têm despensa e alergias). */
@@ -31,6 +31,7 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
 
   useEffect(() => {
     const owner = userId ?? "guest";
+    markAccount(userId !== null);
     let active = true;
     (async () => {
       const before = localStorage.getItem(OWNER_KEY);

@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, ArrowLeft, ArrowRight, BellRing, ChevronDown, Timer, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   ConflictNotice,
   ConflictReason,
@@ -9,6 +9,7 @@ import {
   LineText,
   MissingHint,
 } from "@/components/recipe/ingredient-line";
+import { PersonalNotice, usePersonal } from "@/components/recipe/personal";
 import { TermsHelp } from "@/components/recipe/beginner-help";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
@@ -24,9 +25,9 @@ import {
   saveSession,
   type CookSession,
 } from "@/lib/kitchen/cook-session";
+import { onStoredDensity, readStoredDensity } from "@/lib/kitchen/density";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
-import type { MealCode } from "@/lib/preferences/options";
 import { CookFinish } from "./cook-finish";
 import { useTimers, useWakeLock } from "./use-cook-helpers";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -41,11 +42,8 @@ export type CookModeProps = {
     steps: Record<"beginner" | "expert", RecipeStepView[]>;
     platingTip: string | null;
   };
+  /** Trocas genéricas. As da pessoa, com alergias e despensa, chegam depois (ver personal.tsx). */
   swapPlan: SwapPlan;
-  density: "beginner" | "expert" | null;
-  userId: string | null;
-  /** Refeição sugerida para o diário; null = pessoa não usa metas. */
-  diaryMeal: MealCode | null;
   /** Ingredientes básicos (sal, óleo…) não entram na pergunta "o que acabou?". */
   basicIds: string[];
 };
@@ -66,8 +64,8 @@ function stepTitle(index: number, total: number, servings: number) {
  * Prévia que vem pronta do servidor, com os passos e os botões já funcionando (ver `previewScript`).
  * O script mexe no HTML antes do React, por isso os avisos de diferença ficam desligados aqui.
  */
-function Preview({ recipe, density: saved, swapPlan }: CookModeProps) {
-  const density = saved ?? "beginner";
+function Preview({ recipe, swapPlan }: CookModeProps) {
+  const density = "beginner";
   const steps = recipe.steps[density];
   const fresh = { servings: recipe.baseServings, missing: swapPlan.initialMissing };
   if (!steps.length) return <Skeleton className="flex-1" />;
@@ -78,18 +76,16 @@ function Preview({ recipe, density: saved, swapPlan }: CookModeProps) {
         {steps.map((step, i) => (
           <div key={step.id} data-step={i} hidden={i > 0} className="space-y-5" suppressHydrationWarning>
             <h1 className={STEP_TITLE}>{stepTitle(i, steps.length, recipe.baseServings)}</h1>
-            {i === 0 ? (
-              <ConflictNotice items={recipe.items} conflicts={swapPlan.conflicts} swapped={() => false} />
-            ) : null}
             <p className={STEP_TEXT}>{scaleText(step.text, 1)}</p>
             <StepNotes step={step} density={density} />
+            <PersonalNotice />
           </div>
         ))}
       </main>
       <div className={cn(BOTTOM_BAR, "group-data-resume/preview:invisible")}>
         <StepNav index={0} total={steps.length} />
       </div>
-      <script dangerouslySetInnerHTML={{ __html: previewScript(recipe.slug, density, fresh) }} />
+      <script dangerouslySetInnerHTML={{ __html: previewScript(recipe.slug, fresh) }} />
     </div>
   );
 }
@@ -178,15 +174,25 @@ function CookHeader({
   );
 }
 
-function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, basicIds }: CookModeProps) {
+function Cooking({ recipe, swapPlan: generic, basicIds }: CookModeProps) {
+  const { personal, pending } = usePersonal();
+  const swapPlan = personal?.swapPlan ?? generic;
+  const stored = useSyncExternalStore(onStoredDensity, readStoredDensity, () => null);
   const [session, setSession] = useState<Omit<CookSession, "savedAt">>(() => {
     const saved = loadSession(recipe.slug);
     if (saved) return { ...saved, step: Math.max(0, saved.step) };
-    return { servings: recipe.baseServings, step: 0, swaps: {}, missing: swapPlan.initialMissing, timers: [] };
+    return {
+      servings: recipe.baseServings,
+      step: 0,
+      swaps: {},
+      missing: swapPlan.initialMissing,
+      autoMissing: true,
+      timers: [],
+    };
   });
   const [closed, setClosed] = useState(false);
   const { timers, swaps, missing, servings } = session;
-  const density = session.density ?? savedDensity ?? "beginner";
+  const density = session.density ?? personal?.density ?? stored ?? "beginner";
   const factor = factorFor(servings, recipe.baseServings);
   const steps = recipe.steps[density];
   const total = steps.length;
@@ -194,6 +200,12 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
   const index = Math.min(session.step, total);
   const step = steps[index];
   const finished = index >= total;
+  // Os dados da pessoa chegaram com a tela já em uso: marca o que falta e avisa no passo em que ela está.
+  const [arrived, setArrived] = useState<{ data: typeof personal; index: number }>({ data: null, index: 0 });
+  if (personal && personal !== arrived.data) {
+    setArrived({ data: personal, index: arrived.data ? arrived.index : index });
+    if (session.autoMissing) setSession({ ...session, missing: swapPlan.initialMissing, autoMissing: false });
+  }
   const { now, unlockSound } = useTimers(timers);
   const heading = useRef<HTMLHeadingElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
@@ -213,7 +225,8 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
 
   function go(delta: number) {
     moved.current = true;
-    setSession((s) => ({ ...s, step: Math.min(total, Math.max(0, Math.min(total, s.step) + delta)) }));
+    // Trava o modo: se o perfil chegar depois com outro, a contagem de passos mudaria no meio do preparo.
+    setSession((s) => ({ ...s, density, step: Math.min(total, Math.max(0, Math.min(total, s.step) + delta)) }));
   }
 
   function startTimer(id: string, seconds: number) {
@@ -243,6 +256,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
     setSwap(lineId, null);
     setSession((s) => ({
       ...s,
+      autoMissing: false,
       missing: s.missing.includes(lineId) ? s.missing.filter((m) => m !== lineId) : [...s.missing, lineId],
     }));
   }
@@ -273,8 +287,9 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         {finished || !step ? (
           <CookFinish
             recipe={recipe}
-            userId={userId}
-            diaryMeal={diaryMeal}
+            account={pending ? "checking" : personal ? "ready" : "failed"}
+            userId={personal?.userId ?? null}
+            diaryMeal={personal?.diaryMeal ?? null}
             servings={servings}
             swaps={swaps}
             pantryItems={recipe.items.filter((i) => !missing.includes(i.id) && !basicIds.includes(i.ingredientId))}
@@ -286,7 +301,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             <h1 ref={heading} tabIndex={-1} className={STEP_TITLE}>
               {stepTitle(index, total, servings)}
             </h1>
-            {index === 0 ? (
+            {index === 0 || index === arrived.index ? (
               <ConflictNotice
                 items={recipe.items}
                 conflicts={swapPlan.conflicts}
@@ -295,6 +310,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             ) : null}
             <p className={STEP_TEXT}>{scaleText(step.text, factor)}</p>
             <StepNotes step={step} density={density} />
+            <PersonalNotice />
             {step.timerSeconds ? (
               <Button
                 variant="secondary"

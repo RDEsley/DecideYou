@@ -13,24 +13,23 @@ import {
   TIER_LABEL,
 } from "@/components/recipe/recipe-meta";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getRecipe } from "@/lib/catalog/queries";
+import { getRecipe, type RecipeView } from "@/lib/catalog/queries";
 import { STATUS_LABEL } from "@/lib/engine/catalogo";
 import { ALLERGEN_NAME } from "@/lib/engine/faltas";
-import { Pwa } from "@/components/pwa/pwa";
-import { isFavorite } from "@/lib/kitchen/history";
+import { PersonalProvider } from "@/components/recipe/personal";
+import { PersonalLoader } from "@/components/recipe/personal-loader";
 import { swapPlanFor } from "@/lib/kitchen/swaps";
-import { getDensity } from "@/lib/preferences/repo";
 import { recipeJsonLd } from "@/lib/catalog/json-ld";
-import { servings } from "@/lib/validators/planning";
+import { RECIPE_SLUG, recipeParams } from "@/lib/catalog/static-params";
 import { RecipeBackLink } from "@/components/recipe/recipe-origin";
 import { BRAND } from "@/lib/brand";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const SLUG = /^[a-z0-9-]{1,80}$/;
+export const generateStaticParams = recipeParams;
 
 export async function generateMetadata({ params }: PageProps<"/receita/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const recipe = SLUG.test(slug) ? await getRecipe(slug) : null;
+  const recipe = RECIPE_SLUG.test(slug) ? await getRecipe(slug) : null;
   if (!recipe || recipe.status !== "published") return { title: "Receita" };
   const description = recipe.whyGood ?? recipe.subtitle ?? undefined;
   const image = recipe.imageUrl ?? "/brand/og-image.png";
@@ -52,36 +51,39 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
   };
 }
 
-export default function RecipePage({ params, searchParams }: PageProps<"/receita/[slug]">) {
+/** Sem <Suspense> em volta: com ele, o HTML pronto sairia escondido atrás do esqueleto até um script rodar. */
+export default async function RecipePage({ params }: PageProps<"/receita/[slug]">) {
+  const { slug } = await params;
+  const recipe = RECIPE_SLUG.test(slug) ? await getRecipe(slug) : null;
+  if (!recipe) notFound();
   return (
     <main className="mx-auto max-w-6xl space-y-4 px-4 pt-4 pb-8">
       <RecipeBackLink />
-      <Suspense fallback={<Skeleton className="h-[70vh]" />}>
-        <Recipe params={params} searchParams={searchParams} />
-      </Suspense>
+      {recipe.status === "published" ? (
+        <RecipeArticle recipe={recipe} />
+      ) : (
+        <Suspense fallback={<Skeleton className="h-[70vh]" />}>
+          <Draft recipe={recipe} />
+        </Suspense>
+      )}
     </main>
   );
 }
 
-async function Recipe({ params, searchParams }: PageProps<"/receita/[slug]">) {
-  const user = await getCurrentUser(); // headers() antes do banco
-  const [{ slug }, { porcoes }] = await Promise.all([params, searchParams]);
-  if (!SLUG.test(slug)) notFound();
-  const recipe = await getRecipe(slug);
-  if (!recipe) notFound();
+/** Fora de "publicada", só admin vê (pré-visualização da curadoria). */
+async function Draft({ recipe }: { recipe: NonNullable<RecipeView> }) {
+  const user = await getCurrentUser();
+  if (user?.role !== "admin") notFound();
+  return <RecipeArticle recipe={recipe} />;
+}
+
+/** Igual para todos, para sair pronta da CDN. O que é da pessoa entra pelo PersonalLoader. */
+async function RecipeArticle({ recipe }: { recipe: NonNullable<RecipeView> }) {
   const isPreview = recipe.status !== "published";
-  // Fora de "publicada", só admin vê (pré-visualização da curadoria).
-  if (isPreview && user?.role !== "admin") notFound();
-  const [density, favorite, swapPlan] = await Promise.all([
-    user ? getDensity(user.id) : null,
-    user ? isFavorite(user.id, recipe.id) : false,
-    swapPlanFor(
-      user?.id ?? null,
-      recipe.groups.flatMap((g) => g.items),
-    ),
-  ]);
-  const asked = servings.safeParse(Number(porcoes));
-  const initialServings = asked.success ? asked.data : recipe.baseServings;
+  const swapPlan = await swapPlanFor(
+    null,
+    recipe.groups.flatMap((g) => g.items),
+  );
   const diets = recipe.dietTagsComputed.filter((d) => DIET_LABEL[d]);
 
   return (
@@ -160,32 +162,31 @@ async function Recipe({ params, searchParams }: PageProps<"/receita/[slug]">) {
         </div>
       </header>
 
-      <Pwa userId={user?.id ?? null} savePaths={[`/receita/${slug}`, `/cozinhar/${slug}`]} />
-      <RecipeBody
-        key={initialServings}
-        initialServings={initialServings}
-        recipeId={recipe.id}
-        title={recipe.title}
-        slug={slug}
-        favorite={favorite}
-        baseServings={recipe.baseServings}
-        groups={recipe.groups}
-        utensils={recipe.utensils}
-        seasonings={recipe.seasonings}
-        variations={recipe.variations}
-        steps={recipe.steps}
-        platingTip={recipe.platingTip}
-        pairings={recipe.pairings}
-        leftoversNote={recipe.leftoversNote}
-        storageNote={recipe.storageNote}
-        safetyNote={recipe.safetyNote}
-        nutrition={recipe.nutrition}
-        initialDensity={density}
-        loggedIn={Boolean(user)}
-        canPlan={Boolean(user) && !isPreview}
-        mealTypes={recipe.mealTypes}
-        swapPlan={swapPlan}
-      />
+      <PersonalProvider>
+        <RecipeBody
+          recipeId={recipe.id}
+          title={recipe.title}
+          slug={recipe.slug}
+          baseServings={recipe.baseServings}
+          groups={recipe.groups}
+          utensils={recipe.utensils}
+          seasonings={recipe.seasonings}
+          variations={recipe.variations}
+          steps={recipe.steps}
+          platingTip={recipe.platingTip}
+          pairings={recipe.pairings}
+          leftoversNote={recipe.leftoversNote}
+          storageNote={recipe.storageNote}
+          safetyNote={recipe.safetyNote}
+          nutrition={recipe.nutrition}
+          published={!isPreview}
+          mealTypes={recipe.mealTypes}
+          swapPlan={swapPlan}
+        />
+        <Suspense fallback={null}>
+          <PersonalLoader recipe={recipe} />
+        </Suspense>
+      </PersonalProvider>
     </article>
   );
 }

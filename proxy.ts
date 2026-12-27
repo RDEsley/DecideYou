@@ -5,25 +5,13 @@ import { NextResponse, type NextRequest } from "next/server";
  * Checagem otimista: sem cookie de sessão, nem tenta renderizar a área logada.
  * A autorização de verdade acontece no servidor (lib/auth/session.ts) em cada página e ação.
  */
-const PROTECTED = [
-  "/hoje",
-  "/boas-vindas",
-  "/decidir",
-  "/despensa",
-  "/favoritos",
-  "/compras",
-  "/plano",
-  "/metas",
-  "/perfil",
-  "/admin",
-];
 const AUTH_PAGES = ["/entrar", "/cadastrar"];
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = Boolean(getSessionCookie(request));
 
-  if (!hasSession && PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+  if (!hasSession && !AUTH_PAGES.includes(pathname)) {
     const url = new URL("/entrar", request.url);
     url.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(url);
@@ -36,8 +24,23 @@ export function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
+/**
+ * Só a área logada e as telas de entrada passam por aqui: página pública sai direto da CDN, sem esperar o servidor
+ * ligar (D-055). Página nova que exija conta entra nesta lista.
+ */
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icon|apple-icon|manifest|images|.*\\.(?:svg|png|webp|avif|jpg)$).*)",
+    "/hoje/:path*",
+    "/boas-vindas/:path*",
+    "/decidir/:path*",
+    "/despensa/:path*",
+    "/favoritos/:path*",
+    "/compras/:path*",
+    "/plano/:path*",
+    "/metas/:path*",
+    "/perfil/:path*",
+    "/admin/:path*",
+    "/entrar",
+    "/cadastrar",
   ],
 };

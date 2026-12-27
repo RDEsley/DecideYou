@@ -14,10 +14,12 @@ import {
   Utensils,
 } from "lucide-react";
 import Link from "next/link";
-import { useId, useMemo, useState, useSyncExternalStore } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { setDensityAction } from "@/app/(app)/actions";
 import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries";
 import { loadSession, saveSession, stepInOtherMode } from "@/lib/kitchen/cook-session";
+import { onStoredDensity, readStoredDensity, storeDensity, type Density } from "@/lib/kitchen/density";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleText, scaleWarning } from "@/lib/engine/porcoes";
 import { termsByStep } from "@/lib/kitchen/glossario";
@@ -25,22 +27,18 @@ import { WHAT_IS } from "@/lib/kitchen/medidas";
 import { useServerUpdate } from "@/lib/hooks/use-server-update";
 import { cn } from "@/lib/utils";
 import { RecipePlanning } from "@/components/planning/recipe-planning";
-import { buttonClasses } from "@/components/ui/button";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { MeasureGuide, TermsHelp } from "./beginner-help";
 import { FavoriteButton } from "./favorite-button";
+import { ACCOUNT_ONLY, PersonalNotice, usePersonal } from "./personal";
 import { ShareButton } from "./share-button";
 import { ConflictNotice, ConflictReason, describeLine, LineText, MissingHint } from "./ingredient-line";
-
-type Density = "beginner" | "expert";
 
 export type RecipeBodyProps = {
   title: string;
   recipeId: string;
   slug: string;
-  favorite: boolean;
   baseServings: number;
-  /** Porções já ajustadas no link (vem do plano e do histórico). */
-  initialServings: number;
   groups: { title: string; items: RecipeIngredientView[] }[];
   utensils: string[];
   seasonings: { label: string; why: string; upgrade: boolean }[];
@@ -61,32 +59,14 @@ export type RecipeBodyProps = {
     sodiumMg: number;
     missingCount: number;
   };
-  initialDensity: Density | null;
-  loggedIn: boolean;
-  /** Logado e receita publicada. */
-  canPlan: boolean;
+  published: boolean;
   mealTypes: string[];
+  /** Trocas genéricas, sem despensa nem alergia. As da pessoa chegam depois (ver personal.tsx). */
   swapPlan: SwapPlan;
 };
 
 /** No celular as duas colunas viram uma só: o preparo vem logo depois dos ingredientes, e a leitura extra (`order-1`) fica no fim. */
 const COLUMN = "max-lg:contents lg:flex lg:flex-col lg:gap-6";
-
-const DENSITY_KEY = "decideyou:density";
-
-function subscribeStorage(onChange: () => void) {
-  window.addEventListener("storage", onChange);
-  return () => window.removeEventListener("storage", onChange);
-}
-
-function readStoredDensity(): Density | null {
-  try {
-    const saved = localStorage.getItem(DENSITY_KEY);
-    return saved === "beginner" || saved === "expert" ? saved : null;
-  } catch {
-    return null; // armazenamento bloqueado no navegador
-  }
-}
 
 /** "Alho, Sal": o mesmo ingrediente em duas linhas aparece uma vez só. */
 function namesIn(step: RecipeStepView, items: readonly RecipeIngredientView[]) {
@@ -98,24 +78,44 @@ function formatTimer(seconds: number) {
   return m >= 60 ? `${Math.floor(m / 60)} h ${m % 60 ? `${m % 60} min` : ""}`.trim() : `${m} min`;
 }
 
+/**
+ * Porções pedidas no link (vêm do plano, do histórico e de quem compartilhou). Lidas no navegador, porque a página
+ * pronta é a mesma para qualquer link.
+ */
+function ServingsFromLink({ onChange }: { onChange: (servings: number | null) => void }) {
+  const asked = useSearchParams().get("porcoes");
+  const applied = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    // A tela guardada volta com o que a pessoa escolheu: o mesmo link só vale uma vez.
+    if (applied.current === asked) return;
+    applied.current = asked;
+    const n = Number(asked);
+    onChange(asked && Number.isInteger(n) && n >= MIN_SERVINGS && n <= MAX_SERVINGS ? n : null);
+  }, [asked, onChange]);
+  return null;
+}
+
 export function RecipeBody(p: RecipeBodyProps) {
-  const [servings, setServings] = useState(p.initialServings);
+  const { personal, pending } = usePersonal();
+  const userId = personal?.userId ?? null;
+  const swapPlan = personal?.swapPlan ?? p.swapPlan;
+  const [servings, setServings] = useState(p.baseServings);
   const [chosen, setChosen] = useState<Density | null>(null);
-  const stored = useSyncExternalStore(subscribeStorage, readStoredDensity, () => null);
-  // Escolha na tela > perfil (logado) > aparelho (visitante) > iniciante.
-  const density: Density = chosen ?? p.initialDensity ?? (p.loggedIn ? null : stored) ?? "beginner";
-  const [missing, setMissing] = useState<Set<string>>(() => new Set(p.swapPlan.initialMissing));
+  const stored = useSyncExternalStore(onStoredDensity, readStoredDensity, () => null);
+  // Escolha na tela > perfil (logado) > aparelho > iniciante.
+  const density: Density = chosen ?? personal?.density ?? stored ?? "beginner";
+  const [missing, setMissing] = useState<Set<string>>(() => new Set(swapPlan.initialMissing));
   const [accepted, setAccepted] = useState<Map<string, SwapInfo>>(new Map());
-  // A despensa mudou: remarca o que falta. Se voltou igual, as escolhas da pessoa ficam.
-  useServerUpdate(p.swapPlan.initialMissing.join(), false, () => {
-    setMissing(new Set(p.swapPlan.initialMissing));
+  // A despensa chegou ou mudou: remarca o que falta. Se voltou igual, as escolhas da pessoa ficam.
+  useServerUpdate(swapPlan.initialMissing.join(), false, () => {
+    setMissing(new Set(swapPlan.initialMissing));
     setAccepted(new Map());
   });
   const allItems = p.groups.flatMap((g) => g.items);
   const steps = p.steps[density];
-  const blockedLines = allItems.filter((i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "blocked");
+  const blockedLines = allItems.filter((i) => missing.has(i.id) && swapPlan.outcomes[i.id]?.kind === "blocked");
   const toBuy = allItems.filter(
-    (i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "swap_buy" && !accepted.has(i.id),
+    (i) => missing.has(i.id) && swapPlan.outcomes[i.id]?.kind === "swap_buy" && !accepted.has(i.id),
   );
 
   // O que falta de verdade: opcional fica de fora e troca que já está em casa não se compra.
@@ -140,14 +140,8 @@ export function RecipeBody(p: RecipeBodyProps) {
 
   function chooseDensity(d: Density) {
     setChosen(d);
-    if (p.loggedIn) void setDensityAction(d).catch(() => {});
-    else {
-      try {
-        localStorage.setItem(DENSITY_KEY, d);
-      } catch {
-        // sem espaço: vale só nesta tela
-      }
-    }
+    storeDensity(d);
+    if (userId) void setDensityAction(d).catch(() => {});
   }
 
   /** Leva porções, trocas e faltas para o modo cozinha; mantém o passo e os timers se já tinha começado. */
@@ -159,6 +153,7 @@ export function RecipeBody(p: RecipeBodyProps) {
       density,
       swaps: Object.fromEntries(accepted),
       missing: [...missing],
+      autoMissing: pending,
       step: stepInOtherMode(previous?.step ?? 0, before, steps.length),
       timers: previous?.timers ?? [],
     });
@@ -166,7 +161,10 @@ export function RecipeBody(p: RecipeBodyProps) {
 
   return (
     <div className="space-y-6">
-      <ConflictNotice items={allItems} conflicts={p.swapPlan.conflicts} swapped={(id) => accepted.has(id)} />
+      <Suspense fallback={null}>
+        <ServingsFromLink onChange={(n) => setServings(n ?? p.baseServings)} />
+      </Suspense>
+      <ConflictNotice items={allItems} conflicts={swapPlan.conflicts} swapped={(id) => accepted.has(id)} />
       <div className="flex flex-wrap gap-3">
         {/* <a> de propósito: o carregamento completo passa pelo service worker e funciona sem internet. */}
         <a
@@ -176,7 +174,13 @@ export function RecipeBody(p: RecipeBodyProps) {
         >
           <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
         </a>
-        {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} version={p.swapPlan} /> : null}
+        {personal?.userId ? (
+          <FavoriteButton recipeId={p.recipeId} initial={personal.favorite} version={personal} />
+        ) : pending ? (
+          <Button variant="outline" size="lg" disabled className={cn(ACCOUNT_ONLY, "max-sm:grow max-sm:px-4")}>
+            Favoritar
+          </Button>
+        ) : null}
         <ShareButton
           title={p.title}
           text={`Olha esta receita: ${p.title}, passo a passo no DecideYou.`}
@@ -185,7 +189,8 @@ export function RecipeBody(p: RecipeBodyProps) {
         />
       </div>
 
-      {p.canPlan ? (
+      <PersonalNotice />
+      {userId && p.published ? (
         <RecipePlanning recipeId={p.recipeId} servings={servings} mealTypes={p.mealTypes} toBuy={shopping} />
       ) : null}
 
@@ -306,7 +311,7 @@ export function RecipeBody(p: RecipeBodyProps) {
               </p>
             ) : null}
             <p className="-mt-2 mb-3 text-sm text-muted">
-              {p.loggedIn
+              {userId
                 ? "Já desmarquei o que falta na sua despensa ou não serve para você."
                 : "Desmarque o que não tiver em casa."}
             </p>
@@ -320,8 +325,8 @@ export function RecipeBody(p: RecipeBodyProps) {
                     const swap = accepted.get(item.id);
                     const line = describeLine(item, factor, swap);
                     const have = !missing.has(item.id);
-                    const outcome = p.swapPlan.outcomes[item.id];
-                    const conflict = p.swapPlan.conflicts[item.id];
+                    const outcome = swapPlan.outcomes[item.id];
+                    const conflict = swapPlan.conflicts[item.id];
                     return (
                       <li key={item.id}>
                         <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl px-1 py-1.5 hover:bg-surface-2">

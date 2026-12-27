@@ -378,3 +378,16 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   não mudou) e carregar o login só para quem entrou (ganho de cerca de 0,1 s, dentro da variação da medida).
 - **Limite:** o servidor ligando continua lá. Para sumir, o conteúdo da receita teria de sair pronto da CDN, separado do que
   é de cada pessoa.
+
+## D-055 — Receita e preparo saem prontos da CDN
+
+- **Contexto:** com o servidor desligado por falta de visitas, a primeira pessoa esperava de 2 a 3 s para ler a receita,
+  porque a página lia a sessão antes de mostrar qualquer coisa.
+- **Decisão:** `/receita/[slug]` e `/cozinhar/[slug]` são iguais para todos e saem prontas do build. Alergias, despensa,
+  favorito, modo de leitura e diário vêm depois, pelo `PersonalLoader`, e entram na tela sem remontá-la.
+- **Segurança:** em aparelho com conta aparece "Conferindo suas alergias e sua despensa…" até a resposta chegar. Se ela
+  falhar, um aviso pede atenção aos ingredientes. No preparo, o aviso de alergia aparece no passo em que a pessoa está.
+- **Build:** muda a regra anterior: agora o build lê as receitas do banco, só leitura. Sem banco (CI) ou se a leitura da
+  lista falhar, ele segue, e cada receita fica pronta na primeira visita.
+- **Porções no link:** `?porcoes=` é lido no navegador, porque a página pronta é a mesma para qualquer link.
+- **Proxy:** só passa pela área logada e pelas telas de entrada. Página nova que exija conta entra no `matcher`.

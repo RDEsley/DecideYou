@@ -1,3 +1,4 @@
+import { DENSITY_KEY } from "@/lib/kitchen/density";
 import type { SwapInfo } from "@/lib/kitchen/swaps";
 
 /** O que o modo cozinha precisa lembrar se a tela recarregar ou a internet cair. Vive só no aparelho. */
@@ -10,6 +11,8 @@ export type CookSession = {
   swaps: Record<string, SwapInfo>;
   /** Linhas que a pessoa não tem. */
   missing: string[];
+  /** `missing` ainda é o padrão: troca pelo da despensa quando os dados da conta chegarem. */
+  autoMissing?: boolean;
   timers: CookTimer[];
   savedAt: number;
 };
@@ -39,23 +42,26 @@ export function saveSession(slug: string, session: Omit<CookSession, "savedAt">,
 /**
  * Liga os botões da prévia antes de o React chegar. Roda junto do HTML, dentro do elemento da prévia:
  * abre no passo guardado, troca de passo ao toque e guarda a posição, que a tela completa lê ao assumir.
- * Outra porção ou outro modo mudaria o texto: aí a prévia se esconde em vez de mostrar a quantidade errada.
+ * A prévia é a do Iniciante. Outra porção ou outro modo mudaria o texto: aí a prévia se esconde em vez de mostrar a quantidade errada.
  */
-export function previewScript(
-  slug: string,
-  density: "beginner" | "expert",
-  fresh: Pick<CookSession, "servings" | "missing">,
-): string {
-  const start = JSON.stringify({ ...fresh, step: 0, swaps: {}, timers: [] }).replace(/</g, "\\u003c");
-  return `(function(r){var k=${JSON.stringify(PREFIX + slug)},f=${start},s=null;
-try{s=JSON.parse(localStorage.getItem(k))}catch(e){}
+export function previewScript(slug: string, fresh: Pick<CookSession, "servings" | "missing">): string {
+  const start = JSON.stringify({
+    ...fresh,
+    autoMissing: true,
+    density: "beginner",
+    step: 0,
+    swaps: {},
+    timers: [],
+  }).replace(/</g, "\\u003c");
+  return `(function(r){var k=${JSON.stringify(PREFIX + slug)},f=${start},s=null,d=null;
+try{d=localStorage.getItem("${DENSITY_KEY}");s=JSON.parse(localStorage.getItem(k))}catch(e){}
 if(!s||!(Date.now()-s.savedAt<=${MAX_AGE}))s=null;
 var q=r.querySelectorAll("[data-step]"),n=q.length,i=0,b=r.querySelector('[data-go="-1"]'),p=r.querySelector("[data-bar]");
-if(s&&(s.servings!==f.servings||(s.density||"${density}")!=="${density}"||s.step>=n)){r.setAttribute("data-resume","");return}
+if((s&&s.density||d||"beginner")!=="beginner"||s&&(s.servings!==f.servings||s.step>=n)){r.setAttribute("data-resume","");return}
 function show(j){i=j;for(var x=0;x<n;x++)q[x].hidden=x!==j;b.disabled=!j;p.style.width=100*j/n+"%"}
 if(s&&s.step>0)show(s.step);
 r.addEventListener("click",function(e){var g=e.target.closest("[data-go]"),j=g?i+Number(g.getAttribute("data-go")):-1;
-if(j<0||j>=n)return;show(j);s=s||f;s.step=j;s.savedAt=Date.now();
+if(j<0||j>=n)return;show(j);s=s||f;s.density="beginner";s.step=j;s.savedAt=Date.now();
 try{localStorage.setItem(k,JSON.stringify(s))}catch(x){}scrollTo(0,0)})})(document.currentScript.parentElement)`;
 }
 
