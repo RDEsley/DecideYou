@@ -2,6 +2,7 @@ import { GuestBanner } from "@/components/auth/guest-banner";
 import { AppHeader } from "@/components/app-header";
 import { InstallInvite } from "@/components/pwa/install-app";
 import { Pwa } from "@/components/pwa/pwa";
+import { RefreshOnReturn } from "@/components/pwa/refresh-on-return";
 import { Suspense } from "react";
 import { ThemeSync } from "@/components/preferences/theme-sync";
 import { GUEST_DAYS } from "@/lib/auth/guest";
@@ -12,6 +13,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-dvh flex-col">
       <AppHeader />
+      <RefreshOnReturn />
       <Suspense fallback={null}>
         <GuestNotice />
       </Suspense>

@@ -2,7 +2,7 @@
 
 import { CheckCircle2, Dices, Plus, ShoppingCart, Soup, Trash2, Wand2, X } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState, useTransition } from "react";
+import { useLayoutEffect, useRef, useState, useTransition } from "react";
 import { fillWeekAction, planAction, shopWeekAction, type PlanCommand } from "@/app/(app)/plano/actions";
 import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
@@ -11,6 +11,7 @@ import { ConfirmButton } from "@/components/ui/confirm-button";
 import { control } from "@/components/ui/control";
 import { Labeled } from "@/components/ui/field";
 import { IconButton } from "@/components/ui/icon-button";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { shortDay } from "@/lib/engine/datas";
 import { MAX_SERVINGS, MIN_SERVINGS } from "@/lib/engine/porcoes";
 import type { PlanEntry, RecipeOption } from "@/lib/planning/plan";
@@ -41,6 +42,12 @@ export function WeekPlan({
   const [busy, startTransition] = useTransition();
   const dialog = useRef<HTMLDialogElement>(null);
   const dragged = useRef<string | null>(null);
+  useResetOnHide(setMessage, null);
+  // A tela fica guardada ao sair: sem fechar, a janela reaparece aberta na volta.
+  useLayoutEffect(() => {
+    const el = dialog.current;
+    return () => el?.close();
+  }, []);
 
   const entryAt = (c: Cell) => entries.find((e) => e.date === c.date && e.meal === c.meal);
   const planned = entries.filter((e) => e.status === "planned" && e.date >= today && !e.leftoverOf);

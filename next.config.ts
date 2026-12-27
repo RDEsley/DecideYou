@@ -35,6 +35,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Confere o banco a cada hora; sem visitas, a cópia vale 30 dias e ninguém espera o banco acordar (D-054).
+  cacheLife: { catalogo: { stale: 300, revalidate: 3600, expire: 30 * 86_400 } },
   poweredByHeader: false,
   // Vai no app e em /api/versao: é assim que o app aberto descobre que ficou para trás.
   env: { APP_VERSION: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.APP_VERSION ?? "" },

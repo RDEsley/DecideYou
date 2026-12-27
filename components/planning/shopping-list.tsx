@@ -19,6 +19,7 @@ import { control } from "@/components/ui/control";
 import { EmptyState } from "@/components/ui/empty-state";
 import { IconButton } from "@/components/ui/icon-button";
 import { shareText, type ShoppingLine, type ShoppingSection } from "@/lib/engine/compras";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { flushChecks, queueChecks, readChecks } from "@/lib/planning/check-queue";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +47,7 @@ export function ShoppingList({
   const [message, setMessage] = useState<Message | null>(null);
   const [text, setText] = useState("");
   const [busy, start] = useTransition();
+  useResetOnHide(setMessage, null);
 
   const overlay: Record<string, boolean> = { ...(JSON.parse(pending) as Record<string, boolean>), ...local };
   const sections = saved.map((s) => ({

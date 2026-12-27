@@ -38,7 +38,7 @@ export async function loadEngineCatalog(): Promise<{
 }> {
   "use cache: remote";
   cacheTag("recipes", "catalog");
-  cacheLife("hours");
+  cacheLife("catalogo");
   const d = db();
   const [ings, subs, recipes] = await Promise.all([
     d.select().from(s.ingredient).orderBy(asc(s.ingredient.name)),

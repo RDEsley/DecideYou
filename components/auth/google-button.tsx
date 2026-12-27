@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 
@@ -12,6 +12,14 @@ export function GoogleButton({
   onError?: (m: string) => void;
 }) {
   const [pending, setPending] = useState(false);
+  // Desistiu no Google e voltou: o navegador devolve a página como estava, com o botão travado.
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setPending(false);
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
   return (
     <Button
       variant="outline"

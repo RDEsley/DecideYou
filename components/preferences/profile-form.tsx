@@ -8,7 +8,10 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { ALLERGENS, COOKING_LEVELS, DIETS, EQUIPMENT, MEALS, THEMES } from "@/lib/preferences/options";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
+import { useServerUpdate } from "@/lib/hooks/use-server-update";
 import { applyTheme, onThemeChange, savedTheme } from "@/lib/theme";
+import { changedFields } from "@/lib/preferences/changed-fields";
 import type { PreferencesInput } from "@/lib/validators/preferences";
 import { AllergySection, DietSection, EquipmentSection, LevelSection, MealsSection, ThemeSection } from "./sections";
 
@@ -18,6 +21,10 @@ export function ProfileForm({ initial }: { initial: PreferencesInput }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
+  useResetOnHide(setStatus, null);
+  // Só o que mudou no servidor é trocado; o que a pessoa editou e não salvou fica.
+  // Sem isto, salvar depois de revogar o consentimento gravaria as alergias de novo.
+  useServerUpdate(initial, pending, (fresh, old) => setValue((v) => ({ ...v, ...changedFields(old, fresh) })));
   const onChange = (patch: Partial<PreferencesInput>) => {
     setValue((v) => ({ ...v, ...patch }));
     setDirty(true);

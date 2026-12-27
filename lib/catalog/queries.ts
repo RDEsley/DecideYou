@@ -44,7 +44,7 @@ export const cardColumns = {
 export async function listPublishedRecipes(): Promise<ListedRecipe[]> {
   "use cache: remote";
   cacheTag("recipes");
-  cacheLife("hours");
+  cacheLife("catalogo");
   return db()
     .select({
       ...cardColumns,
@@ -100,7 +100,7 @@ export type RecipeView = Awaited<ReturnType<typeof loadRecipe>>;
 export async function getRecipe(slug: string) {
   "use cache: remote";
   cacheTag("recipes", `recipe:${slug}`);
-  cacheLife("hours");
+  cacheLife("catalogo");
   return loadRecipe(slug);
 }
 

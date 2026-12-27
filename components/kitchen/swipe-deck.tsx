@@ -3,7 +3,7 @@
 import { Check, Heart, X } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { favoriteAction, swipeAction } from "@/app/(app)/decidir/actions";
 import { BADGE_TONE, PantryBadge } from "@/components/recipe/recipe-card";
 import { Badge, Difficulty, Duration, RecipeImage, TIER_LABEL } from "@/components/recipe/recipe-meta";
@@ -29,6 +29,7 @@ export type SwipeCard = DeckCard & {
 type Direction = "left" | "right" | "up";
 const EXIT = { left: { x: -420, rotate: -12 }, right: { x: 420, rotate: 12 }, up: { y: -520 } };
 const THRESHOLD = 110;
+const favoritesIn = (cards: SwipeCard[]) => new Set(cards.filter((c) => c.favorite).map((c) => c.id));
 
 export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
   const router = useRouter();
@@ -36,10 +37,26 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
   const [exit, setExit] = useState<Direction>("left");
   const [refused, setRefused] = useState<SwipeCard[]>([]);
   const [asking, setAsking] = useState(false);
-  const [favorites, setFavorites] = useState(() => new Set(cards.filter((c) => c.favorite).map((c) => c.id)));
+  const [favorites, setFavorites] = useState(() => favoritesIn(cards));
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
   const top = deck[0];
+
+  // Baralho novo só ao voltar para a tela: trocar as cartas no meio do jogo confundiria.
+  const [seen, setSeen] = useState(cards);
+  const [left, setLeft] = useState(false);
+  useLayoutEffect(() => () => setLeft(true), []);
+  if (cards !== seen) {
+    setSeen(cards);
+    if (left) {
+      setLeft(false);
+      setDeck(cards);
+      setFavorites(favoritesIn(cards));
+      setRefused([]);
+      setAsking(false);
+      setFailed(false);
+    }
+  }
 
   const track = (promise: Promise<{ ok: boolean }>) =>
     promise.then(

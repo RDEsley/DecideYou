@@ -22,6 +22,7 @@ import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { factorFor, MAX_SERVINGS, MIN_SERVINGS, scaleText, scaleWarning } from "@/lib/engine/porcoes";
 import { termsByStep } from "@/lib/kitchen/glossario";
 import { WHAT_IS } from "@/lib/kitchen/medidas";
+import { useServerUpdate } from "@/lib/hooks/use-server-update";
 import { cn } from "@/lib/utils";
 import { RecipePlanning } from "@/components/planning/recipe-planning";
 import { buttonClasses } from "@/components/ui/button";
@@ -79,8 +80,12 @@ function subscribeStorage(onChange: () => void) {
 }
 
 function readStoredDensity(): Density | null {
-  const saved = localStorage.getItem(DENSITY_KEY);
-  return saved === "beginner" || saved === "expert" ? saved : null;
+  try {
+    const saved = localStorage.getItem(DENSITY_KEY);
+    return saved === "beginner" || saved === "expert" ? saved : null;
+  } catch {
+    return null; // armazenamento bloqueado no navegador
+  }
 }
 
 /** "Alho, Sal": o mesmo ingrediente em duas linhas aparece uma vez só. */
@@ -101,6 +106,11 @@ export function RecipeBody(p: RecipeBodyProps) {
   const density: Density = chosen ?? p.initialDensity ?? (p.loggedIn ? null : stored) ?? "beginner";
   const [missing, setMissing] = useState<Set<string>>(() => new Set(p.swapPlan.initialMissing));
   const [accepted, setAccepted] = useState<Map<string, SwapInfo>>(new Map());
+  // A despensa mudou: remarca o que falta. Se voltou igual, as escolhas da pessoa ficam.
+  useServerUpdate(p.swapPlan.initialMissing.join(), false, () => {
+    setMissing(new Set(p.swapPlan.initialMissing));
+    setAccepted(new Map());
+  });
   const allItems = p.groups.flatMap((g) => g.items);
   const steps = p.steps[density];
   const blockedLines = allItems.filter((i) => missing.has(i.id) && p.swapPlan.outcomes[i.id]?.kind === "blocked");
@@ -130,8 +140,14 @@ export function RecipeBody(p: RecipeBodyProps) {
 
   function chooseDensity(d: Density) {
     setChosen(d);
-    if (p.loggedIn) void setDensityAction(d);
-    else localStorage.setItem(DENSITY_KEY, d);
+    if (p.loggedIn) void setDensityAction(d).catch(() => {});
+    else {
+      try {
+        localStorage.setItem(DENSITY_KEY, d);
+      } catch {
+        // sem espaço: vale só nesta tela
+      }
+    }
   }
 
   /** Leva porções, trocas e faltas para o modo cozinha; mantém o passo e os timers se já tinha começado. */
@@ -160,7 +176,7 @@ export function RecipeBody(p: RecipeBodyProps) {
         >
           <ChefHat className="h-6 w-6" aria-hidden /> Começar a cozinhar
         </a>
-        {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} /> : null}
+        {p.loggedIn ? <FavoriteButton recipeId={p.recipeId} initial={p.favorite} version={p.swapPlan} /> : null}
         <ShareButton
           title={p.title}
           text={`Olha esta receita: ${p.title}, passo a passo no DecideYou.`}

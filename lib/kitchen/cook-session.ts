@@ -66,7 +66,11 @@ export function stepInOtherMode(step: number, from: number, to: number): number 
 }
 
 export function clearSession(slug: string): void {
-  localStorage.removeItem(PREFIX + slug);
+  try {
+    localStorage.removeItem(PREFIX + slug);
+  } catch {
+    // armazenamento bloqueado: não havia nada guardado
+  }
 }
 
 /** Todas as receitas em andamento, de quem quer que estivesse usando o aparelho. */

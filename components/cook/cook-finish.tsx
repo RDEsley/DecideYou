@@ -186,7 +186,10 @@ export function CookFinish({
           </label>
 
           {status === "failed" ? (
-            <Alert tone="error">Não consegui salvar este registro. A receita pode ter saído do ar.</Alert>
+            <Alert tone="error">
+              Não consegui salvar este registro. Confira a internet e tente de novo. Se continuar, a receita pode ter
+              saído do ar.
+            </Alert>
           ) : null}
           <Button block size="lg" onClick={save} disabled={status === "saving"}>
             {status === "saving" ? "Salvando…" : "Salvar no histórico"}

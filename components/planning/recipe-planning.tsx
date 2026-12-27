@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { control } from "@/components/ui/control";
 import { Labeled } from "@/components/ui/field";
 import { addDays, dateIn, shortDay, TIMEZONE } from "@/lib/engine/datas";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { MEALS, type MealCode } from "@/lib/preferences/options";
 
 type Message = { tone: "error" | "success"; text: string; href?: string };
@@ -30,6 +31,8 @@ export function RecipePlanning({
   const [days, setDays] = useState<string[] | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
   const [busy, start] = useTransition();
+  useResetOnHide(setMessage, null);
+  useResetOnHide(setDays, null);
   const meals = MEALS.filter((m) => mealTypes.includes(m.code));
 
   function run(action: () => Promise<Message>) {

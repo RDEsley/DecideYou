@@ -12,7 +12,15 @@ export function readOutbox(): CookReport[] {
   }
 }
 
-const write = (list: CookReport[]) => localStorage.setItem(KEY, JSON.stringify(list));
+/** false = o aparelho não deixou guardar (sem espaço ou armazenamento bloqueado). */
+function write(list: CookReport[]): boolean {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list));
+    return true;
+  } catch {
+    return false;
+  }
+}
 const remove = (id: string) => write(readOutbox().filter((r) => r.id !== id));
 
 type SendResult = "sent" | "queued" | "failed";
@@ -34,10 +42,11 @@ async function post(report: CookReport): Promise<SendResult> {
 
 /** Grava na fila antes de enviar: fechar o app no meio do envio não perde o registro. */
 export async function sendReport(report: CookReport): Promise<SendResult> {
-  write([...readOutbox().filter((r) => r.id !== report.id), report]);
+  const stored = write([...readOutbox().filter((r) => r.id !== report.id), report]);
   const result = await post(report);
   if (result !== "queued") remove(report.id);
-  return result;
+  // Sem envio e sem cópia no aparelho, dizer "guardei" seria mentira.
+  return result === "queued" && !stored ? "failed" : result;
 }
 
 /** Reenvia o que é da conta atual. Devolve quantos foram. */

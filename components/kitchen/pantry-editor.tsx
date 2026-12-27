@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { control } from "@/components/ui/control";
 import { expiryOf } from "@/lib/engine/validade";
+import { useServerUpdate } from "@/lib/hooks/use-server-update";
 import { cn } from "@/lib/utils";
 
 export type PantryEntry = {
@@ -41,6 +42,11 @@ export function PantryEditor({
   /** Como estavam os itens antes da última marcação em lote. */
   const [undo, setUndo] = useState<PantryEntry[] | null>(null);
   const [busy, start] = useTransition();
+  // Compras guardadas ou "acabou" marcado no fim do preparo mudam a despensa fora daqui.
+  useServerUpdate(entries, busy, (fresh) => {
+    setItems(fresh);
+    setUndo(null);
+  });
 
   function save(next: PantryEntry, reset = false) {
     const before = items.find((i) => i.id === next.id);
@@ -299,6 +305,7 @@ const plausible = (date: string) => date >= "2000" && date < "2100";
 /** O navegador avisa a cada número digitado ("0002-12-23"): só grava data completa, e só apaga ao sair do campo. */
 function ExpiryInput({ value, onSave }: { value: string | null; onSave: (date: string | null) => void }) {
   const [draft, setDraft] = useState(value ?? "");
+  useServerUpdate(value, false, (fresh) => setDraft(fresh ?? ""));
   return (
     <input
       type="date"

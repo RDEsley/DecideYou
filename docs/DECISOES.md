@@ -353,3 +353,28 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   Quando o React assume, continua do mesmo ponto. O aviso de alergia também vem pronto.
 - **Limite:** com outra porção ou outro modo guardado, a prévia fica escondida até o app carregar, para não mostrar
   quantidade errada.
+
+## D-052 — Cópia na tela acompanha o servidor
+
+- **Contexto:** despensa, favorito, perfil e "o que falta" guardavam uma cópia dos dados ao abrir. Como o Next mantém as
+  telas vivas (ver D-049), quem voltava via a cópia antiga. No perfil era grave: salvar depois de revogar o consentimento
+  gravava as alergias de novo.
+- **Decisão:** toda cópia editável usa `useServerUpdate`. No perfil só entram os campos que mudaram no servidor; o que a
+  pessoa editou e não salvou fica. O baralho só troca de cartas quando a pessoa sai e volta.
+- **Junto:** app reaberto depois de 10 minutos busca os dados de novo (`RefreshOnReturn`), para não mostrar a sugestão de
+  ontem.
+
+## D-053 — Modo de leitura só muda junto com o nível
+
+- **Contexto:** qualquer alteração no perfil, até o nome, trocava o modo Iniciante/Já cozinho escolhido na receita.
+- **Decisão:** salvar o perfil só redefine o modo de leitura quando o nível na cozinha muda.
+
+## D-054 — Receitas em cache por 30 dias
+
+- **Contexto:** com o site parado há 20 minutos, a primeira abertura levou 2,8 s; as seguintes, 0,15 s. Quase tudo é o
+  servidor ligando. Depois de um dia sem visitas, somava-se a espera do banco, porque a cópia das receitas vencia em 24 h.
+- **Decisão:** o catálogo usa o perfil `catalogo`: confere o banco a cada hora e guarda por 30 dias.
+- **Testado e descartado:** aproveitar a cópia entre publicações (o driver do Neon impede o Next de reconhecer que o código
+  não mudou) e carregar o login só para quem entrou (ganho de cerca de 0,1 s, dentro da variação da medida).
+- **Limite:** o servidor ligando continua lá. Para sumir, o conteúdo da receita teria de sair pronto da CDN, separado do que
+  é de cada pessoa.

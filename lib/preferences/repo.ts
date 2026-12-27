@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { cache } from "react";
 import { db, schema } from "@/lib/db/client";
 import { POLICY_VERSION } from "@/lib/legal";
@@ -76,7 +76,8 @@ export async function savePreferences(userId: string, input: PreferencesInput): 
         set: {
           displayName: input.displayName || null,
           cookingLevel: input.cookingLevel,
-          densityDefault: densityForLevel(input.cookingLevel),
+          // O modo de leitura escolhido na receita só muda se o nível mudar.
+          densityDefault: sql`case when ${userProfile.cookingLevel} = excluded.cooking_level then ${userProfile.densityDefault} else excluded.density_default end`,
           theme: input.theme,
           updatedAt: now,
         },

@@ -5,7 +5,11 @@
 const KEY = "decideyou:checks";
 type Queue = { userId: string; changes: Record<string, boolean> };
 
+/** Cópia usada só quando o aparelho não deixa guardar: vale enquanto a página estiver aberta. */
+let memory: Queue | null = null;
+
 export function readChecks(userId: string): Record<string, boolean> {
+  if (memory) return memory.userId === userId ? memory.changes : {};
   try {
     const q = JSON.parse(localStorage.getItem(KEY) ?? "null") as Queue | null;
     return q?.userId === userId && q.changes ? q.changes : {};
@@ -14,10 +18,15 @@ export function readChecks(userId: string): Record<string, boolean> {
   }
 }
 
-const write = (userId: string, changes: Record<string, boolean>) =>
-  Object.keys(changes).length
-    ? localStorage.setItem(KEY, JSON.stringify({ userId, changes }))
-    : localStorage.removeItem(KEY);
+function write(userId: string, changes: Record<string, boolean>): void {
+  try {
+    if (Object.keys(changes).length) localStorage.setItem(KEY, JSON.stringify({ userId, changes }));
+    else localStorage.removeItem(KEY);
+    memory = null;
+  } catch {
+    memory = { userId, changes };
+  }
+}
 
 export function queueChecks(userId: string, ids: readonly string[], checked: boolean): void {
   write(userId, { ...readChecks(userId), ...Object.fromEntries(ids.map((id) => [id, checked])) });
