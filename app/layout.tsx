@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.description,
-    images: [{ url: "/brand/og-image.png", alt: `${BRAND.name}: ${BRAND.tagline}` }],
+    images: [{ url: "/brand/dede-og.png", alt: `${BRAND.name}: ${BRAND.tagline}` }],
   },
   twitter: { card: "summary_large_image" },
 };

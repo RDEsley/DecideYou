@@ -27,6 +27,8 @@ export function DecideButton({
   const router = useRouter();
   const [spinning, setSpinning] = useState(false);
   const [shown, setShown] = useState<string | null>(null);
+  /** Só o resultado é lido em voz alta, não cada nome que passa. */
+  const [chosen, setChosen] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   /** Número do sorteio em andamento; muda quando a pessoa sai da tela. */
@@ -42,6 +44,7 @@ export function DecideButton({
   );
   useResetOnHide(setSpinning, false);
   useResetOnHide(setShown, null);
+  useResetOnHide(setChosen, null);
 
   async function run() {
     const mine = ++turn.current;
@@ -60,6 +63,7 @@ export function DecideButton({
     if (timer.current) clearInterval(timer.current);
     if (result.ok) {
       setShown(result.title);
+      setChosen(result.title);
       router.push(`/receita/${result.slug}`);
       return;
     }
@@ -69,20 +73,28 @@ export function DecideButton({
   }
 
   return (
-    <div className="relative flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-1">
-        <Button block onClick={run} disabled={spinning} aria-describedby="decide-status" className="max-sm:px-2">
-          <Dices className={spinning ? "h-5 w-5 shrink-0 motion-safe:animate-spin" : "h-5 w-5 shrink-0"} aria-hidden />
-          {spinning ? "Decidindo…" : "Decide pra mim"}
+    <div className="flex min-w-0 flex-col gap-3">
+      {/* Os nomes passam por cima dos botões, no mesmo espaço: nome comprido não pode mexer no resto da tela. */}
+      <div className="relative grid grid-cols-2 gap-3 xl:grid-cols-1">
+        <Button block onClick={run} disabled={spinning} className="max-sm:px-2">
+          <Dices className="h-5 w-5 shrink-0" aria-hidden />
+          Decide pra mim
         </Button>
         {children}
+        {spinning ? (
+          <div
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center gap-3 overflow-hidden rounded-3xl border-2 border-line bg-accent px-4 text-accent-ink"
+          >
+            <Dices className="h-5 w-5 shrink-0 motion-safe:animate-spin" />
+            <span className="line-clamp-2 min-w-0 text-center font-display leading-tight font-bold break-words">
+              {shown ?? "Decidindo…"}
+            </span>
+          </div>
+        ) : null}
       </div>
-      <p
-        id="decide-status"
-        aria-live="polite"
-        className={shown ? "truncate text-center font-display text-lg font-bold" : "sr-only"}
-      >
-        {shown ?? ""}
+      <p role="status" className="sr-only">
+        {chosen ? `Escolhido: ${chosen}` : spinning ? "Decidindo…" : ""}
       </p>
       {error ? <Alert tone="info">{error}</Alert> : null}
     </div>

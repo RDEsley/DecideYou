@@ -400,3 +400,12 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   CDN e aparece na hora. A página saiu do proxy, que atrasava até a moldura, e confere a sessão ela mesma.
 - **Build:** com banco configurado, a lista faz parte do build. Se o banco falhar nessa hora, a publicação falha e o site
   anterior continua no ar. Sem banco configurado (CI), a lista é lida quando alguém abre a página.
+
+## D-057 — Logo sem contornos e textos que não mexem na tela
+
+- **Logo:** o contorno grosso e o “check” solto viravam borrão no cabeçalho. O Dedê passou a formas chapadas, com o “check”
+  no lugar do puxador da tampa.
+- **Nomes de arquivo:** o app instalado guarda `/brand/` pelo nome. Ícone novo com nome antigo não chegaria a quem já tem
+  o app, então os arquivos mudaram de nome.
+- **Sorteio e cartas:** o nome sorteado passa por cima dos botões, no mesmo espaço, com até duas linhas. Nas cartas, título
+  e descrição têm duas linhas reservadas. Nome comprido não empurra mais o resto da tela.

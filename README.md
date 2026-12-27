@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/brand/og-image.png" alt="DecideYou — Menos dúvida, mais panela." width="720" />
+  <img src="public/brand/dede-og.png" alt="DecideYou — Menos dúvida, mais panela." width="720" />
 </p>
 
 <p align="center">

@@ -130,7 +130,7 @@ export function SwipeDeck({ cards }: { cards: SwipeCard[] }) {
           </section>
         ) : top ? (
           <>
-            <div className="relative grid">
+            <div className="relative grid grid-cols-[minmax(0,1fr)]">
               {deck[1] ? (
                 <div
                   aria-hidden
@@ -249,8 +249,9 @@ function Card({
           {card.challenge ? <Badge tone="accent">Desafio</Badge> : null}
           {favorite ? <Badge>Favorita</Badge> : null}
         </div>
-        <h2 className="font-display text-2xl leading-tight font-extrabold">{card.title}</h2>
-        {card.subtitle ? <p className="text-muted">{card.subtitle}</p> : null}
+        {/* Duas linhas reservadas para cada texto: a carta não muda de altura e os botões ficam no lugar. */}
+        <h2 className="line-clamp-2 min-h-[2lh] font-display text-2xl leading-tight font-extrabold">{card.title}</h2>
+        <p className="line-clamp-2 min-h-[2lh] text-muted">{card.subtitle}</p>
         <PantryBadge label={card.label} tone={BADGE_TONE[card.badge.kind]} />
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
           <Duration minutes={card.totalMinutes} />

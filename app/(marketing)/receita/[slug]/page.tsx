@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
   const recipe = RECIPE_SLUG.test(slug) ? await getRecipe(slug) : null;
   if (!recipe || recipe.status !== "published") return { title: "Receita" };
   const description = recipe.whyGood ?? recipe.subtitle ?? undefined;
-  const image = recipe.imageUrl ?? "/brand/og-image.png";
+  const image = recipe.imageUrl ?? "/brand/dede-og.png";
   return {
     title: recipe.title,
     description,

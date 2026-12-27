@@ -5,12 +5,13 @@ Referência: livro de receitas ilustrado moderno, não app infantil. O tema clar
 
 ## Marca
 
-- **Logo:** o Dedê (panelinha com tampa-chapéu) dentro de um quadrado arredondado coral, com a tampa levantada
-  soltando um “check”: a decisão tomada. Fonte única: `app/icon.svg` e `components/brand/logo.tsx`.
+- **Logo:** o Dedê (panelinha sorrindo) em formas chapadas, sem contorno, num quadrado arredondado coral `#F0704A`. A
+  tampa está levantada e o puxador dela é um “check”: a decisão tomada. Precisa continuar legível em 16 px. Fonte única:
+  `app/icon.svg` e `components/brand/logo.tsx`.
 - **Wordmark:** “Decide” em tinta + “You” em terracota, Baloo 2 ExtraBold.
 - **Bordão:** “Menos dúvida, mais panela.” · **Promessa:** “Abre, decide, cozinha.”
-- Arquivos gerados (`pnpm brand:assets`): `public/brand/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`,
-  `logo.png`, `og-image.png` e `app/apple-icon.png`.
+- Arquivos gerados (`pnpm brand:assets`): `dede-192.png`, `dede-512.png`, `dede-maskable-512.png`, `dede-og.png` e
+  `logo.png` em `public/brand/`, e `app/apple-icon.png`. Desenho novo pede nome de arquivo novo (D-057).
 
 ## Tokens (`app/globals.css`)
 

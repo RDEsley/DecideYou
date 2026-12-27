@@ -55,7 +55,7 @@ function TodayShell() {
         cols={5}
         tabs={MEALS.map((m) => ({ href: `/hoje?refeicao=${m.code}`, label: MEAL_LABEL[m.code] ?? m.label, on: false }))}
       />
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
         <Skeleton className="h-14 xl:col-start-2 xl:h-40" />
         <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5 xl:col-start-1 xl:row-span-2 xl:row-start-1">
           {[0, 1, 2].map((i) => (
@@ -145,7 +145,7 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
       ) : null}
 
       {/* No celular a decisão em um toque vem antes das cartas; no desktop vai para a coluna ao lado. */}
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
         <div className="xl:col-start-2 xl:rounded-card xl:bg-surface xl:p-5 xl:cartoon">
           <DecideButton meal={meal} shortcut={shortcut} titles={three.map((r) => r.title)}>
             <ButtonLink href={href(meal, shortcut, "/decidir")} variant="outline" block className="max-sm:px-2">
