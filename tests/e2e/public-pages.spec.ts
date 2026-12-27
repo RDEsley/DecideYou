@@ -199,3 +199,12 @@ test("celular: convite para instalar aparece uma vez e respeita o “Agora não�
   await page.waitForTimeout(6500);
   await expect(invite).toBeHidden();
 });
+
+test("páginas públicas não baixam o código do login antes da hora", async ({ page }) => {
+  const early: string[] = [];
+  page.on("request", (r) => {
+    if (/^\/(entrar|cadastrar)$/.test(new URL(r.url()).pathname)) early.push(r.url());
+  });
+  await page.goto("/", { waitUntil: "networkidle" });
+  expect(early).toEqual([]);
+});

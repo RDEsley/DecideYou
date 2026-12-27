@@ -37,11 +37,18 @@ export function GuestHeader() {
           <ButtonLink href="/receitas" variant="ghost" size="sm" className="max-[359px]:px-1! max-sm:px-2.5">
             Receitas
           </ButtonLink>
-          <ButtonLink href="/entrar" variant="ghost" size="sm" className="max-[359px]:px-1! max-sm:px-2.5">
+          {/* Sem prefetch: o código do login disputaria a rede e o processador com a página que está abrindo. */}
+          <ButtonLink
+            prefetch={false}
+            href="/entrar"
+            variant="ghost"
+            size="sm"
+            className="max-[359px]:px-1! max-sm:px-2.5"
+          >
             Entrar
           </ButtonLink>
           <ThemeToggle />
-          <ButtonLink href="/cadastrar" size="sm" className="max-[359px]:px-2! max-sm:px-3">
+          <ButtonLink prefetch={false} href="/cadastrar" size="sm" className="max-[359px]:px-2! max-sm:px-3">
             Criar conta
           </ButtonLink>
         </nav>

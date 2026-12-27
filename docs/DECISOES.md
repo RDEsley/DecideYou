@@ -323,3 +323,10 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Decisão:** no celular, o convite para instalar aparece uma vez e some por 14 dias depois do "Agora não". No iPhone,
   que não permite instalar por botão, ele mostra o caminho. O compartilhar abre o menu do aparelho no celular e, no PC,
   uma janela com WhatsApp, Telegram e copiar link.
+
+## D-048 — A tela que a pessoa abriu vem primeiro
+
+- **Contexto:** toda página pública já baixava o código do login, por causa dos botões do cabeçalho. E o modo de preparo
+  só mostrava o primeiro passo depois de carregar todo o JavaScript.
+- **Decisão:** links para entrar, cadastrar, termos e privacidade usam `prefetch={false}`. O primeiro passo vem pronto do
+  servidor; quem está retomando outro ponto não vê essa prévia (`resumeScript`), para não ler o passo errado.

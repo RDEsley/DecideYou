@@ -16,7 +16,14 @@ import type { RecipeIngredientView, RecipeStepView } from "@/lib/catalog/queries
 import { factorFor, scaleText } from "@/lib/engine/porcoes";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { termsIn } from "@/lib/kitchen/glossario";
-import { clearSession, formatClock, loadSession, saveSession, type CookSession } from "@/lib/kitchen/cook-session";
+import {
+  clearSession,
+  formatClock,
+  loadSession,
+  resumeScript,
+  saveSession,
+  type CookSession,
+} from "@/lib/kitchen/cook-session";
 import type { SwapInfo, SwapPlan } from "@/lib/kitchen/swaps";
 import { cn } from "@/lib/utils";
 import type { MealCode } from "@/lib/preferences/options";
@@ -43,9 +50,69 @@ export type CookModeProps = {
   basicIds: string[];
 };
 
-/** A sessão vive no aparelho, então a tela só monta no cliente (sem diferença entre servidor e navegador). */
+/** A sessão vive no aparelho, então a tela completa só monta no cliente. Até lá, o primeiro passo já dá para ler. */
 export function CookMode(props: CookModeProps) {
-  return useHydrated() ? <Cooking {...props} /> : <Skeleton className="flex-1" />;
+  return useHydrated() ? <Cooking {...props} /> : <FirstStep {...props} />;
+}
+
+const STEP_TITLE = "font-display text-lg font-extrabold text-muted outline-none";
+const STEP_TEXT = "text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]";
+
+function stepTitle(index: number, total: number, servings: number) {
+  return `Passo ${index + 1} de ${total} · ${servings} ${servings > 1 ? "porções" : "porção"}`;
+}
+
+/** Prévia que vem pronta do servidor. Some quando a pessoa está retomando outro ponto (ver `resumeScript`). */
+function FirstStep({ recipe, density: saved }: CookModeProps) {
+  const density = saved ?? "beginner";
+  const steps = recipe.steps[density];
+  if (!steps[0]) return <Skeleton className="flex-1" />;
+  return (
+    <div className="flex flex-1 flex-col">
+      <script dangerouslySetInnerHTML={{ __html: resumeScript(recipe.slug, recipe.baseServings, density) }} />
+      <CookHeader recipe={recipe} index={0} total={steps.length} />
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 [[data-resume]_&]:invisible">
+        <div className="space-y-5">
+          <h1 className={STEP_TITLE}>{stepTitle(0, steps.length, recipe.baseServings)}</h1>
+          <p className={STEP_TEXT}>{scaleText(steps[0].text, 1)}</p>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function CookHeader({
+  recipe,
+  index,
+  total,
+}: {
+  recipe: Pick<CookModeProps["recipe"], "slug" | "title">;
+  index: number;
+  total: number;
+}) {
+  return (
+    <header className="border-b-2 border-line bg-bg">
+      <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
+        <p className="min-w-0 flex-1 truncate font-display font-extrabold">{recipe.title}</p>
+        <a
+          href={`/receita/${recipe.slug}`}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-display font-bold hover:bg-surface-2"
+        >
+          <X className="h-5 w-5" aria-hidden /> Fechar
+        </a>
+      </div>
+      <div
+        role="progressbar"
+        aria-label="Progresso da receita"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={index}
+        className="h-2 bg-surface-2"
+      >
+        <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / total) * 100}%` }} />
+      </div>
+    </header>
+  );
 }
 
 function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, basicIds }: CookModeProps) {
@@ -137,27 +204,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(t.clientY - from.y)) go(dx < 0 ? 1 : -1);
       }}
     >
-      <header className="border-b-2 border-line bg-bg">
-        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-2">
-          <p className="min-w-0 flex-1 truncate font-display font-extrabold">{recipe.title}</p>
-          <a
-            href={`/receita/${recipe.slug}`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-display font-bold hover:bg-surface-2"
-          >
-            <X className="h-5 w-5" aria-hidden /> Fechar
-          </a>
-        </div>
-        <div
-          role="progressbar"
-          aria-label="Progresso da receita"
-          aria-valuemin={0}
-          aria-valuemax={total}
-          aria-valuenow={Math.min(index, total)}
-          className="h-2 bg-surface-2"
-        >
-          <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / total) * 100}%` }} />
-        </div>
-      </header>
+      <CookHeader recipe={recipe} index={index} total={total} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">
         {finished || !step ? (
@@ -173,8 +220,8 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
           />
         ) : (
           <div className="space-y-5">
-            <h1 ref={heading} tabIndex={-1} className="font-display text-lg font-extrabold text-muted outline-none">
-              Passo {index + 1} de {total} · {servings} {servings > 1 ? "porções" : "porção"}
+            <h1 ref={heading} tabIndex={-1} className={STEP_TITLE}>
+              {stepTitle(index, total, servings)}
             </h1>
             {index === 0 ? (
               <ConflictNotice
@@ -183,9 +230,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
                 swapped={(id) => Boolean(swaps[id])}
               />
             ) : null}
-            <p className="text-[1.4rem] leading-relaxed font-semibold sm:text-[1.75rem]">
-              {scaleText(step.text, factor)}
-            </p>
+            <p className={STEP_TEXT}>{scaleText(step.text, factor)}</p>
             {step.warning ? (
               <p className="flex items-start gap-2 text-lg font-bold text-danger">
                 <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}

@@ -36,6 +36,14 @@ export function saveSession(slug: string, session: Omit<CookSession, "savedAt">,
   }
 }
 
+/**
+ * Roda junto do HTML, antes do React: se a pessoa vai retomar outro ponto, outra porção ou outro modo,
+ * marca a página para esconder a prévia do primeiro passo em vez de mostrar o texto errado por um instante.
+ */
+export function resumeScript(slug: string, servings: number, density: "beginner" | "expert"): string {
+  return `try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(PREFIX + slug)}));if(s&&Date.now()-s.savedAt<=${MAX_AGE}&&(s.step>0||s.servings!==${servings}||(s.density||"${density}")!=="${density}"))document.documentElement.dataset.resume=""}catch(e){}`;
+}
+
 /** Os modos têm números de passos diferentes: ao trocar, volta para o ponto equivalente, nunca adiante dele. */
 export function stepInOtherMode(step: number, from: number, to: number): number {
   if (from === to || !from) return Math.min(step, to);

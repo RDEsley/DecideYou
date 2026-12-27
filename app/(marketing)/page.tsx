@@ -60,7 +60,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{BRAND.description}</p>
             <div className="mt-8 grid gap-3 sm:flex">
-              <ButtonLink href="/cadastrar" size="lg">
+              <ButtonLink prefetch={false} href="/cadastrar" size="lg">
                 Começar grátis <ArrowRight className="h-5 w-5" aria-hidden />
               </ButtonLink>
               <GuestButton size="lg" block />
@@ -124,7 +124,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-14 text-center md:py-20">
         <h2 className="font-display text-4xl font-extrabold tracking-tight">Hoje você não precisa pensar no jantar.</h2>
         <p className="mt-3 text-lg text-muted">Crie sua conta e receba as 3 primeiras sugestões em segundos.</p>
-        <ButtonLink href="/cadastrar" size="lg" className="mt-8">
+        <ButtonLink prefetch={false} href="/cadastrar" size="lg" className="mt-8">
           Quero decidir agora <ArrowRight className="h-5 w-5" aria-hidden />
         </ButtonLink>
       </section>

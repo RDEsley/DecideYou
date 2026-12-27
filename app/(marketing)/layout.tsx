@@ -27,12 +27,14 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
           </div>
           <nav aria-label="Rodapé" className="flex gap-2">
             <Link
+              prefetch={false}
               href="/termos"
               className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:text-ink hover:underline"
             >
               Termos
             </Link>
             <Link
+              prefetch={false}
               href="/privacidade"
               className="inline-flex min-h-11 items-center px-2 underline-offset-4 hover:text-ink hover:underline"
             >
