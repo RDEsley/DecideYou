@@ -15,6 +15,7 @@ import { TabsNav } from "@/components/ui/tabs-nav";
 import { RecipeCard } from "@/components/recipe/recipe-card";
 import { DIET_LABEL, MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { listPublishedRecipes, type ListedRecipe } from "@/lib/catalog/queries";
+import { RememberList } from "@/components/recipe/recipe-origin";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCas
 export default function RecipesPage({ searchParams }: PageProps<"/receitas">) {
   return (
     <main className="mx-auto max-w-6xl space-y-5 px-4 pt-6 pb-10">
+      <RememberList />
       <PageHeader
         title="Receitas"
         text="Cada uma escrita do zero, com técnica explicada, temperos com o porquê e porções que se ajustam."

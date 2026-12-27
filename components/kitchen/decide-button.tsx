@@ -7,6 +7,7 @@ import { decideAction } from "@/app/(app)/hoje/actions";
 import { attempt } from "@/lib/attempt";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 
 const ROULETTE_MS = 1100;
 
@@ -28,11 +29,22 @@ export function DecideButton({
   const [shown, setShown] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  /** Número do sorteio em andamento; muda quando a pessoa sai da tela. */
+  const turn = useRef(0);
 
-  // Sair da tela no meio da roleta não pode deixar o relógio girando.
-  useEffect(() => () => clearInterval(timer.current ?? undefined), []);
+  // Quem sai no meio não é levado à receita depois, e quem volta encontra o botão pronto para outro sorteio.
+  useEffect(
+    () => () => {
+      turn.current += 1;
+      clearInterval(timer.current ?? undefined);
+    },
+    [],
+  );
+  useResetOnHide(setSpinning, false);
+  useResetOnHide(setShown, null);
 
   async function run() {
+    const mine = ++turn.current;
     setError(null);
     setSpinning(true);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,6 +56,7 @@ export function DecideButton({
       attempt(() => decideAction({ meal, shortcut })),
       new Promise((r) => setTimeout(r, reduce ? 0 : ROULETTE_MS)),
     ]);
+    if (mine !== turn.current) return;
     if (timer.current) clearInterval(timer.current);
     if (result.ok) {
       setShown(result.title);

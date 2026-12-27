@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { WeekPlan } from "@/components/planning/week-plan";
 import { IconLink } from "@/components/ui/icon-button";
 import { PageHeader } from "@/components/ui/page-header";
+import { RememberList } from "@/components/recipe/recipe-origin";
 import { requireUser } from "@/lib/auth/session";
 import { addDays, dateIn, dayMonth, parseDate, TIMEZONE, weekDays, weekdayName, weekStart } from "@/lib/engine/datas";
 import { kitchenFor } from "@/lib/kitchen/suggest";
@@ -18,6 +19,7 @@ export const metadata: Metadata = { title: "Plano da semana" };
 export default function PlanPage({ searchParams }: PageProps<"/plano">) {
   return (
     <div className="space-y-6">
+      <RememberList />
       <PageHeader title="Plano da semana" />
       <Suspense fallback={<Skeleton />}>
         <Week searchParams={searchParams} />

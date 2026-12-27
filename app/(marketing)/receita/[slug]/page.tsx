@@ -22,7 +22,7 @@ import { swapPlanFor } from "@/lib/kitchen/swaps";
 import { getDensity } from "@/lib/preferences/repo";
 import { recipeJsonLd } from "@/lib/catalog/json-ld";
 import { servings } from "@/lib/validators/planning";
-import { BackLink } from "@/components/ui/page-header";
+import { RecipeBackLink } from "@/components/recipe/recipe-origin";
 import { BRAND } from "@/lib/brand";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps<"/receita/[slug]">)
 export default function RecipePage({ params, searchParams }: PageProps<"/receita/[slug]">) {
   return (
     <main className="mx-auto max-w-6xl space-y-4 px-4 pt-4 pb-8">
-      <BackLink href="/receitas" label="Receitas" />
+      <RecipeBackLink />
       <Suspense fallback={<Skeleton className="h-[70vh]" />}>
         <Recipe params={params} searchParams={searchParams} />
       </Suspense>

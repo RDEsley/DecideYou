@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { RemoveCook } from "@/components/kitchen/remove-cook";
+import { RememberList } from "@/components/recipe/recipe-origin";
 import { requireUser } from "@/lib/auth/session";
 import { listFavorites, listHistory } from "@/lib/kitchen/history";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,6 +18,7 @@ const day = new Intl.DateTimeFormat("pt-BR", { dateStyle: "long", timeZone: "Ame
 export default function FavoritesPage() {
   return (
     <div className="space-y-8">
+      <RememberList />
       <PageHeader title="Favoritos e histórico" />
       <Suspense fallback={<Skeleton />}>
         <Lists />

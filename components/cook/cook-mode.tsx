@@ -20,7 +20,7 @@ import {
   clearSession,
   formatClock,
   loadSession,
-  resumeScript,
+  previewScript,
   saveSession,
   type CookSession,
 } from "@/lib/kitchen/cook-session";
@@ -50,9 +50,9 @@ export type CookModeProps = {
   basicIds: string[];
 };
 
-/** A sessão vive no aparelho, então a tela completa só monta no cliente. Até lá, o primeiro passo já dá para ler. */
+/** A sessão vive no aparelho, então a tela completa só monta no cliente. Até lá, vale a prévia. */
 export function CookMode(props: CookModeProps) {
-  return useHydrated() ? <Cooking {...props} /> : <FirstStep {...props} />;
+  return useHydrated() ? <Cooking {...props} /> : <Preview {...props} />;
 }
 
 const STEP_TITLE = "font-display text-lg font-extrabold text-muted outline-none";
@@ -62,22 +62,80 @@ function stepTitle(index: number, total: number, servings: number) {
   return `Passo ${index + 1} de ${total} · ${servings} ${servings > 1 ? "porções" : "porção"}`;
 }
 
-/** Prévia que vem pronta do servidor. Some quando a pessoa está retomando outro ponto (ver `resumeScript`). */
-function FirstStep({ recipe, density: saved }: CookModeProps) {
+/**
+ * Prévia que vem pronta do servidor, com os passos e os botões já funcionando (ver `previewScript`).
+ * O script mexe no HTML antes do React, por isso os avisos de diferença ficam desligados aqui.
+ */
+function Preview({ recipe, density: saved, swapPlan }: CookModeProps) {
   const density = saved ?? "beginner";
   const steps = recipe.steps[density];
-  if (!steps[0]) return <Skeleton className="flex-1" />;
+  const fresh = { servings: recipe.baseServings, missing: swapPlan.initialMissing };
+  if (!steps.length) return <Skeleton className="flex-1" />;
   return (
-    <div className="flex flex-1 flex-col">
-      <script dangerouslySetInnerHTML={{ __html: resumeScript(recipe.slug, recipe.baseServings, density) }} />
+    <div className="group/preview flex flex-1 flex-col" suppressHydrationWarning>
       <CookHeader recipe={recipe} index={0} total={steps.length} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 [[data-resume]_&]:invisible">
-        <div className="space-y-5">
-          <h1 className={STEP_TITLE}>{stepTitle(0, steps.length, recipe.baseServings)}</h1>
-          <p className={STEP_TEXT}>{scaleText(steps[0].text, 1)}</p>
-        </div>
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 group-data-resume/preview:invisible">
+        {steps.map((step, i) => (
+          <div key={step.id} data-step={i} hidden={i > 0} className="space-y-5" suppressHydrationWarning>
+            <h1 className={STEP_TITLE}>{stepTitle(i, steps.length, recipe.baseServings)}</h1>
+            {i === 0 ? (
+              <ConflictNotice items={recipe.items} conflicts={swapPlan.conflicts} swapped={() => false} />
+            ) : null}
+            <p className={STEP_TEXT}>{scaleText(step.text, 1)}</p>
+            <StepNotes step={step} density={density} />
+          </div>
+        ))}
       </main>
+      <div className={cn(BOTTOM_BAR, "group-data-resume/preview:invisible")}>
+        <StepNav index={0} total={steps.length} />
+      </div>
+      <script dangerouslySetInnerHTML={{ __html: previewScript(recipe.slug, density, fresh) }} />
     </div>
+  );
+}
+
+const BOTTOM_BAR = "sticky bottom-0 border-t-2 border-line bg-bg pb-[env(safe-area-inset-bottom)]";
+
+/** `go` só existe depois que o React assume; na prévia, quem responde ao toque é o `data-go`. */
+function StepNav({ index, total, go }: { index: number; total: number; go?: (delta: number) => void }) {
+  return (
+    <nav aria-label="Passos" className="mx-auto grid max-w-3xl grid-cols-[1fr_2fr] gap-3 px-4 py-3">
+      <Button
+        variant="outline"
+        size="lg"
+        disabled={index === 0}
+        data-go={-1}
+        onClick={go && (() => go(-1))}
+        suppressHydrationWarning
+      >
+        <ArrowLeft className="h-5 w-5" aria-hidden /> Voltar
+      </Button>
+      <Button size="lg" data-go={1} onClick={go && (() => go(1))}>
+        {index === total - 1 ? "Terminei!" : "Próximo"} <ArrowRight className="h-5 w-5" aria-hidden />
+      </Button>
+    </nav>
+  );
+}
+
+function StepNotes({ step, density }: { step: RecipeStepView; density: "beginner" | "expert" }) {
+  return (
+    <>
+      {step.warning ? (
+        <p className="flex items-start gap-2 text-lg font-bold text-danger">
+          <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}
+        </p>
+      ) : null}
+      {step.sensoryCue ? (
+        <p className="text-lg">
+          <strong className="font-display">Ponto certo:</strong> {step.sensoryCue}.
+        </p>
+      ) : null}
+      {step.commonMistake && density === "beginner" ? (
+        <p className="text-lg text-muted">
+          <strong className="font-display text-ink">Erro comum:</strong> {step.commonMistake}
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -109,7 +167,12 @@ function CookHeader({
         aria-valuenow={index}
         className="h-2 bg-surface-2"
       >
-        <div className="h-full bg-primary transition-[width]" style={{ width: `${(index / total) * 100}%` }} />
+        <div
+          data-bar
+          className="h-full bg-primary transition-[width]"
+          style={{ width: `${(index / total) * 100}%` }}
+          suppressHydrationWarning
+        />
       </div>
     </header>
   );
@@ -231,21 +294,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
               />
             ) : null}
             <p className={STEP_TEXT}>{scaleText(step.text, factor)}</p>
-            {step.warning ? (
-              <p className="flex items-start gap-2 text-lg font-bold text-danger">
-                <AlertTriangle className="mt-1 h-5 w-5 shrink-0" aria-hidden /> {step.warning}
-              </p>
-            ) : null}
-            {step.sensoryCue ? (
-              <p className="text-lg">
-                <strong className="font-display">Ponto certo:</strong> {step.sensoryCue}.
-              </p>
-            ) : null}
-            {step.commonMistake && density === "beginner" ? (
-              <p className="text-lg text-muted">
-                <strong className="font-display text-ink">Erro comum:</strong> {step.commonMistake}
-              </p>
-            ) : null}
+            <StepNotes step={step} density={density} />
             {step.timerSeconds ? (
               <Button
                 variant="secondary"
@@ -327,7 +376,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
         )}
       </main>
 
-      <div className="sticky bottom-0 border-t-2 border-line bg-bg pb-[env(safe-area-inset-bottom)]">
+      <div className={BOTTOM_BAR}>
         {timers.length ? (
           <ul
             aria-label="Timers"
@@ -362,16 +411,7 @@ function Cooking({ recipe, swapPlan, density: savedDensity, userId, diaryMeal, b
             .map((t) => `${t.label}: tempo esgotado.`)
             .join(" ")}
         </p>
-        {finished ? null : (
-          <nav aria-label="Passos" className="mx-auto grid max-w-3xl grid-cols-[1fr_2fr] gap-3 px-4 py-3">
-            <Button variant="outline" size="lg" disabled={index === 0} onClick={() => go(-1)}>
-              <ArrowLeft className="h-5 w-5" aria-hidden /> Voltar
-            </Button>
-            <Button size="lg" onClick={() => go(1)}>
-              {index === total - 1 ? "Terminei!" : "Próximo"} <ArrowRight className="h-5 w-5" aria-hidden />
-            </Button>
-          </nav>
-        )}
+        {finished ? null : <StepNav index={index} total={total} go={go} />}
       </div>
     </div>
   );

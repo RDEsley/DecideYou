@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { forgetDevice } from "@/components/pwa/pwa";
 import { Button } from "@/components/ui/button";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 
 /** No cabeçalho aparece a partir de 640 px; no celular, sair fica no Perfil. */
 export function SignOutButton({ className }: { className?: string }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "pending" | "failed">("idle");
+  useResetOnHide(setState, "idle");
 
   async function signOut() {
     setState("pending");

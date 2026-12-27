@@ -329,4 +329,27 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
 - **Contexto:** toda página pública já baixava o código do login, por causa dos botões do cabeçalho. E o modo de preparo
   só mostrava o primeiro passo depois de carregar todo o JavaScript.
 - **Decisão:** links para entrar, cadastrar, termos e privacidade usam `prefetch={false}`. O primeiro passo vem pronto do
-  servidor; quem está retomando outro ponto não vê essa prévia (`resumeScript`), para não ler o passo errado.
+  servidor; quem está retomando outro ponto não vê essa prévia (ver D-051), para não ler o passo errado.
+
+## D-049 — Telas guardadas voltam limpas
+
+- **Contexto:** o Next mantém as últimas telas vivas em segundo plano. Quem voltava ao Hoje depois do "Decide pra mim"
+  encontrava o botão preso em "Decidindo…".
+- **Decisão:** todo estado passageiro que termina em troca de tela usa `useResetOnHide`. Sair no meio do sorteio cancela
+  a ida para a receita.
+- **Junto:** o botão de voltar da receita leva à última lista visitada na aba (Hoje, Receitas, Favoritos ou Plano), com os
+  filtros. Sem lista anterior, leva a Receitas.
+
+## D-050 — App instalado se atualiza sozinho
+
+- **Contexto:** o app instalado fica dias aberto em segundo plano, com o código antigo.
+- **Decisão:** ao voltar para o app, `UpdateCheck` compara a versão do build com `/api/versao`. Se mudou, recarrega na hora;
+  se a pessoa está cozinhando ou já digitou algo, só mostra o botão "Atualizar". Recarrega sozinho no máximo uma vez por
+  versão, para não entrar em ciclo.
+
+## D-051 — Botões do preparo funcionam antes do app carregar
+
+- **Decisão:** o servidor manda todos os passos e um script pequeno (`previewScript`) troca de passo e guarda a posição.
+  Quando o React assume, continua do mesmo ponto. O aviso de alergia também vem pronto.
+- **Limite:** com outra porção ou outro modo guardado, a prévia fica escondida até o app carregar, para não mostrar
+  quantidade errada.

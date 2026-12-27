@@ -26,15 +26,13 @@ export default function DecidePage({ searchParams }: PageProps<"/decidir">) {
 
 async function Deck({ searchParams }: { searchParams: PageProps<"/decidir">["searchParams"] }) {
   const user = await requireUser();
-  const prefs = await getPreferences(user.id);
-  if (!prefs.onboardingDone) redirect("/boas-vindas");
-  const params = await searchParams;
   const now = new Date();
+  const [prefs, kitchen, params] = await Promise.all([getPreferences(user.id), kitchenFor(user.id, now), searchParams]);
+  if (!prefs.onboardingDone) redirect("/boas-vindas");
   const asked = one(params.refeicao);
   const meal = MEALS.find((m) => m.code === asked)?.code ?? nextMeal(prefs.meals, clockIn("America/Sao_Paulo", now));
   const shortcut = SHORTCUTS.find((s) => s.code === one(params.atalho)) ?? null;
 
-  const kitchen = await kitchenFor(user.id, now);
   const { three, ranked } = suggest(kitchen, meal, shortcut?.code ?? null);
   // As três variadas abrem a pilha; depois vem o resto por pontuação.
   const deck = [...three, ...ranked.filter((r) => !three.includes(r))].slice(0, DECK_SIZE);

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
+import { UpdateCheck } from "@/components/pwa/update-check";
 import { BRAND } from "@/lib/brand";
 import { INSTALL_SCRIPT } from "@/lib/install";
 import { THEME_COLOR, THEME_SCRIPT } from "@/lib/theme";
@@ -51,7 +52,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INSTALL_SCRIPT }} />
       </head>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <UpdateCheck />
+      </body>
     </html>
   );
 }

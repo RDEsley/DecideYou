@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, type ButtonStyleProps } from "@/components/ui/button";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { cn } from "@/lib/utils";
 
 /** Entra com uma conta temporária, já com despensa e preferências de exemplo. */
@@ -12,6 +13,7 @@ export function GuestButton({ className, ...style }: ButtonStyleProps & { classN
   const router = useRouter();
   const hydrated = useHydrated();
   const [pending, setPending] = useState(false);
+  useResetOnHide(setPending, false);
   const [error, setError] = useState<string | null>(null);
 
   async function enter() {

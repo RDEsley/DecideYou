@@ -26,6 +26,8 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) => Promise.all(keys.filter((k) => k !== PAGES && k !== ASSETS).map((k) => caches.delete(k))))
+      // O pedido da página sai junto com o despertar deste arquivo, sem esperar por ele: abre mais rápido no celular.
+      .then(() => self.registration.navigationPreload?.enable())
       .then(() => self.clients.claim()),
   );
 });
@@ -40,14 +42,14 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-  if (request.mode === "navigate") event.respondWith(navigate(request, url));
+  if (request.mode === "navigate") event.respondWith(navigate(event, url));
   else if (isAsset(url)) event.respondWith(assetFirst(event));
 });
 
 /** Rede primeiro; sem rede, a página guardada; sem ela, a tela "sem internet". */
-async function navigate(request, url) {
+async function navigate(event, url) {
   try {
-    return await fetch(request);
+    return (await event.preloadResponse) ?? (await fetch(event.request));
   } catch {
     const saved = isSavable(url.pathname) ? await caches.match(url.pathname, { cacheName: PAGES }) : null;
     return saved ?? (await caches.match(OFFLINE, { cacheName: ASSETS })) ?? Response.error();

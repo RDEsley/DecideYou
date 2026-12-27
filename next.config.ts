@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Vai no app e em /api/versao: é assim que o app aberto descobre que ficou para trás.
+  env: { APP_VERSION: process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.APP_VERSION ?? "" },
   // Padrão: 4 h. Foto de receita quase nunca muda; trocada com o mesmo nome, a nova aparece em até 7 dias.
   images: { minimumCacheTTL: 604800 },
   turbopack: {

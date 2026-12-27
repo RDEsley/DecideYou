@@ -9,6 +9,7 @@ import { Field } from "@/components/ui/field";
 import { authCall, authClient, authErrorMessage } from "@/lib/auth/client";
 import { safeNext } from "@/lib/auth/safe-next";
 import { useHydrated } from "@/lib/hooks/use-hydrated";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { fieldErrors, signInSchema, type FieldErrors } from "@/lib/validators/auth";
 import { OrDivider } from "./auth-card";
 import { GoogleButton } from "./google-button";
@@ -22,6 +23,7 @@ export function SignInForm({ googleEnabled, emailReady }: { googleEnabled: boole
   const [errors, setErrors] = useState<FieldErrors<Values>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  useResetOnHide(setPending, false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

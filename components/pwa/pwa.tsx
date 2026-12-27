@@ -33,8 +33,10 @@ export function Pwa({ userId, savePaths }: { userId: string | null; savePaths?: 
     const owner = userId ?? "guest";
     let active = true;
     (async () => {
-      if (localStorage.getItem(OWNER_KEY) !== owner) {
-        await forgetDevice();
+      const before = localStorage.getItem(OWNER_KEY);
+      if (before !== owner) {
+        // Aparelho sem dono anterior não tem o que apagar: só o preparo que esta pessoa acabou de começar.
+        if (before) await forgetDevice();
         localStorage.setItem(OWNER_KEY, owner);
       }
       // Em desenvolvimento os arquivos mudam a toda hora: cache só atrapalha.

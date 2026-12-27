@@ -37,11 +37,26 @@ export function saveSession(slug: string, session: Omit<CookSession, "savedAt">,
 }
 
 /**
- * Roda junto do HTML, antes do React: se a pessoa vai retomar outro ponto, outra porção ou outro modo,
- * marca a página para esconder a prévia do primeiro passo em vez de mostrar o texto errado por um instante.
+ * Liga os botões da prévia antes de o React chegar. Roda junto do HTML, dentro do elemento da prévia:
+ * abre no passo guardado, troca de passo ao toque e guarda a posição, que a tela completa lê ao assumir.
+ * Outra porção ou outro modo mudaria o texto: aí a prévia se esconde em vez de mostrar a quantidade errada.
  */
-export function resumeScript(slug: string, servings: number, density: "beginner" | "expert"): string {
-  return `try{var s=JSON.parse(localStorage.getItem(${JSON.stringify(PREFIX + slug)}));if(s&&Date.now()-s.savedAt<=${MAX_AGE}&&(s.step>0||s.servings!==${servings}||(s.density||"${density}")!=="${density}"))document.documentElement.dataset.resume=""}catch(e){}`;
+export function previewScript(
+  slug: string,
+  density: "beginner" | "expert",
+  fresh: Pick<CookSession, "servings" | "missing">,
+): string {
+  const start = JSON.stringify({ ...fresh, step: 0, swaps: {}, timers: [] }).replace(/</g, "\\u003c");
+  return `(function(r){var k=${JSON.stringify(PREFIX + slug)},f=${start},s=null;
+try{s=JSON.parse(localStorage.getItem(k))}catch(e){}
+if(!s||!(Date.now()-s.savedAt<=${MAX_AGE}))s=null;
+var q=r.querySelectorAll("[data-step]"),n=q.length,i=0,b=r.querySelector('[data-go="-1"]'),p=r.querySelector("[data-bar]");
+if(s&&(s.servings!==f.servings||(s.density||"${density}")!=="${density}"||s.step>=n)){r.setAttribute("data-resume","");return}
+function show(j){i=j;for(var x=0;x<n;x++)q[x].hidden=x!==j;b.disabled=!j;p.style.width=100*j/n+"%"}
+if(s&&s.step>0)show(s.step);
+r.addEventListener("click",function(e){var g=e.target.closest("[data-go]"),j=g?i+Number(g.getAttribute("data-go")):-1;
+if(j<0||j>=n)return;show(j);s=s||f;s.step=j;s.savedAt=Date.now();
+try{localStorage.setItem(k,JSON.stringify(s))}catch(x){}scrollTo(0,0)})})(document.currentScript.parentElement)`;
 }
 
 /** Os modos têm números de passos diferentes: ao trocar, volta para o ponto equivalente, nunca adiante dele. */

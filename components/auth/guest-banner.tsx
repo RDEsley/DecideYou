@@ -4,12 +4,14 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { forgetDevice } from "@/components/pwa/pwa";
 import { Button } from "@/components/ui/button";
+import { useResetOnHide } from "@/lib/hooks/use-reset-on-hide";
 import { authCall, authClient } from "@/lib/auth/client";
 
 /** Aviso fixo do modo visitante. Criar conta encerra a visita: o que foi mexido aqui não vai junto. */
 export function GuestBanner({ days }: { days: number }) {
   const router = useRouter();
   const [state, setState] = useState<"idle" | "pending" | "failed">("idle");
+  useResetOnHide(setState, "idle");
 
   async function createAccount() {
     setState("pending");

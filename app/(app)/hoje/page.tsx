@@ -5,6 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DecideButton } from "@/components/kitchen/decide-button";
+import { RememberList } from "@/components/recipe/recipe-origin";
 import { BADGE_TONE, RecipeCard } from "@/components/recipe/recipe-card";
 import { MEAL_LABEL } from "@/components/recipe/recipe-meta";
 import { requireUser } from "@/lib/auth/session";
@@ -25,9 +26,12 @@ export const metadata: Metadata = { title: "Hoje" };
 
 export default function TodayPage({ searchParams }: PageProps<"/hoje">) {
   return (
-    <Suspense fallback={<Skeleton />}>
-      <Today searchParams={searchParams} />
-    </Suspense>
+    <>
+      <RememberList />
+      <Suspense fallback={<Skeleton />}>
+        <Today searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }
 
@@ -38,11 +42,11 @@ const someOf = (names: string[], max = 4) =>
 
 async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searchParams"] }) {
   const user = await requireUser();
-  const prefs = await getPreferences(user.id);
-  if (!prefs.onboardingDone) redirect("/boas-vindas");
-  const params = await searchParams;
   await io();
   const now = new Date();
+  // Juntas: em sequência, cada ida ao banco atrasaria a tela inteira.
+  const [prefs, kitchen, params] = await Promise.all([getPreferences(user.id), kitchenFor(user.id, now), searchParams]);
+  if (!prefs.onboardingDone) redirect("/boas-vindas");
 
   const upcoming = nextMeal(prefs.meals, clockIn("America/Sao_Paulo", now));
   const asked = one(params.refeicao);
@@ -50,7 +54,6 @@ async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searc
   const askedShortcut = one(params.atalho);
   const shortcut = SHORTCUTS.some((s) => s.code === askedShortcut) ? askedShortcut : null;
 
-  const kitchen = await kitchenFor(user.id, now);
   const { three } = suggest(kitchen, meal, shortcut);
   const { goals, eaten } = kitchen;
   const name = prefs.displayName || user.name.split(" ")[0];
