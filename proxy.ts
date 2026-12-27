@@ -26,11 +26,11 @@ export function proxy(request: NextRequest) {
 
 /**
  * Só a área logada e as telas de entrada passam por aqui: página pública sai direto da CDN, sem esperar o servidor
- * ligar (D-055). Página nova que exija conta entra nesta lista.
+ * ligar (D-055). Hoje também fica de fora: é a primeira tela do app, e ela mesma confere a sessão (D-056).
+ * Página nova que exija conta entra nesta lista.
  */
 export const config = {
   matcher: [
-    "/hoje/:path*",
     "/boas-vindas/:path*",
     "/decidir/:path*",
     "/despensa/:path*",

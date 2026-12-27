@@ -391,3 +391,12 @@ Formato curto: contexto → decisão → consequência. Decisões novas entram n
   lista falhar, ele segue, e cada receita fica pronta na primeira visita.
 - **Porções no link:** `?porcoes=` é lido no navegador, porque a página pronta é a mesma para qualquer link.
 - **Proxy:** só passa pela área logada e pelas telas de entrada. Página nova que exija conta entra no `matcher`.
+
+## D-056 — Lista de receitas filtra no navegador e Hoje abre com a moldura pronta
+
+- **Receitas:** a página sai pronta do build com todas as receitas. Busca e filtros rodam no navegador e só trocam o
+  endereço, então respondem na hora e continuam funcionando com link compartilhado e botão de voltar.
+- **Hoje:** o conteúdo é todo da pessoa e não pode sair pronto. A moldura (saudação, refeições, espaço dos cartões) sai da
+  CDN e aparece na hora. A página saiu do proxy, que atrasava até a moldura, e confere a sessão ela mesma.
+- **Build:** com banco configurado, a lista faz parte do build. Se o banco falhar nessa hora, a publicação falha e o site
+  anterior continua no ar. Sem banco configurado (CI), a lista é lida quando alguém abre a página.

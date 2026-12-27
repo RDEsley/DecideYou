@@ -1,7 +1,9 @@
+import { getSessionCookie } from "better-auth/cookies";
 import { AlarmClock, CalendarX2, Check, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { io } from "next/cache";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { DecideButton } from "@/components/kitchen/decide-button";
@@ -28,7 +30,7 @@ export default function TodayPage({ searchParams }: PageProps<"/hoje">) {
   return (
     <>
       <RememberList />
-      <Suspense fallback={<Skeleton />}>
+      <Suspense fallback={<TodayShell />}>
         <Today searchParams={searchParams} />
       </Suspense>
     </>
@@ -40,7 +42,40 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 const someOf = (names: string[], max = 4) =>
   names.length > max ? `${names.slice(0, max).join(", ")} e mais ${names.length - max}` : names.join(", ");
 
+/** Sai pronto da CDN: a tela aparece na hora, no formato final, enquanto o servidor escolhe os pratos. */
+function TodayShell() {
+  return (
+    <div className="space-y-6">
+      <header>
+        <p className="font-display text-3xl font-extrabold">Oi!</p>
+        <p className="text-lg">Escolhendo suas sugestões…</p>
+      </header>
+      <TabsNav
+        label="Refeição"
+        cols={5}
+        tabs={MEALS.map((m) => ({ href: `/hoje?refeicao=${m.code}`, label: MEAL_LABEL[m.code] ?? m.label, on: false }))}
+      />
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:grid-rows-[auto_1fr]">
+        <Skeleton className="h-14 xl:col-start-2 xl:h-40" />
+        <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:gap-5 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-36 sm:h-96" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 async function Today({ searchParams }: { searchParams: PageProps<"/hoje">["searchParams"] }) {
+  // O proxy não passa por aqui (D-056): sem cookie, vai entrar e volta para este mesmo endereço.
+  if (!getSessionCookie(await headers())) {
+    const { refeicao, atalho } = await searchParams;
+    const back = new URLSearchParams();
+    if (one(refeicao)) back.set("refeicao", one(refeicao)!);
+    if (one(atalho)) back.set("atalho", one(atalho)!);
+    redirect(`/entrar?next=${encodeURIComponent(back.size ? `/hoje?${back}` : "/hoje")}`);
+  }
   const user = await requireUser();
   await io();
   const now = new Date();
